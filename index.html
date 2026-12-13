@@ -530,12 +530,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: -1px;
       box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
       transition: transform 0.22s ease, opacity 0.22s ease;
       z-index: 2;
+    }
+
+    .vertical-face {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 0.92;
+      font-weight: 900;
+      font-size: 1.05rem;
+      user-select: none;
+    }
+
+    .vertical-face .eye-row {
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .vertical-face .mouth-row {
+      font-size: 1.05rem;
+      margin-top: -1px;
     }
 
     .dir-indicator {
@@ -733,9 +751,12 @@
 
         <div class="stage-box" id="stageBox">
           <canvas class="draw-canvas" id="drawCanvas"></canvas>
-          <div class="speech-bubble" id="speechBubble">:)</div>
+          <div class="speech-bubble" id="speechBubble">:</div>
           <div class="sprite facing-right" id="sprite">
-            <span id="spriteFace">:)</span>
+            <span class="vertical-face" id="spriteFace">
+              <span class="eye-row">:</span>
+              <span class="mouth-row">)</span>
+            </span>
             <span class="dir-indicator" id="dirArrow">▸</span>
           </div>
           <div class="list-watcher" id="listWatcher">
@@ -784,7 +805,7 @@
           { type: "text", value: "steps" }
         ],
         titleVi: "Di chuyển (10) bước",
-        summary: "Đẩy nhân vật :) tiến về phía trước theo hướng ngang hiện tại một đoạn bằng số bước đã nhập.",
+        summary: "Đẩy nhân vật mặt cười dựng đứng tiến về phía trước theo hướng ngang hiện tại một đoạn bằng số bước đã nhập.",
         detail: "Nếu bút vẽ đang đặt xuống (pen down), khi nhân vật di chuyển sẽ để lại đường vẽ trên sân khấu.",
         example: "Dùng để nhân vật bước đi hoặc vẽ đoạn thẳng khi bật pen down.",
         tip: "Kết hợp với 'pen down' và 'move' để thấy rõ nét vẽ.",
@@ -802,9 +823,9 @@
         ],
         titleVi: "Xoay phải (15) độ",
         summary: "Xoay góc hướng của nhân vật theo chiều kim đồng hồ và cập nhật hướng nhìn ngang trái/phải.",
-        detail: "Nhân vật dùng kiểu hướng ngang (trái/phải) nên mặt cười luôn giữ thẳng đứng và lật trái/phải tự nhiên.",
+        detail: "Nhân vật dùng kiểu hướng ngang (trái/phải) nên mặt cười dựng đứng luôn giữ thẳng đứng và đổi hướng trái/phải tự nhiên.",
         example: "Xoay góc để đổi chiều nhìn sang trái hoặc phải.",
-        tip: "Khi góc hướng nằm ở nửa trái (từ 180° đến 360°), mặt cười sẽ hướng sang trái.",
+        tip: "Khi góc hướng nằm ở nửa trái (từ 180° đến 360°), hướng nhìn sẽ chuyển sang trái.",
         simType: "turn",
         value: 45
       },
@@ -872,7 +893,7 @@
         titleVi: "Lướt trong (1) giây tới (vị trí ngẫu nhiên)",
         summary: "Làm nhân vật trượt đến vị trí ngẫu nhiên trên sân khấu.",
         detail: "Tạo cảm giác chuyển động mượt mà thay vì nhảy tức thì.",
-        example: "Cho nhân vật :) lướt đến vị trí ngẫu nhiên.",
+        example: "Cho nhân vật lướt đến vị trí ngẫu nhiên.",
         tip: "Kết hợp với 'stamp' để đóng dấu hình mặt cười tại vị trí mới.",
         simType: "randomPos"
       },
@@ -907,7 +928,7 @@
         ],
         titleVi: "Đặt hướng nhìn theo góc (90)",
         summary: "Đặt hướng nhìn của nhân vật theo góc chỉ định (90 là sang phải, -90 là sang trái).",
-        detail: "Với kiểu hướng ngang, 90° quay mặt cười sang phải và -90° quay mặt cười sang trái.",
+        detail: "Với kiểu hướng ngang, 90° hướng sang phải và -90° hướng sang trái.",
         example: "Đặt hướng 90 để nhân vật nhìn sang phải.",
         tip: "Dùng -90 khi muốn nhân vật nhìn sang trái.",
         simType: "setDir",
@@ -1017,8 +1038,8 @@
         ],
         titleVi: "Đặt kiểu xoay (left-right)",
         summary: "Chọn kiểu xoay cho nhân vật, phổ biến nhất là left-right (chỉ lật trái/phải theo phương ngang).",
-        detail: "Giúp nhân vật mặt cười luôn giữ thẳng đứng khi quay sang trái hoặc sang phải.",
-        example: "Đặt left-right để nhân vật không bị dốc ngược đầu.",
+        detail: "Giúp nhân vật mặt cười dựng đứng luôn giữ thẳng đứng khi quay sang trái hoặc sang phải.",
+        example: "Đặt left-right để nhân vật luôn dựng đứng.",
         tip: "Phù hợp cho nhân vật đi ngang trên sân khấu.",
         simType: "setDir",
         dir: 270
@@ -1078,10 +1099,10 @@
         titleVi: "Nói (Hello!) trong (2) giây",
         summary: "Hiện bong bóng lời thoại trên đầu nhân vật trong khoảng thời gian đã chọn.",
         detail: "Giúp nhân vật hiển thị lời chào, gợi ý hoặc biểu cảm ngắn gọn.",
-        example: "Nhân vật cười và nói 'Hello!' trong 2 giây.",
+        example: "Nhân vật nói 'Hello!' trong 2 giây.",
         tip: "Có thể nhập chữ tiếng Việt hoặc biểu tượng vào ô trắng.",
         simType: "say",
-        text: "Hello! :)"
+        text: "Hello!"
       },
       {
         id: "say-only",
@@ -1145,10 +1166,10 @@
         titleVi: "Chuyển sang trang phục (costume2)",
         summary: "Chọn trực tiếp một biểu cảm/trang phục cụ thể cho nhân vật.",
         detail: "Khác với 'next costume', khối này chuyển thẳng tới trang phục chỉ định.",
-        example: "Chuyển sang mặt cười tươi (:D) khi ghi điểm.",
+        example: "Chuyển sang mặt cười tươi (: / D) khi ghi điểm.",
         tip: "Hữu ích khi gắn biểu cảm theo từng tình huống.",
         simType: "setFace",
-        face: ":D"
+        faceIndex: 1
       },
       {
         id: "next-costume",
@@ -1158,8 +1179,8 @@
           { type: "text", value: "next costume" }
         ],
         titleVi: "Trang phục tiếp theo",
-        summary: "Đổi biểu cảm/trang phục kế tiếp cho nhân vật mặt cười.",
-        detail: "Chuyển qua lại giữa các mặt cười khác nhau như :), :D, ^.^, ;).",
+        summary: "Đổi biểu cảm/trang phục kế tiếp cho nhân vật mặt cười dựng đứng.",
+        detail: "Chuyển qua lại giữa các mặt cười dựng đứng khác nhau.",
         example: "Đổi biểu cảm mỗi lần bấm chạy thử.",
         tip: "Dùng để tạo hiệu ứng đổi biểu cảm sinh động.",
         simType: "costume"
@@ -1627,7 +1648,7 @@
         titleVi: "Khi nhận tin nhắn (message1)",
         summary: "Khối mũ kích hoạt khi có khối 'broadcast' gửi đúng tên tin nhắn.",
         detail: "Cho phép phản hồi theo từng sự kiện trong chương trình.",
-        example: "Khi nhận 'message1' -> nhân vật nói ':) Đã nhận!'.",
+        example: "Khi nhận 'message1' -> nhân vật nói 'Đã nhận!'.",
         tip: "Phải khớp tên tin nhắn với khối 'broadcast'.",
         simType: "say",
         text: "📩 Đã nhận message1!"
@@ -2512,7 +2533,7 @@
         text: "🙈 Ẩn biến"
       },
 
-      // LIST (DANH SÁCH)
+      // LIST
       {
         id: "list-add",
         category: "list",
@@ -2753,7 +2774,7 @@
             shape: "stack",
             parts: [
               { type: "text", value: "say" },
-              { type: "num", value: ":) Nhay xong!" },
+              { type: "num", value: "Nhay xong!" },
               { type: "text", value: "for" },
               { type: "num", value: "1" },
               { type: "text", value: "secs" }
@@ -2773,7 +2794,7 @@
         summary: "Gom các khối lệnh đặt bút, lặp lại 4 lần di chuyển + xoay và nhấc bút thành một khối tự tạo 've_hinh_vuong'.",
         detail: "Nhờ khối tự tạo này, bạn không cần viết lại chuỗi lệnh vẽ hình vuông ở nhiều nơi mà chỉ cần gọi tên khối.",
         example: "Dùng khi muốn vẽ nhanh hình vuông bằng bút vẽ (Pen).",
-        tip: "Bấm 'Chạy thử lệnh đang chọn' để thấy nhân vật :) hạ bút và vẽ hình vuông ngay trên sân khấu.",
+        tip: "Bấm 'Chạy thử lệnh đang chọn' để thấy nhân vật hạ bút và vẽ hình vuông ngay trên sân khấu.",
         simType: "runScriptSquare",
         innerBlocks: [
           {
@@ -2932,7 +2953,7 @@
           { type: "text", value: "stamp" }
         ],
         titleVi: "Đóng dấu nhân vật (stamp)",
-        summary: "In một bản sao hình ảnh tĩnh của nhân vật :) ngay tại vị trí hiện tại trên sân khấu.",
+        summary: "In một bản sao hình ảnh tĩnh của nhân vật mặt cười dựng đứng ngay tại vị trí hiện tại trên sân khấu.",
         detail: "Khác với tạo bản sao nhân vật (clone), hình đóng dấu là nét vẽ cố định trên nền.",
         example: "Di chuyển mặt cười -> stamp -> di chuyển tiếp để tạo hàng dấu mặt cười.",
         tip: "Dùng 'erase all' nếu muốn xóa hết các dấu đã đóng.",
@@ -3050,7 +3071,13 @@
       }
     ];
 
-    const FACES = [":)", ":D", "^.^", ";)"];
+    const VERTICAL_FACES = [
+      { eye: ":", mouth: ")", label: ": / )" },
+      { eye: ":", mouth: "D", label: ": / D" },
+      { eye: "^", mouth: "^", label: "^ / ^" },
+      { eye: ";", mouth: ")", label: "; / )" }
+    ];
+
     const PEN_COLORS = ["#0fbd8c", "#ef4444", "#2563eb", "#9333ea", "#ea580c"];
 
     const state = {
@@ -3148,11 +3175,12 @@
       ctx.restore();
     }
 
-    function stampFace(x, y, sizePercent, faceText) {
+    function stampVerticalFace(x, y, sizePercent, faceObj) {
       syncCanvasSize();
       const ctx = drawCanvasEl.getContext("2d");
       const pt = toCanvasCoords(x, y);
-      const radius = 24 * (sizePercent / 100);
+      const scale = sizePercent / 100;
+      const radius = 24 * scale;
       ctx.save();
       ctx.fillStyle = "rgba(255, 191, 0, 0.72)";
       ctx.strokeStyle = "#d97706";
@@ -3163,10 +3191,11 @@
       ctx.stroke();
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = `900 ${Math.round(18 * (sizePercent / 100))}px "Segoe UI", sans-serif`;
+      ctx.font = `900 ${Math.round(14 * scale)}px "Segoe UI", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(faceText, pt.cx, pt.cy + 1);
+      ctx.fillText(faceObj.eye, pt.cx, pt.cy - 6 * scale);
+      ctx.fillText(faceObj.mouth, pt.cx, pt.cy + 7 * scale);
       ctx.restore();
     }
 
@@ -3375,13 +3404,16 @@
       const pxY = -state.y;
       const scaleFactor = state.size / 100;
       const right = isFacingRight(state.dir);
+      const faceObj = VERTICAL_FACES[state.faceIndex] || VERTICAL_FACES[0];
 
-      spriteFaceEl.textContent = FACES[state.faceIndex];
+      spriteFaceEl.innerHTML = `
+        <span class="eye-row">${faceObj.eye}</span>
+        <span class="mouth-row">${faceObj.mouth}</span>
+      `;
       spriteEl.classList.toggle("facing-right", right);
       spriteEl.classList.toggle("facing-left", !right);
       dirArrowEl.textContent = right ? "▸" : "◂";
-      const flipX = right ? 1 : -1;
-      spriteEl.style.transform = `translate(${pxX}px, ${pxY}px) scale(${scaleFactor * flipX}, ${scaleFactor})`;
+      spriteEl.style.transform = `translate(${pxX}px, ${pxY}px) scale(${scaleFactor})`;
 
       speechBubbleEl.style.left = `calc(50% + ${pxX + 28}px)`;
       speechBubbleEl.style.top = `calc(50% + ${pxY - 46}px)`;
@@ -3417,13 +3449,13 @@
         case "turn": {
           state.dir = normalizeAngle(state.dir + (block.value || 45));
           const side = isFacingRight(state.dir) ? "phải" : "trái";
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Góc ${state.dir}°, mặt cười hướng sang ${side}.`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Góc ${state.dir}°, mặt cười dựng đứng hướng sang ${side}.`;
           break;
         }
         case "setDir": {
           state.dir = normalizeAngle(block.dir ?? 90);
           const side = isFacingRight(state.dir) ? "phải" : "trái";
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt góc ${state.dir}°, mặt cười hướng sang ${side}.`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt góc ${state.dir}°, mặt cười dựng đứng hướng sang ${side}.`;
           break;
         }
         case "bounce": {
@@ -3472,15 +3504,16 @@
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Hiển thị "${block.text}".`;
           break;
         case "costume":
-          state.faceIndex = (state.faceIndex + 1) % FACES.length;
-          showBubble(FACES[state.faceIndex]);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đổi biểu cảm thành ${FACES[state.faceIndex]}.`;
+          state.faceIndex = (state.faceIndex + 1) % VERTICAL_FACES.length;
+          showBubble(VERTICAL_FACES[state.faceIndex].label);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đổi biểu cảm dựng đứng sang ${VERTICAL_FACES[state.faceIndex].label}.`;
           break;
         case "setFace": {
-          const idx = FACES.indexOf(block.face);
-          if (idx >= 0) state.faceIndex = idx;
-          showBubble(FACES[state.faceIndex]);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chuyển sang ${FACES[state.faceIndex]}.`;
+          if (typeof block.faceIndex === "number") {
+            state.faceIndex = block.faceIndex % VERTICAL_FACES.length;
+          }
+          showBubble(VERTICAL_FACES[state.faceIndex].label);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chuyển sang ${VERTICAL_FACES[state.faceIndex].label}.`;
           break;
         }
         case "size":
@@ -3612,9 +3645,9 @@
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Xóa toàn bộ nét vẽ trên sân khấu.`;
           break;
         case "penStamp":
-          stampFace(state.x, state.y, state.size, FACES[state.faceIndex]);
+          stampVerticalFace(state.x, state.y, state.size, VERTICAL_FACES[state.faceIndex] || VERTICAL_FACES[0]);
           showBubble("Đã đóng dấu!");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đóng dấu ${FACES[state.faceIndex]} tại (${Math.round(state.x)}, ${Math.round(state.y)}).`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đóng dấu mặt cười dựng đứng tại (${Math.round(state.x)}, ${Math.round(state.y)}).`;
           break;
         case "penDown":
           state.penDown = true;
@@ -3646,7 +3679,7 @@
           const startY = state.y;
           state.y = Math.min(88, startY + 28);
           updateStageVisual();
-          showBubble(":) Nhảy!");
+          showBubble("Nhảy!");
           setTimeout(() => {
             state.y = startY;
             updateStageVisual();
@@ -3698,11 +3731,11 @@
           state.myList = ["cat", "dog"];
           spriteEl.style.opacity = "1";
           eraseAllCanvas();
-          showBubble(":) Sẵn sàng!");
+          showBubble("Sẵn sàng!");
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt lại vị trí giữa, hướng ngang phải, xóa nét vẽ và khôi phục my list.`;
           break;
         default:
-          showBubble(":)");
+          showBubble(": / )");
       }
 
       updateStageVisual();
@@ -3720,7 +3753,7 @@
       state.penDown = false;
       spriteEl.style.opacity = "1";
       updateStageVisual();
-      stageLogEl.textContent = "Đã đưa mặt cười :) về giữa sân khấu (x: 0, y: 0, hướng ngang: phải).";
+      stageLogEl.textContent = "Đã đưa mặt cười dựng đứng về giữa sân khấu (x: 0, y: 0, hướng ngang: phải).";
     });
 
     window.addEventListener("resize", () => {
