@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOW TO code IN SCRATCH — Từ Điển Tương Tác</title>
+  <title>HOW TO code IN SCRATCH</title>
   <style>
     :root {
       --bg-app: #fefce8;
@@ -57,36 +57,14 @@
       flex-wrap: wrap;
     }
 
-    .brand-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 54px;
-    }
-
     .brand-logo-img {
-      height: 56px;
+      height: 58px;
       width: auto;
-      max-width: 240px;
+      max-width: 260px;
       object-fit: contain;
       border-radius: 8px;
       display: block;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-    }
-
-    .logo-upload-btn {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .logo-upload-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
     }
 
     .topbar-badge {
@@ -639,9 +617,13 @@
 <body>
   <header class="topbar">
     <div class="topbar-brand">
-      <div class="brand-logo-wrap" id="brandLogoWrap"></div>
-      <label class="logo-upload-btn" for="logoFileInput">Đổi ảnh khác</label>
-      <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
+      <img
+        src="./logo-scratch.png"
+        alt="HOW TO code IN SCRATCH"
+        class="brand-logo-img"
+        onerror="this.style.display='none'; document.getElementById('logoFallbackText').style.display='inline';"
+      />
+      <span id="logoFallbackText" style="display:none; font-weight:800; font-size:1.1rem;">HOW TO code IN SCRATCH</span>
       <span class="topbar-badge">Bấm vào từng ô để xem chức năng</span>
     </div>
     <div class="topbar-hint">
@@ -694,46 +676,6 @@
   </main>
 
   <script>
-    // Tải ảnh bạn gửi lên thư mục gốc repo GitHub và đặt tên logo-scratch.png (hoặc đổi tên cho khớp)
-    const DEFAULT_LOGO_SRC = "./logo-scratch.png";
-    const LOGO_STORAGE_KEY = "scratch_custom_logo_v1";
-
-    function renderBrandLogo(src) {
-      const wrap = document.getElementById("brandLogoWrap");
-      wrap.innerHTML = "";
-      if (src) {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = "HOW TO code IN SCRATCH";
-        img.className = "brand-logo-img";
-        img.onerror = () => {
-          wrap.innerHTML = `<span style="font-weight:800;font-size:1.08rem;">HOW TO code IN SCRATCH</span>`;
-        };
-        wrap.appendChild(img);
-      } else {
-        wrap.innerHTML = `<span style="font-weight:800;font-size:1.08rem;">HOW TO code IN SCRATCH</span>`;
-      }
-    }
-
-    function initBrandLogo() {
-      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
-      renderBrandLogo(saved || DEFAULT_LOGO_SRC);
-    }
-
-    document.getElementById("logoFileInput").addEventListener("change", (event) => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        try {
-          localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
-        } catch (e) {}
-        renderBrandLogo(dataUrl);
-      };
-      reader.readAsDataURL(file);
-    });
-
     const CATEGORIES = [
       { id: "motion", name: "Motion", vi: "Chuyển động", color: "#4c97ff" },
       { id: "looks", name: "Looks", vi: "Hiển thị", color: "#9966ff" },
@@ -748,6 +690,7 @@
     ];
 
     const BLOCKS = [
+      // MOTION
       {
         id: "move-steps",
         category: "motion",
@@ -758,7 +701,7 @@
           { type: "text", value: "steps" }
         ],
         titleVi: "Di chuyển (10) bước",
-        summary: "Đẩy nhân vật :) tiến về phía trước theo hướng hiện tại một đoạn bằng số bước đã nhập.",
+        summary: "Đẩy nhân vật :) tiến về phía trước theo hướng ngang hiện tại một đoạn bằng số bước đã nhập.",
         detail: "Nếu bút vẽ đang đặt xuống (pen down), khi nhân vật di chuyển sẽ để lại đường vẽ trên sân khấu.",
         example: "Dùng để nhân vật bước đi hoặc vẽ đoạn thẳng khi bật pen down.",
         tip: "Kết hợp với 'pen down' và 'move' để thấy rõ nét vẽ.",
@@ -776,9 +719,9 @@
         ],
         titleVi: "Xoay phải (15) độ",
         summary: "Xoay góc hướng của nhân vật theo chiều kim đồng hồ và cập nhật hướng nhìn ngang trái/phải.",
-        detail: "Trên sân khấu này, nhân vật dùng kiểu đổi hướng ngang (trái/phải) để mặt cười luôn thẳng đứng, không bị lộn ngược.",
+        detail: "Nhân vật dùng kiểu hướng ngang (trái/phải) nên mặt cười luôn giữ thẳng đứng và lật trái/phải tự nhiên.",
         example: "Xoay góc để đổi chiều nhìn sang trái hoặc phải.",
-        tip: "Khi góc hướng nằm ở nửa trái (từ 180° đến 360° hoặc âm), mặt cười sẽ hướng sang trái.",
+        tip: "Khi góc hướng nằm ở nửa trái (từ 180° đến 360°), mặt cười sẽ hướng sang trái.",
         simType: "turn",
         value: 45
       },
@@ -982,6 +925,7 @@
         simType: "bounce"
       },
 
+      // LOOKS
       {
         id: "say-secs",
         category: "looks",
@@ -1128,6 +1072,7 @@
         simType: "hide"
       },
 
+      // SOUND
       {
         id: "play-sound-done",
         category: "sound",
@@ -1193,6 +1138,7 @@
         text: "🔇 Đã dừng âm thanh"
       },
 
+      // EVENTS
       {
         id: "when-flag",
         category: "events",
@@ -1273,6 +1219,7 @@
         text: "📩 Đã nhận message1!"
       },
 
+      // CONTROL
       {
         id: "wait-secs",
         category: "control",
@@ -1388,6 +1335,7 @@
         text: "⏹ Dừng kịch bản"
       },
 
+      // SENSING
       {
         id: "touching",
         category: "sensing",
@@ -1500,6 +1448,7 @@
         text: "🔄 Đã đặt lại timer = 0"
       },
 
+      // OPERATORS
       {
         id: "add-op",
         category: "operators",
@@ -1704,6 +1653,7 @@
         text: "Xin chào :)"
       },
 
+      // VARIABLES
       {
         id: "set-var",
         category: "variables",
@@ -1772,6 +1722,7 @@
         text: "🙈 Ẩn biến score"
       },
 
+      // MY BLOCKS
       {
         id: "define-jump",
         category: "myblocks",
@@ -1973,6 +1924,7 @@
         ]
       },
 
+      // PEN
       {
         id: "pen-erase-all",
         category: "pen",
@@ -2621,7 +2573,6 @@
     });
 
     function renderAll() {
-      initBrandLogo();
       renderCategories();
       renderBlocks();
       renderDetail();
