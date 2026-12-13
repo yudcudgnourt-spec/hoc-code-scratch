@@ -13,7 +13,7 @@
       --text-main: #1e293b;
       --text-muted: #5c6b7f;
 
-      /* Màu chuẩn nhóm khối lệnh Scratch 3.0 & Pen */
+      /* Màu chuẩn nhóm khối lệnh Scratch 3.0, List & Pen */
       --c-motion: #4c97ff;
       --c-looks: #9966ff;
       --c-sound: #cf63cf;
@@ -22,6 +22,7 @@
       --c-sensing: #5cb1d6;
       --c-operators: #59c059;
       --c-variables: #ff8c1a;
+      --c-list: #ff661a;
       --c-myblocks: #ff6680;
       --c-pen: #0fbd8c;
     }
@@ -85,7 +86,7 @@
       margin: 16px auto;
       padding: 0 14px 24px;
       display: grid;
-      grid-template-columns: 112px 350px 1fr;
+      grid-template-columns: 116px 356px 1fr;
       gap: 14px;
       align-items: start;
     }
@@ -115,7 +116,7 @@
       align-items: center;
       gap: 4px;
       color: #475569;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       transition: background 0.15s ease, transform 0.12s ease;
     }
@@ -138,7 +139,7 @@
     }
 
     .cat-vi {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       font-weight: 500;
     }
@@ -216,7 +217,7 @@
       gap: 6px;
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       padding: 8px 13px 11px;
       border-radius: 6px 10px 10px 6px;
       box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
@@ -282,7 +283,7 @@
       color: #1e293b;
       border-radius: 999px;
       padding: 1px 8px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 700;
       min-width: 22px;
       text-align: center;
@@ -294,7 +295,7 @@
       color: #ffffff;
       border-radius: 6px;
       padding: 2px 8px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
@@ -379,6 +380,15 @@
       margin-top: 10px;
       font-size: 0.86rem;
       color: #475569;
+    }
+
+    .list-preview-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      font-size: 0.9rem;
     }
 
     .info-grid {
@@ -564,6 +574,73 @@
       display: none;
     }
 
+    .list-watcher {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 168px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      z-index: 4;
+      overflow: hidden;
+      font-size: 0.78rem;
+    }
+
+    .list-watcher-title {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      padding: 4px 8px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .list-watcher-items {
+      max-height: 128px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .list-idx {
+      color: #64748b;
+      font-size: 0.72rem;
+      min-width: 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .list-val {
+      flex: 1;
+      background: #ff661a;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-footer {
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
     .stage-status {
       margin-top: 8px;
       display: flex;
@@ -586,7 +663,7 @@
 
     @media (max-width: 980px) {
       .workspace {
-        grid-template-columns: 92px 1fr;
+        grid-template-columns: 96px 1fr;
       }
       .blocks-column {
         position: static;
@@ -608,7 +685,7 @@
         padding: 8px;
       }
       .cat-btn {
-        min-width: 78px;
+        min-width: 80px;
         flex-shrink: 0;
       }
     }
@@ -661,6 +738,11 @@
             <span id="spriteFace">:)</span>
             <span class="dir-indicator" id="dirArrow">▸</span>
           </div>
+          <div class="list-watcher" id="listWatcher">
+            <div class="list-watcher-title">my list</div>
+            <div class="list-watcher-items" id="listWatcherItems"></div>
+            <div class="list-footer" id="listWatcherFooter">length: 0</div>
+          </div>
         </div>
 
         <div class="stage-status">
@@ -685,6 +767,7 @@
       { id: "sensing", name: "Sensing", vi: "Cảm biến", color: "#5cb1d6" },
       { id: "operators", name: "Operators", vi: "Các phép toán", color: "#59c059" },
       { id: "variables", name: "Variables", vi: "Biến số", color: "#ff8c1a" },
+      { id: "list", name: "List", vi: "Danh sách", color: "#ff661a" },
       { id: "myblocks", name: "My Blocks", vi: "Khối của tôi", color: "#ff6680" },
       { id: "pen", name: "Pen", vi: "Bút vẽ", color: "#0fbd8c" }
     ];
@@ -801,18 +884,18 @@
           { type: "text", value: "glide" },
           { type: "num", value: "1" },
           { type: "text", value: "secs to x:" },
-          { type: "num", value: "50" },
+          { type: "num", value: "0" },
           { type: "text", value: "y:" },
-          { type: "num", value: "-20" }
+          { type: "num", value: "0" }
         ],
-        titleVi: "Lướt trong (1) giây tới x: (50) y: (-20)",
+        titleVi: "Lướt trong (1) giây tới x: (0) y: (0)",
         summary: "Đưa nhân vật di chuyển tới tọa độ (x, y) chỉ định trong số giây đã chọn.",
         detail: "Rất hữu ích khi muốn đưa nhân vật tới một điểm cố định trên sân khấu.",
         example: "Lướt tới vị trí đích sau khi hoàn thành một bước.",
         tip: "Nếu đang bật pen down, đường đi sẽ được vẽ lại.",
         simType: "goXY",
-        x: 50,
-        y: -20
+        x: 0,
+        y: 0
       },
       {
         id: "point-direction",
@@ -820,15 +903,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "point in direction" },
-          { type: "num", value: "-90" }
+          { type: "num", value: "90" }
         ],
-        titleVi: "Đặt hướng nhìn theo góc (-90)",
+        titleVi: "Đặt hướng nhìn theo góc (90)",
         summary: "Đặt hướng nhìn của nhân vật theo góc chỉ định (90 là sang phải, -90 là sang trái).",
         detail: "Với kiểu hướng ngang, 90° quay mặt cười sang phải và -90° quay mặt cười sang trái.",
-        example: "Đặt hướng -90 để nhân vật nhìn sang trái.",
-        tip: "Dùng 90 khi muốn nhân vật nhìn sang phải.",
+        example: "Đặt hướng 90 để nhân vật nhìn sang phải.",
+        tip: "Dùng -90 khi muốn nhân vật nhìn sang trái.",
         simType: "setDir",
-        dir: -90
+        dir: 90
       },
       {
         id: "point-towards",
@@ -924,6 +1007,61 @@
         tip: "Kết hợp với hướng ngang giúp nhân vật đổi chiều trái/phải gọn gàng.",
         simType: "bounce"
       },
+      {
+        id: "set-rotation-style",
+        category: "motion",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "set rotation style" },
+          { type: "menu", value: "left-right ▾" }
+        ],
+        titleVi: "Đặt kiểu xoay (left-right)",
+        summary: "Chọn kiểu xoay cho nhân vật, phổ biến nhất là left-right (chỉ lật trái/phải theo phương ngang).",
+        detail: "Giúp nhân vật mặt cười luôn giữ thẳng đứng khi quay sang trái hoặc sang phải.",
+        example: "Đặt left-right để nhân vật không bị dốc ngược đầu.",
+        tip: "Phù hợp cho nhân vật đi ngang trên sân khấu.",
+        simType: "setDir",
+        dir: 270
+      },
+      {
+        id: "rep-x-pos",
+        category: "motion",
+        shape: "reporter",
+        parts: [{ type: "text", value: "x position" }],
+        titleVi: "Giá trị tọa độ ngang (x position)",
+        summary: "Trả về vị trí hiện tại của nhân vật theo trục ngang x.",
+        detail: "Dùng để kiểm tra vị trí trái/phải của nhân vật trên sân khấu.",
+        example: "Kiểm tra x position > 100 để biết nhân vật đã sang phải.",
+        tip: "Xem giá trị x trực tiếp ngay dưới sân khấu.",
+        simType: "say",
+        text: "x hiện tại"
+      },
+      {
+        id: "rep-y-pos",
+        category: "motion",
+        shape: "reporter",
+        parts: [{ type: "text", value: "y position" }],
+        titleVi: "Giá trị tọa độ dọc (y position)",
+        summary: "Trả về vị trí hiện tại của nhân vật theo trục dọc y.",
+        detail: "Dùng để kiểm tra độ cao trên/dưới của nhân vật.",
+        example: "Kiểm tra y position < -50 khi nhân vật rơi xuống.",
+        tip: "Xem giá trị y trực tiếp ngay dưới sân khấu.",
+        simType: "say",
+        text: "y hiện tại"
+      },
+      {
+        id: "rep-direction",
+        category: "motion",
+        shape: "reporter",
+        parts: [{ type: "text", value: "direction" }],
+        titleVi: "Giá trị góc hướng (direction)",
+        summary: "Trả về góc hướng hiện tại của nhân vật.",
+        detail: "Dùng để theo dõi hoặc điều chỉnh hướng nhìn của nhân vật.",
+        example: "Đưa giá trị direction vào lời thoại.",
+        tip: "Xem hướng hiện tại ngay ở dòng trạng thái bên dưới sân khấu.",
+        simType: "say",
+        text: "Góc direction"
+      },
 
       // LOOKS
       {
@@ -932,18 +1070,18 @@
         shape: "stack",
         parts: [
           { type: "text", value: "say" },
-          { type: "num", value: ":)" },
+          { type: "num", value: "Hello!" },
           { type: "text", value: "for" },
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
         ],
-        titleVi: "Nói (:)) trong (2) giây",
+        titleVi: "Nói (Hello!) trong (2) giây",
         summary: "Hiện bong bóng lời thoại trên đầu nhân vật trong khoảng thời gian đã chọn.",
         detail: "Giúp nhân vật hiển thị lời chào, gợi ý hoặc biểu cảm ngắn gọn.",
-        example: "Nhân vật cười và nói ':)' trong 2 giây.",
+        example: "Nhân vật cười và nói 'Hello!' trong 2 giây.",
         tip: "Có thể nhập chữ tiếng Việt hoặc biểu tượng vào ô trắng.",
         simType: "say",
-        text: ":) Chào bạn!"
+        text: "Hello! :)"
       },
       {
         id: "say-only",
@@ -951,15 +1089,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "say" },
-          { type: "num", value: "Sẵn sàng!" }
+          { type: "num", value: "Hello!" }
         ],
-        titleVi: "Nói (Sẵn sàng!)",
+        titleVi: "Nói (Hello!)",
         summary: "Hiển thị lời thoại liên tục cho đến khi có lệnh nói khác hoặc xóa nội dung.",
         detail: "Khác với 'say for ... seconds', khối này không tự tắt sau vài giây.",
         example: "Hiển thị trạng thái hoặc thông báo cố định.",
         tip: "Dùng khi muốn giữ dòng chữ trên màn hình.",
         simType: "say",
-        text: "Sẵn sàng!"
+        text: "Hello!"
       },
       {
         id: "think-secs",
@@ -981,6 +1119,38 @@
         text: "💭 Hmm..."
       },
       {
+        id: "think-only",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "think" },
+          { type: "num", value: "Hmm..." }
+        ],
+        titleVi: "Nghĩ (Hmm...)",
+        summary: "Hiển thị bong bóng suy nghĩ liên tục cho tới khi đổi lời thoại hoặc xóa.",
+        detail: "Thích hợp khi nhân vật đang chờ người chơi thao tác.",
+        example: "Hiển thị 'Hmm...' trong lúc chờ câu trả lời.",
+        tip: "Dùng say () để thay đổi sang bong bóng nói.",
+        simType: "say",
+        text: "💭 Hmm..."
+      },
+      {
+        id: "switch-costume",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "switch costume to" },
+          { type: "menu", value: "costume2 ▾" }
+        ],
+        titleVi: "Chuyển sang trang phục (costume2)",
+        summary: "Chọn trực tiếp một biểu cảm/trang phục cụ thể cho nhân vật.",
+        detail: "Khác với 'next costume', khối này chuyển thẳng tới trang phục chỉ định.",
+        example: "Chuyển sang mặt cười tươi (:D) khi ghi điểm.",
+        tip: "Hữu ích khi gắn biểu cảm theo từng tình huống.",
+        simType: "setFace",
+        face: ":D"
+      },
+      {
         id: "next-costume",
         category: "looks",
         shape: "stack",
@@ -995,20 +1165,35 @@
         simType: "costume"
       },
       {
-        id: "switch-costume",
+        id: "switch-backdrop",
         category: "looks",
         shape: "stack",
         parts: [
-          { type: "text", value: "switch costume to" },
-          { type: "menu", value: ":D ▾" }
+          { type: "text", value: "switch backdrop to" },
+          { type: "menu", value: "backdrop1 ▾" }
         ],
-        titleVi: "Chuyển sang trang phục (:D)",
-        summary: "Chọn trực tiếp một biểu cảm/trang phục cụ thể cho nhân vật.",
-        detail: "Khác với 'next costume', khối này chuyển thẳng tới trang phục chỉ định.",
-        example: "Chuyển sang mặt cười tươi (:D) khi ghi điểm.",
-        tip: "Hữu ích khi gắn biểu cảm theo từng tình huống.",
-        simType: "setFace",
-        face: ":D"
+        titleVi: "Đổi phông nền sang (backdrop1)",
+        summary: "Chuyển phông nền sân khấu sang phông nền được chọn.",
+        detail: "Giúp thay đổi bối cảnh câu chuyện hoặc màn chơi.",
+        example: "Đổi sang phông nền mới khi sang màn tiếp theo.",
+        tip: "Có thể kết hợp với sự kiện 'when backdrop switches to'.",
+        simType: "say",
+        text: "🖼 Đổi phông nền backdrop1"
+      },
+      {
+        id: "next-backdrop",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "next backdrop" }
+        ],
+        titleVi: "Phông nền tiếp theo",
+        summary: "Chuyển lần lượt sang phông nền kế tiếp của sân khấu.",
+        detail: "Rất tiện khi lật qua nhiều bối cảnh liên tiếp.",
+        example: "Bấm nút để sang phông nền tiếp theo.",
+        tip: "Khi đến phông cuối sẽ quay lại phông đầu tiên.",
+        simType: "say",
+        text: "🖼 Phông nền tiếp theo"
       },
       {
         id: "change-size",
@@ -1044,6 +1229,56 @@
         value: 100
       },
       {
+        id: "change-effect",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "change" },
+          { type: "menu", value: "color ▾" },
+          { type: "text", value: "effect by" },
+          { type: "num", value: "25" }
+        ],
+        titleVi: "Thay đổi hiệu ứng (color) thêm (25)",
+        summary: "Tăng hoặc giảm hiệu ứng hình ảnh như màu sắc (color) cho nhân vật.",
+        detail: "Giúp nhân vật đổi sắc thái sinh động khi tương tác.",
+        example: "Đổi màu nhân vật mỗi lần nhấn chạy thử.",
+        tip: "Dùng 'clear graphic effects' để đưa về trạng thái gốc.",
+        simType: "costume"
+      },
+      {
+        id: "set-effect",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "set" },
+          { type: "menu", value: "color ▾" },
+          { type: "text", value: "effect to" },
+          { type: "num", value: "0" }
+        ],
+        titleVi: "Đặt hiệu ứng (color) bằng (0)",
+        summary: "Đặt giá trị hiệu ứng hình ảnh về mức xác định.",
+        detail: "Đặt về 0 sẽ đưa hiệu ứng trở lại mặc định.",
+        example: "Đặt color effect bằng 0 để trả lại màu gốc.",
+        tip: "Hữu ích khi reset hiệu ứng từng phần.",
+        simType: "say",
+        text: "🎨 Đặt hiệu ứng = 0"
+      },
+      {
+        id: "clear-effects",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "clear graphic effects" }
+        ],
+        titleVi: "Xóa mọi hiệu ứng hình ảnh",
+        summary: "Xóa toàn bộ hiệu ứng đồ họa đang áp dụng lên nhân vật.",
+        detail: "Khôi phục nhanh vẻ ngoài ban đầu của nhân vật.",
+        example: "Xóa hiệu ứng khi bắt đầu cảnh mới.",
+        tip: "Thường đặt ở đầu chương trình.",
+        simType: "say",
+        text: "✨ Đã xóa hiệu ứng"
+      },
+      {
         id: "show-block",
         category: "looks",
         shape: "stack",
@@ -1065,11 +1300,91 @@
           { type: "text", value: "hide" }
         ],
         titleVi: "Ẩn nhân vật (hide)",
-        summary: "Làm nhân vật mờ/ẩn khỏi sân khấu trong khi vẫn giữ trạng thái chương trình.",
+        summary: "Làm nhân vật ẩn khỏi sân khấu trong khi vẫn giữ trạng thái chương trình.",
         detail: "Phù hợp cho hiệu ứng biến mất hoặc tạm ẩn đối tượng.",
         example: "Ẩn nhân vật khi hoàn thành nhiệm vụ.",
         tip: "Nhớ gọi 'show' khi cần hiện lại.",
         simType: "hide"
+      },
+      {
+        id: "go-to-layer",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "go to" },
+          { type: "menu", value: "front ▾" },
+          { type: "text", value: "layer" }
+        ],
+        titleVi: "Đưa tới lớp (front)",
+        summary: "Đưa nhân vật lên lớp trên cùng (front) hoặc xuống lớp dưới cùng (back).",
+        detail: "Giúp quản lý thứ tự chồng lớp giữa các nhân vật.",
+        example: "Đưa nhân vật chính lên lớp trước để không bị che.",
+        tip: "Dùng khi có nhiều nhân vật xếp chồng lên nhau.",
+        simType: "say",
+        text: "⬆ Đưa lên lớp front"
+      },
+      {
+        id: "go-forward-layers",
+        category: "looks",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "go" },
+          { type: "menu", value: "forward ▾" },
+          { type: "num", value: "1" },
+          { type: "text", value: "layers" }
+        ],
+        titleVi: "Dịch (forward) (1) lớp",
+        summary: "Dịch nhân vật tiến lên (forward) hoặc lùi xuống (backward) một số lớp.",
+        detail: "Cho phép điều chỉnh tinh tế thứ tự lớp hiển thị.",
+        example: "Dịch tiến 1 lớp so với nhân vật khác.",
+        tip: "Chọn backward để lùi lớp xuống dưới.",
+        simType: "say",
+        text: "↕ Dịch 1 lớp"
+      },
+      {
+        id: "rep-costume-num",
+        category: "looks",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "costume" },
+          { type: "menu", value: "number ▾" }
+        ],
+        titleVi: "Số thứ tự / tên trang phục (costume number)",
+        summary: "Trả về số thứ tự hoặc tên trang phục hiện tại của nhân vật.",
+        detail: "Dùng khi muốn kiểm tra đang ở trang phục nào.",
+        example: "Kiểm tra costume number để đổi hành động.",
+        tip: "Đổi menu sang 'name' để lấy tên trang phục.",
+        simType: "say",
+        text: "Trang phục hiện tại"
+      },
+      {
+        id: "rep-backdrop-num",
+        category: "looks",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "backdrop" },
+          { type: "menu", value: "number ▾" }
+        ],
+        titleVi: "Số thứ tự / tên phông nền (backdrop number)",
+        summary: "Trả về số thứ tự hoặc tên phông nền hiện tại của sân khấu.",
+        detail: "Giúp đồng bộ hành động theo từng màn/phông nền.",
+        example: "Kiểm tra đang ở phông nền số mấy.",
+        tip: "Đổi sang 'name' để xem tên phông nền.",
+        simType: "say",
+        text: "Phông nền hiện tại"
+      },
+      {
+        id: "rep-size",
+        category: "looks",
+        shape: "reporter",
+        parts: [{ type: "text", value: "size" }],
+        titleVi: "Kích thước hiện tại (size)",
+        summary: "Trả về kích thước phần trăm hiện tại của nhân vật.",
+        detail: "Dùng để kiểm tra độ lớn của nhân vật trước khi phóng to/thu nhỏ.",
+        example: "Nếu size < 150 thì tăng kích thước.",
+        tip: "Mặc định ban đầu là 100.",
+        simType: "say",
+        text: "Kích thước hiện tại"
       },
 
       // SOUND
@@ -1079,16 +1394,16 @@
         shape: "stack",
         parts: [
           { type: "text", value: "play sound" },
-          { type: "menu", value: "pop ▾" },
+          { type: "menu", value: "Meow ▾" },
           { type: "text", value: "until done" }
         ],
-        titleVi: "Phát âm thanh (pop) tới khi xong",
+        titleVi: "Phát âm thanh (Meow) tới khi xong",
         summary: "Phát âm thanh được chọn và chờ phát hết mới sang lệnh tiếp theo.",
         detail: "Phù hợp cho hiệu ứng âm thanh trọn vẹn.",
-        example: "Phát tiếng 'pop' khi nhấn nút.",
+        example: "Phát âm thanh 'Meow' tới khi xong.",
         tip: "Dùng khi cần giữ nguyên nhịp phát âm thanh.",
         simType: "say",
-        text: "♪ Pop! ♪"
+        text: "♪ Meow! ♪"
       },
       {
         id: "start-sound",
@@ -1096,15 +1411,81 @@
         shape: "stack",
         parts: [
           { type: "text", value: "start sound" },
-          { type: "menu", value: "pop ▾" }
+          { type: "menu", value: "Meow ▾" }
         ],
-        titleVi: "Bắt đầu phát âm thanh (pop)",
+        titleVi: "Bắt đầu phát âm thanh (Meow)",
         summary: "Phát âm thanh ngay lập tức và chuyển sang lệnh tiếp theo không cần chờ.",
         detail: "Rất hợp cho tiếng phản hồi nhanh khi bấm hoặc va chạm.",
         example: "Phát âm thanh ngay khi nhấn nút.",
         tip: "Không làm đứng chờ các lệnh phía sau.",
         simType: "say",
-        text: "🔊 Start sound!"
+        text: "🔊 Meow!"
+      },
+      {
+        id: "stop-all-sounds",
+        category: "sound",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "stop all sounds" }
+        ],
+        titleVi: "Dừng mọi âm thanh",
+        summary: "Ngừng ngay lập tức tất cả âm thanh đang phát.",
+        detail: "Thường dùng khi chuyển cảnh hoặc kết thúc lượt chơi.",
+        example: "Tắt toàn bộ âm thanh đang phát.",
+        tip: "Không xóa tệp âm thanh khỏi dự án.",
+        simType: "say",
+        text: "🔇 Đã dừng âm thanh"
+      },
+      {
+        id: "change-pitch",
+        category: "sound",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "change" },
+          { type: "menu", value: "pitch ▾" },
+          { type: "text", value: "effect by" },
+          { type: "num", value: "10" }
+        ],
+        titleVi: "Thay đổi hiệu ứng âm thanh (pitch) thêm (10)",
+        summary: "Làm âm thanh cao hơn hoặc trầm hơn thêm một lượng đơn vị.",
+        detail: "Tạo cảm giác cao độ khác nhau cho cùng một âm thanh.",
+        example: "Tăng cao độ (pitch) để tiếng vang cao hơn.",
+        tip: "Dùng 'clear sound effects' để đặt lại âm thanh gốc.",
+        simType: "say",
+        text: "🎼 Đổi cao độ pitch +10"
+      },
+      {
+        id: "set-pitch",
+        category: "sound",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "set" },
+          { type: "menu", value: "pitch ▾" },
+          { type: "text", value: "effect to" },
+          { type: "num", value: "100" }
+        ],
+        titleVi: "Đặt hiệu ứng âm thanh (pitch) bằng (100)",
+        summary: "Đặt giá trị hiệu ứng âm thanh về mức xác định.",
+        detail: "Giúp kiểm soát trực tiếp cao độ hoặc hiệu ứng âm thanh.",
+        example: "Đặt pitch về mức chuẩn.",
+        tip: "Có thể chọn các hiệu ứng khác trong menu.",
+        simType: "say",
+        text: "🎼 Đặt pitch = 100"
+      },
+      {
+        id: "clear-sound-effects",
+        category: "sound",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "clear sound effects" }
+        ],
+        titleVi: "Xóa mọi hiệu ứng âm thanh",
+        summary: "Đưa tất cả hiệu ứng âm thanh trở về trạng thái bình thường.",
+        detail: "Giúp âm thanh phát lại như ban đầu.",
+        example: "Xóa hiệu ứng âm thanh khi bắt đầu màn mới.",
+        tip: "Thường dùng sau khi đã chỉnh pitch.",
+        simType: "say",
+        text: "🎵 Đã xóa hiệu ứng âm thanh"
       },
       {
         id: "change-volume",
@@ -1123,19 +1504,34 @@
         value: -10
       },
       {
-        id: "stop-all-sounds",
+        id: "set-volume",
         category: "sound",
         shape: "stack",
         parts: [
-          { type: "text", value: "stop all sounds" }
+          { type: "text", value: "set volume to" },
+          { type: "num", value: "100" },
+          { type: "text", value: "%" }
         ],
-        titleVi: "Dừng mọi âm thanh",
-        summary: "Ngừng ngay lập tức tất cả âm thanh đang phát.",
-        detail: "Thường dùng khi chuyển cảnh hoặc kết thúc lượt chơi.",
-        example: "Tắt toàn bộ âm thanh đang phát.",
-        tip: "Không xóa tệp âm thanh khỏi dự án.",
+        titleVi: "Đặt âm lượng bằng (100) %",
+        summary: "Đặt mức âm lượng về đúng phần trăm đã nhập.",
+        detail: "Thường dùng để đưa âm lượng về 100% khi bắt đầu.",
+        example: "Đặt âm lượng 100% lúc mở đầu.",
+        tip: "Giá trị nằm trong khoảng 0 đến 100.",
+        simType: "setVolume",
+        value: 100
+      },
+      {
+        id: "rep-volume",
+        category: "sound",
+        shape: "reporter",
+        parts: [{ type: "text", value: "volume" }],
+        titleVi: "Mức âm lượng hiện tại (volume)",
+        summary: "Trả về giá trị phần trăm âm lượng hiện tại của nhân vật.",
+        detail: "Dùng để kiểm tra hoặc hiển thị mức âm lượng.",
+        example: "Hiển thị mức âm lượng hiện tại.",
+        tip: "Xem trực tiếp âm lượng ở dòng trạng thái dưới sân khấu.",
         simType: "say",
-        text: "🔇 Đã dừng âm thanh"
+        text: "Âm lượng hiện tại"
       },
 
       // EVENTS
@@ -1187,20 +1583,38 @@
         value: 1
       },
       {
-        id: "broadcast-msg",
+        id: "when-backdrop-switches",
         category: "events",
-        shape: "stack",
+        shape: "hat",
         parts: [
-          { type: "text", value: "broadcast" },
-          { type: "menu", value: "message1 ▾" }
+          { type: "text", value: "when backdrop switches to" },
+          { type: "menu", value: "backdrop1 ▾" }
         ],
-        titleVi: "Phát tin nhắn (message1)",
-        summary: "Gửi thông báo tới các nhánh lệnh đang lắng nghe tin nhắn đó.",
-        detail: "Giúp chia nhỏ kịch bản và đồng bộ nhiều hành động.",
-        example: "Phát tin nhắn 'bat_dau' khi bắt đầu cảnh.",
-        tip: "Đặt tên tin nhắn rõ nghĩa để dễ theo dõi.",
+        titleVi: "Khi phông nền đổi sang (backdrop1)",
+        summary: "Kích hoạt chuỗi lệnh khi sân khấu chuyển sang phông nền được chọn.",
+        detail: "Giúp nhân vật phản ứng tự động khi đổi màn hoặc bối cảnh.",
+        example: "Khi đổi sang phông nền mới -> nhân vật nói lời chào.",
+        tip: "Kết hợp tốt với 'switch backdrop to'.",
         simType: "say",
-        text: "📣 Phát tin nhắn message1"
+        text: "🖼 Đã đổi backdrop1!"
+      },
+      {
+        id: "when-loudness",
+        category: "events",
+        shape: "hat",
+        parts: [
+          { type: "text", value: "when" },
+          { type: "menu", value: "loudness ▾" },
+          { type: "text", value: ">" },
+          { type: "num", value: "10" }
+        ],
+        titleVi: "Khi độ ồn (loudness) > (10)",
+        summary: "Kích hoạt khi mức âm thanh đầu vào vượt ngưỡng được chọn.",
+        detail: "Dùng cho các dự án tương tác theo âm thanh hoặc tiếng vỗ tay.",
+        example: "Khi âm thanh vượt mốc 10 -> nhân vật phản hồi.",
+        tip: "Có thể điều chỉnh ngưỡng số cho phù hợp.",
+        simType: "say",
+        text: "🎤 Loudness > 10!"
       },
       {
         id: "when-receive-msg",
@@ -1217,6 +1631,39 @@
         tip: "Phải khớp tên tin nhắn với khối 'broadcast'.",
         simType: "say",
         text: "📩 Đã nhận message1!"
+      },
+      {
+        id: "broadcast-msg",
+        category: "events",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "broadcast" },
+          { type: "menu", value: "message1 ▾" }
+        ],
+        titleVi: "Phát tin nhắn (message1)",
+        summary: "Gửi thông báo tới các nhánh lệnh đang lắng nghe tin nhắn đó.",
+        detail: "Giúp chia nhỏ kịch bản và đồng bộ nhiều hành động.",
+        example: "Phát tin nhắn 'bat_dau' khi bắt đầu cảnh.",
+        tip: "Đặt tên tin nhắn rõ nghĩa để dễ theo dõi.",
+        simType: "say",
+        text: "📣 Phát tin nhắn message1"
+      },
+      {
+        id: "broadcast-and-wait",
+        category: "events",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "broadcast" },
+          { type: "menu", value: "message1 ▾" },
+          { type: "text", value: "and wait" }
+        ],
+        titleVi: "Phát tin nhắn (message1) và chờ",
+        summary: "Gửi tin nhắn và đợi các nhánh lệnh nhận tin nhắn chạy xong rồi mới đi tiếp.",
+        detail: "Giúp đảm bảo các bước xảy ra đúng thứ tự.",
+        example: "Phát thông báo và chờ xử lý xong trước khi sang bước kế.",
+        tip: "Khác với 'broadcast' thường vốn chạy tiếp ngay.",
+        simType: "say",
+        text: "⏳ Phát message1 và chờ"
       },
 
       // CONTROL
@@ -1243,12 +1690,12 @@
         shape: "stack",
         parts: [
           { type: "text", value: "repeat" },
-          { type: "num", value: "4" }
+          { type: "num", value: "10" }
         ],
-        titleVi: "Lặp lại (4) lần",
+        titleVi: "Lặp lại (10) lần",
         summary: "Chạy lặp lại các khối lệnh bên trong đúng số lần đã chọn.",
         detail: "Rất hay dùng để vẽ các hình đều như hình vuông (4 lần) hoặc tam giác (3 lần).",
-        example: "Lặp lại 4 lần để đi/vẽ theo 4 cạnh.",
+        example: "Lặp lại để đi/vẽ theo nhiều bước đều nhau.",
         tip: "Giúp mã gọn hơn so với viết lặp lại nhiều lần.",
         simType: "move",
         value: 25
@@ -1319,6 +1766,22 @@
         text: "⏸ Đợi tới khi đạt điều kiện"
       },
       {
+        id: "repeat-until",
+        category: "control",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "repeat until" },
+          { type: "bool", value: "< điều kiện >" }
+        ],
+        titleVi: "Lặp lại cho tới khi <điều kiện>",
+        summary: "Lặp các khối lệnh bên trong liên tục cho tới khi điều kiện trở thành ĐÚNG thì dừng lặp.",
+        detail: "Khác với forever (lặp mãi), repeat until sẽ thoát vòng lặp khi đạt điều kiện.",
+        example: "Di chuyển lặp lại cho tới khi chạm cạnh hoặc đạt điểm.",
+        tip: "Kiểm tra điều kiện trước mỗi lượt lặp.",
+        simType: "say",
+        text: "🔁 Lặp tới khi đạt điều kiện"
+      },
+      {
         id: "stop-block",
         category: "control",
         shape: "stack",
@@ -1333,6 +1796,51 @@
         tip: "Dùng 'this script' nếu chỉ muốn dừng nhánh lệnh hiện tại.",
         simType: "say",
         text: "⏹ Dừng kịch bản"
+      },
+      {
+        id: "when-clone",
+        category: "control",
+        shape: "hat",
+        parts: [
+          { type: "text", value: "when I start as a clone" }
+        ],
+        titleVi: "Khi bắt đầu là một bản sao (clone)",
+        summary: "Khối mũ dành riêng cho các bản sao nhân vật được tạo ra từ 'create clone of'.",
+        detail: "Cho phép mỗi bản sao có hành vi riêng khi xuất hiện.",
+        example: "Khi là bản sao -> di chuyển hoặc hiện lời chào riêng.",
+        tip: "Chỉ chạy cho bản sao, không chạy cho nhân vật gốc.",
+        simType: "say",
+        text: "👥 Bản sao bắt đầu!"
+      },
+      {
+        id: "create-clone",
+        category: "control",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "create clone of" },
+          { type: "menu", value: "myself ▾" }
+        ],
+        titleVi: "Tạo bản sao của (myself)",
+        summary: "Tạo ra một bản sao mới của nhân vật hiện tại (hoặc nhân vật khác được chọn).",
+        detail: "Dùng để nhân nhiều đối tượng như đạn, giọt mưa, bong bóng.",
+        example: "Tạo bản sao của chính nhân vật để xuất hiện thêm.",
+        tip: "Nên xóa bản sao không dùng nữa bằng 'delete this clone'.",
+        simType: "penStamp"
+      },
+      {
+        id: "delete-clone",
+        category: "control",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "delete this clone" }
+        ],
+        titleVi: "Xóa bản sao này",
+        summary: "Xóa bản sao hiện tại sau khi hoàn thành nhiệm vụ.",
+        detail: "Giúp sân khấu gọn gàng và tiết kiệm tài nguyên.",
+        example: "Xóa bản sao khi đi hết đường hoặc chạm đích.",
+        tip: "Chỉ dùng bên trong kịch bản của bản sao.",
+        simType: "say",
+        text: "🗑 Xóa bản sao"
       },
 
       // SENSING
@@ -1352,6 +1860,90 @@
         tip: "Dùng làm điều kiện rẽ nhánh trong game.",
         simType: "say",
         text: "🔍 Kiểm tra chạm"
+      },
+      {
+        id: "touching-color",
+        category: "sensing",
+        shape: "boolean",
+        parts: [
+          { type: "text", value: "touching color" },
+          { type: "color", value: "#1d6f8a" },
+          { type: "text", value: "?" }
+        ],
+        titleVi: "Đang chạm vào màu?",
+        summary: "Kiểm tra xem nhân vật có chạm vào màu được chọn trên sân khấu hay không.",
+        detail: "Thường dùng để phát hiện chạm đường biên màu hoặc vạch đích.",
+        example: "Nếu chạm màu đường biên thì quay lại.",
+        tip: "Ghép vào các khối điều kiện như if hoặc repeat until.",
+        simType: "say",
+        text: "🎨 Kiểm tra chạm màu"
+      },
+      {
+        id: "color-is-touching",
+        category: "sensing",
+        shape: "boolean",
+        parts: [
+          { type: "text", value: "color" },
+          { type: "color", value: "#ec4899" },
+          { type: "text", value: "is touching" },
+          { type: "color", value: "#991b1b" },
+          { type: "text", value: "?" }
+        ],
+        titleVi: "Màu thứ nhất có đang chạm màu thứ hai?",
+        summary: "Kiểm tra xem một màu trên nhân vật có đang chạm vào màu khác hay không.",
+        detail: "Hữu ích khi kiểm tra va chạm giữa hai vùng màu cụ thể.",
+        example: "Kiểm tra đầu nhân vật chạm vạch đích.",
+        tip: "Trả về ĐÚNG hoặc SAI.",
+        simType: "say",
+        text: "🎯 Kiểm tra 2 màu chạm nhau"
+      },
+      {
+        id: "distance-to",
+        category: "sensing",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "distance to" },
+          { type: "menu", value: "mouse-pointer ▾" }
+        ],
+        titleVi: "Khoảng cách tới (con trỏ chuột)",
+        summary: "Trả về khoảng cách (tính bằng bước/pixel) từ nhân vật tới mục tiêu.",
+        detail: "Dùng để biết nhân vật đang ở gần hay xa mục tiêu.",
+        example: "Nếu khoảng cách < 50 thì chào hỏi.",
+        tip: "Có thể chọn nhân vật khác trong danh sách.",
+        simType: "say",
+        text: "📏 Tính khoảng cách"
+      },
+      {
+        id: "ask-wait",
+        category: "sensing",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "ask" },
+          { type: "num", value: "What's your name?" },
+          { type: "text", value: "and wait" }
+        ],
+        titleVi: "Hỏi (What's your name?) và chờ",
+        summary: "Hiển thị câu hỏi và chờ người dùng nhập câu trả lời.",
+        detail: "Câu trả lời được lưu vào biến 'answer'.",
+        example: "Hỏi người chơi trước khi bắt đầu.",
+        tip: "Kết hợp với 'say' để phản hồi người dùng.",
+        simType: "say",
+        text: "❓ What's your name?"
+      },
+      {
+        id: "answer-reporter",
+        category: "sensing",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "answer" }
+        ],
+        titleVi: "Câu trả lời (answer)",
+        summary: "Chứa nội dung chữ hoặc số gần nhất mà người dùng vừa nhập từ khối 'ask'.",
+        detail: "Dùng để ghép vào lời chào, kiểm tra đáp án hoặc lưu vào biến.",
+        example: "Sau khi hỏi tên, nói lời chào kèm nội dung 'answer'.",
+        tip: "Luôn dùng sau khối 'ask ... and wait'.",
+        simType: "say",
+        text: "💬 Giá trị answer"
       },
       {
         id: "key-pressed",
@@ -1386,36 +1978,59 @@
         text: "🖱 Kiểm tra nhấn chuột"
       },
       {
-        id: "ask-wait",
+        id: "rep-mouse-x",
+        category: "sensing",
+        shape: "reporter",
+        parts: [{ type: "text", value: "mouse x" }],
+        titleVi: "Tọa độ x của chuột (mouse x)",
+        summary: "Trả về vị trí ngang x hiện tại của con trỏ chuột trên sân khấu.",
+        detail: "Dùng khi muốn nhân vật đi theo phương ngang của chuột.",
+        example: "Đặt x của nhân vật bằng mouse x.",
+        tip: "Giá trị từ trái sang phải tăng dần.",
+        simType: "say",
+        text: "🖱 mouse x"
+      },
+      {
+        id: "rep-mouse-y",
+        category: "sensing",
+        shape: "reporter",
+        parts: [{ type: "text", value: "mouse y" }],
+        titleVi: "Tọa độ y của chuột (mouse y)",
+        summary: "Trả về vị trí dọc y hiện tại của con trỏ chuột trên sân khấu.",
+        detail: "Dùng khi điều khiển vị trí dọc theo chuột.",
+        example: "Đặt y của nhân vật bằng mouse y.",
+        tip: "Giá trị từ dưới lên trên tăng dần.",
+        simType: "say",
+        text: "🖱 mouse y"
+      },
+      {
+        id: "set-drag-mode",
         category: "sensing",
         shape: "stack",
         parts: [
-          { type: "text", value: "ask" },
-          { type: "num", value: "Bạn tên gì?" },
-          { type: "text", value: "and wait" }
+          { type: "text", value: "set drag mode" },
+          { type: "menu", value: "draggable ▾" }
         ],
-        titleVi: "Hỏi (Bạn tên gì?) và chờ",
-        summary: "Hiển thị câu hỏi và chờ người dùng nhập câu trả lời.",
-        detail: "Câu trả lời được lưu vào biến 'answer'.",
-        example: "Hỏi người chơi trước khi bắt đầu.",
-        tip: "Kết hợp với 'say' để phản hồi người dùng.",
+        titleVi: "Đặt chế độ kéo thả (draggable)",
+        summary: "Cho phép (draggable) hoặc không cho phép (not draggable) kéo nhân vật trực tiếp trên sân khấu.",
+        detail: "Rất tiện cho trò chơi sắp xếp hoặc kéo thả đối tượng.",
+        example: "Đặt draggable để người chơi kéo nhân vật.",
+        tip: "Chọn not draggable để khóa vị trí kéo chuột.",
         simType: "say",
-        text: "❓ Bạn tên gì?"
+        text: "✋ Chế độ draggable"
       },
       {
-        id: "answer-reporter",
+        id: "rep-loudness",
         category: "sensing",
         shape: "reporter",
-        parts: [
-          { type: "text", value: "answer" }
-        ],
-        titleVi: "Câu trả lời (answer)",
-        summary: "Chứa nội dung chữ hoặc số gần nhất mà người dùng vừa nhập từ khối 'ask'.",
-        detail: "Dùng để ghép vào lời chào, kiểm tra đáp án hoặc lưu vào biến.",
-        example: "Sau khi hỏi tên, nói lời chào kèm nội dung 'answer'.",
-        tip: "Luôn dùng sau khối 'ask ... and wait'.",
+        parts: [{ type: "text", value: "loudness" }],
+        titleVi: "Độ ồn âm thanh (loudness)",
+        summary: "Trả về mức độ lớn của âm thanh thu được từ micro.",
+        detail: "Dùng để làm hiệu ứng phản ứng theo tiếng nói hoặc vỗ tay.",
+        example: "Nếu loudness > 20 thì phóng to nhân vật.",
+        tip: "Cần cấp quyền micro nếu dùng trên trình duyệt.",
         simType: "say",
-        text: "💬 Giá trị answer"
+        text: "🎤 loudness"
       },
       {
         id: "timer-reporter",
@@ -1446,6 +2061,79 @@
         tip: "Rất hữu ích cho các game tính giờ.",
         simType: "say",
         text: "🔄 Đã đặt lại timer = 0"
+      },
+      {
+        id: "backdrop-of-stage",
+        category: "sensing",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "backdrop #" },
+          { type: "menu", value: "▾" },
+          { type: "text", value: "of" },
+          { type: "menu", value: "Stage ▾" }
+        ],
+        titleVi: "Thuộc tính của sân khấu / nhân vật (of Stage)",
+        summary: "Lấy thông tin như số phông nền, tọa độ hoặc kích thước của Stage hoặc nhân vật khác.",
+        detail: "Giúp một nhân vật đọc trạng thái của đối tượng khác.",
+        example: "Lấy backdrop # of Stage để biết sân khấu đang ở nền nào.",
+        tip: "Có thể đổi đối tượng ở menu cuối.",
+        simType: "say",
+        text: "🎭 Thuộc tính của Stage"
+      },
+      {
+        id: "current-time",
+        category: "sensing",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "current" },
+          { type: "menu", value: "year ▾" }
+        ],
+        titleVi: "Thời gian hiện tại (current year)",
+        summary: "Trả về năm, tháng, ngày, thứ, giờ, phút hoặc giây hiện tại của hệ thống.",
+        detail: "Hữu ích khi làm đồng hồ hoặc lời chào theo thời điểm.",
+        example: "Lấy current year hoặc current hour.",
+        tip: "Đổi tùy chọn trong menu thả xuống.",
+        simType: "say",
+        text: `📅 Năm hiện tại: ${new Date().getFullYear()}`
+      },
+      {
+        id: "days-since-2000",
+        category: "sensing",
+        shape: "reporter",
+        parts: [{ type: "text", value: "days since 2000" }],
+        titleVi: "Số ngày kể từ năm 2000 (days since 2000)",
+        summary: "Trả về số ngày (kèm phần thập phân) tính từ 01/01/2000 tới hiện tại.",
+        detail: "Thường dùng trong các phép tính thời gian nâng cao.",
+        example: "Tính khoảng cách thời gian giữa hai mốc.",
+        tip: "Giá trị tăng liên tục theo thời gian.",
+        simType: "say",
+        text: "🗓 days since 2000"
+      },
+      {
+        id: "online-bool",
+        category: "sensing",
+        shape: "boolean",
+        parts: [{ type: "text", value: "online?" }],
+        titleVi: "Đang trực tuyến (online?)?",
+        summary: "Kiểm tra trạng thái kết nối mạng của dự án.",
+        detail: "Trả về ĐÚNG hoặc SAI theo trạng thái kết nối.",
+        example: "Kiểm tra kết nối trước khi chạy tính năng cần mạng.",
+        tip: "Dùng làm điều kiện kiểm tra.",
+        simType: "say",
+        text: "🌐 Kiểm tra online?"
+      },
+      {
+        id: "username-rep",
+        category: "sensing",
+        shape: "reporter",
+        parts: [{ type: "text", value: "username" }],
+        titleVi: "Tên người dùng (username)",
+        summary: "Trả về tên tài khoản của người đang xem dự án (nếu có đăng nhập).",
+        detail: "Thường dùng để cá nhân hóa lời chào hoặc bảng điểm.",
+        example: "Ghép username vào lời chào đầu game.",
+        tip: "Nếu chưa đăng nhập có thể trả về chuỗi rỗng.",
+        simType: "say",
+        text: "👤 username"
       },
 
       // OPERATORS
@@ -1535,64 +2223,64 @@
         simType: "randomPos"
       },
       {
-        id: "lt-op",
+        id: "gt-50",
+        category: "operators",
+        shape: "boolean",
+        parts: [
+          { type: "num", value: "" },
+          { type: "text", value: ">" },
+          { type: "num", value: "50" }
+        ],
+        titleVi: "So sánh lớn hơn (a > 50)",
+        summary: "Trả về ĐÚNG nếu giá trị bên trái lớn hơn giá trị bên phải (mặc định 50).",
+        detail: "Dùng để kiểm tra vượt mốc điểm hoặc điều kiện ngưỡng.",
+        example: "Kiểm tra điểm > 50.",
+        tip: "Có thể sửa số 50 thành bất kỳ giá trị nào.",
+        simType: "say",
+        text: "> Lớn hơn"
+      },
+      {
+        id: "lt-50",
         category: "operators",
         shape: "boolean",
         parts: [
           { type: "num", value: "" },
           { type: "text", value: "<" },
-          { type: "num", value: "" }
+          { type: "num", value: "50" }
         ],
-        titleVi: "So sánh nhỏ hơn (a < b)",
-        summary: "Trả về ĐÚNG nếu giá trị bên trái nhỏ hơn giá trị bên phải.",
+        titleVi: "So sánh nhỏ hơn (a < 50)",
+        summary: "Trả về ĐÚNG nếu giá trị bên trái nhỏ hơn giá trị bên phải (mặc định 50).",
         detail: "Dùng để kiểm tra mốc giới hạn hoặc đếm ngược.",
-        example: "Kiểm tra thời gian < 5 giây.",
+        example: "Kiểm tra thời gian < 50.",
         tip: "Ghép vào ô điều kiện của 'if ... then'.",
         simType: "say",
         text: "< Nhỏ hơn"
       },
       {
-        id: "eq-op",
+        id: "eq-50",
         category: "operators",
         shape: "boolean",
         parts: [
           { type: "num", value: "" },
           { type: "text", value: "=" },
-          { type: "num", value: "" }
+          { type: "num", value: "50" }
         ],
-        titleVi: "So sánh bằng (a = b)",
+        titleVi: "So sánh bằng (a = 50)",
         summary: "Trả về ĐÚNG nếu hai giá trị bằng nhau (hoặc trùng khớp nội dung chữ).",
-        detail: "Dùng để kiểm tra đáp án hoặc đạt đúng số điểm mục tiêu.",
+        detail: "Dùng để kiểm tra đáp án hoặc đạt đúng mốc giá trị.",
         example: "Kiểm tra câu trả lời có bằng đáp án đúng không.",
         tip: "Dùng được cho cả số và chuỗi chữ ngắn.",
         simType: "say",
         text: "= Bằng nhau"
       },
       {
-        id: "gt-op",
-        category: "operators",
-        shape: "boolean",
-        parts: [
-          { type: "num", value: "" },
-          { type: "text", value: ">" },
-          { type: "num", value: "" }
-        ],
-        titleVi: "So sánh lớn hơn (a > b)",
-        summary: "Trả về ĐÚNG nếu giá trị bên trái lớn hơn giá trị bên phải.",
-        detail: "Dùng để kiểm tra vượt mốc điểm hoặc điều kiện thắng.",
-        example: "Kiểm tra điểm > 10.",
-        tip: "Rất phổ biến trong các bài toán điều kiện.",
-        simType: "say",
-        text: "> Lớn hơn"
-      },
-      {
         id: "and-op",
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "bool", value: "< A >" },
+          { type: "bool", value: "" },
           { type: "text", value: "and" },
-          { type: "bool", value: "< B >" }
+          { type: "bool", value: "" }
         ],
         titleVi: "Phép VÀ (<A> and <B>)",
         summary: "Trả về ĐÚNG chỉ khi CẢ HAI điều kiện A và B đều ĐÚNG.",
@@ -1607,9 +2295,9 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "bool", value: "< A >" },
+          { type: "bool", value: "" },
           { type: "text", value: "or" },
-          { type: "bool", value: "< B >" }
+          { type: "bool", value: "" }
         ],
         titleVi: "Phép HOẶC (<A> or <B>)",
         summary: "Trả về ĐÚNG khi ÍT NHẤT MỘT trong hai điều kiện A hoặc B là ĐÚNG.",
@@ -1625,7 +2313,7 @@
         shape: "boolean",
         parts: [
           { type: "text", value: "not" },
-          { type: "bool", value: "< A >" }
+          { type: "bool", value: "" }
         ],
         titleVi: "Phép PHỦ ĐỊNH (not <A>)",
         summary: "Đảo ngược kết quả điều kiện: nếu A ĐÚNG thì trả về SAI, nếu A SAI thì trả về ĐÚNG.",
@@ -1641,16 +2329,118 @@
         shape: "reporter",
         parts: [
           { type: "text", value: "join" },
-          { type: "num", value: "Xin chào " },
-          { type: "num", value: ":)" }
+          { type: "num", value: "apple" },
+          { type: "num", value: "banana" }
         ],
-        titleVi: "Nối chuỗi (join)",
+        titleVi: "Nối chuỗi (join apple banana)",
         summary: "Ghép hai đoạn chữ/giá trị liền nhau thành một chuỗi hoàn chỉnh.",
         detail: "Thường dùng để ghép lời nói kèm tên người chơi hoặc điểm số.",
-        example: "Ghép 'Điểm của bạn: ' với biến điểm.",
+        example: "Ghép 'Điểm: ' với biến điểm.",
         tip: "Nhớ thêm dấu cách nếu cần khoảng trắng giữa hai phần.",
         simType: "say",
-        text: "Xin chào :)"
+        text: "applebanana"
+      },
+      {
+        id: "letter-of",
+        category: "operators",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "letter" },
+          { type: "num", value: "1" },
+          { type: "text", value: "of" },
+          { type: "num", value: "apple" }
+        ],
+        titleVi: "Ký tự thứ (1) của (apple)",
+        summary: "Trả về ký tự ở vị trí số được chọn trong chuỗi văn bản (đếm từ 1).",
+        detail: "Dùng để kiểm tra từng chữ cái trong một từ.",
+        example: "letter 1 of apple trả về 'a'.",
+        tip: "Nếu vị trí vượt quá độ dài chuỗi sẽ trả về rỗng.",
+        simType: "say",
+        text: "Ký tự thứ 1: a"
+      },
+      {
+        id: "length-of",
+        category: "operators",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "length of" },
+          { type: "num", value: "apple" }
+        ],
+        titleVi: "Độ dài chuỗi (length of apple)",
+        summary: "Trả về số lượng ký tự có trong chuỗi văn bản.",
+        detail: "Giúp kiểm tra độ dài câu trả lời hoặc mật khẩu/từ khóa.",
+        example: "length of apple bằng 5.",
+        tip: "Dùng được cả với biến chứa chữ.",
+        simType: "say",
+        text: "Độ dài: 5 ký tự"
+      },
+      {
+        id: "contains-op",
+        category: "operators",
+        shape: "boolean",
+        parts: [
+          { type: "num", value: "apple" },
+          { type: "text", value: "contains" },
+          { type: "num", value: "a" },
+          { type: "text", value: "?" }
+        ],
+        titleVi: "(apple) có chứa (a)?",
+        summary: "Trả về ĐÚNG nếu chuỗi bên trái có chứa đoạn chữ/ký tự bên phải.",
+        detail: "Rất tiện khi kiểm tra từ khóa trong câu trả lời.",
+        example: "apple contains a? trả về ĐÚNG.",
+        tip: "Ghép vào khối điều kiện if hoặc wait until.",
+        simType: "say",
+        text: "✓ Có chứa 'a'"
+      },
+      {
+        id: "mod-op",
+        category: "operators",
+        shape: "reporter",
+        parts: [
+          { type: "num", value: "" },
+          { type: "text", value: "mod" },
+          { type: "num", value: "" }
+        ],
+        titleVi: "Chia lấy dư (a mod b)",
+        summary: "Trả về phần dư của phép chia số bên trái cho số bên phải.",
+        detail: "Thường dùng để kiểm tra số chẵn/lẻ (x mod 2 = 0) hoặc lặp theo chu kỳ.",
+        example: "10 mod 3 trả về 1.",
+        tip: "Rất hữu ích trong các bài toán tư duy số học.",
+        simType: "say",
+        text: "% Chia lấy dư mod"
+      },
+      {
+        id: "round-op",
+        category: "operators",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "round" },
+          { type: "num", value: "" }
+        ],
+        titleVi: "Làm tròn số (round)",
+        summary: "Làm tròn một số thập phân tới số nguyên gần nhất.",
+        detail: "Giúp hiển thị số gọn gàng hơn khi tính toán có số lẻ.",
+        example: "round(3.6) thành 4; round(3.2) thành 3.",
+        tip: "Dùng khi hiển thị điểm hoặc chỉ số đẹp mắt.",
+        simType: "say",
+        text: "≈ Làm tròn số"
+      },
+      {
+        id: "math-func-of",
+        category: "operators",
+        shape: "reporter",
+        parts: [
+          { type: "menu", value: "abs ▾" },
+          { type: "text", value: "of" },
+          { type: "num", value: "" }
+        ],
+        titleVi: "Hàm toán học (abs of ...)",
+        summary: "Tính giá trị tuyệt đối (abs), căn bậc hai (sqrt), lượng giác (sin, cos, tan), log, ln, mũ...",
+        detail: "Hỗ trợ nhiều phép toán học quen thuộc trong chương trình phổ thông.",
+        example: "abs of -15 trả về 15.",
+        tip: "Bấm vào 'abs ▾' để chọn hàm toán học khác.",
+        simType: "say",
+        text: "📐 Hàm toán học"
       },
 
       // VARIABLES
@@ -1660,14 +2450,14 @@
         shape: "stack",
         parts: [
           { type: "text", value: "set" },
-          { type: "menu", value: "score ▾" },
+          { type: "menu", value: "my variable ▾" },
           { type: "text", value: "to" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Đặt biến (score) bằng (0)",
-        summary: "Gán giá trị 0 cho biến 'score'.",
-        detail: "Thường dùng để đưa điểm số về 0 khi bắt đầu lượt chơi mới.",
-        example: "Đặt điểm ban đầu bằng 0.",
+        titleVi: "Đặt biến (my variable) bằng (0)",
+        summary: "Gán giá trị 0 cho biến 'my variable'.",
+        detail: "Thường dùng để đưa giá trị biến về 0 khi bắt đầu lượt chơi mới.",
+        example: "Đặt biến ban đầu bằng 0.",
         tip: "Nên đặt ở đầu chương trình.",
         simType: "resetScore"
       },
@@ -1677,15 +2467,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "change" },
-          { type: "menu", value: "score ▾" },
+          { type: "menu", value: "my variable ▾" },
           { type: "text", value: "by" },
           { type: "num", value: "1" }
         ],
-        titleVi: "Thay đổi biến (score) thêm (1)",
-        summary: "Cộng thêm 1 vào giá trị hiện tại của biến 'score'.",
-        detail: "Dùng để tăng điểm khi ghi điểm hoặc hoàn thành nhiệm vụ.",
-        example: "Cộng thêm 1 điểm mỗi lần thực hiện.",
-        tip: "Nhập số âm nếu muốn trừ điểm.",
+        titleVi: "Thay đổi biến (my variable) thêm (1)",
+        summary: "Cộng thêm 1 vào giá trị hiện tại của biến.",
+        detail: "Dùng để tăng điểm hoặc đếm số lần thực hiện.",
+        example: "Cộng thêm 1 mỗi lần ghi điểm.",
+        tip: "Nhập số âm nếu muốn giảm giá trị biến.",
         simType: "score",
         value: 1
       },
@@ -1695,15 +2485,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "show variable" },
-          { type: "menu", value: "score ▾" }
+          { type: "menu", value: "my variable ▾" }
         ],
-        titleVi: "Hiện biến (score)",
-        summary: "Hiển thị ô giá trị của biến 'score' trên sân khấu.",
+        titleVi: "Hiện biến (my variable)",
+        summary: "Hiển thị ô giá trị của biến trên sân khấu.",
         detail: "Giúp người chơi theo dõi trực tiếp biến số khi chạy chương trình.",
-        example: "Hiện biến điểm khi trò chơi bắt đầu.",
+        example: "Hiện biến khi trò chơi bắt đầu.",
         tip: "Có thể kết hợp với 'hide variable' để ẩn/hiện theo màn.",
         simType: "say",
-        text: "👁 Hiện biến score"
+        text: "👁 Hiện biến"
       },
       {
         id: "hide-var",
@@ -1711,15 +2501,210 @@
         shape: "stack",
         parts: [
           { type: "text", value: "hide variable" },
-          { type: "menu", value: "score ▾" }
+          { type: "menu", value: "my variable ▾" }
         ],
-        titleVi: "Ẩn biến (score)",
-        summary: "Ẩn ô hiển thị của biến 'score' khỏi sân khấu.",
+        titleVi: "Ẩn biến (my variable)",
+        summary: "Ẩn ô hiển thị của biến khỏi sân khấu.",
         detail: "Biến vẫn lưu giá trị bình thường nhưng không hiện trên màn hình.",
         example: "Ẩn biến khi chưa vào phần chơi.",
         tip: "Dùng khi muốn giao diện sân khấu gọn gàng hơn.",
         simType: "say",
-        text: "🙈 Ẩn biến score"
+        text: "🙈 Ẩn biến"
+      },
+
+      // LIST (DANH SÁCH)
+      {
+        id: "list-add",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "add" },
+          { type: "num", value: "thing" },
+          { type: "text", value: "to" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Thêm (thing) vào cuối danh sách (my list)",
+        summary: "Thêm một phần tử mới vào cuối danh sách và tăng độ dài danh sách thêm 1.",
+        detail: "Phần tử mới sẽ nằm ở vị trí cuối cùng của 'my list'.",
+        example: "Thêm tên nhân vật, từ vựng hoặc điểm số vào danh sách.",
+        tip: "Quan sát bảng 'my list' ở góc trên bên phải sân khấu khi chạy thử.",
+        simType: "listAdd",
+        value: "item"
+      },
+      {
+        id: "list-delete-at",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "delete" },
+          { type: "num", value: "1" },
+          { type: "text", value: "of" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Xóa phần tử thứ (1) khỏi danh sách (my list)",
+        summary: "Xóa phần tử ở vị trí chỉ định trong danh sách; các phần tử sau tự động dồn lên.",
+        detail: "Giúp loại bỏ một mục cụ thể khỏi danh sách.",
+        example: "Xóa phần tử đầu tiên (vị trí 1) của danh sách.",
+        tip: "Kiểm tra độ dài danh sách trước khi xóa vị trí lớn.",
+        simType: "listDeleteAt",
+        index: 1
+      },
+      {
+        id: "list-delete-all",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "delete all of" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Xóa toàn bộ phần tử của danh sách (my list)",
+        summary: "Xóa sạch mọi phần tử trong danh sách để độ dài danh sách trở về 0.",
+        detail: "Thường đặt ở đầu chương trình khi muốn làm mới danh sách.",
+        example: "Xóa danh sách cũ trước khi ghi danh sách mới.",
+        tip: "Cẩn thận vì thao tác này xóa hết dữ liệu hiện tại của list.",
+        simType: "listDeleteAll"
+      },
+      {
+        id: "list-insert-at",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "insert" },
+          { type: "num", value: "thing" },
+          { type: "text", value: "at" },
+          { type: "num", value: "1" },
+          { type: "text", value: "of" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Chèn (thing) vào vị trí (1) của danh sách (my list)",
+        summary: "Chèn phần tử mới vào đúng vị trí chỉ định và đẩy các phần tử sau lùi về sau.",
+        detail: "Khác với 'add ... to list' (thêm cuối), khối này chèn vào giữa hoặc đầu danh sách.",
+        example: "Chèn mục ưu tiên vào vị trí số 1.",
+        tip: "Đánh số thứ tự phần tử trong Scratch bắt đầu từ 1.",
+        simType: "listInsertAt",
+        value: "first",
+        index: 1
+      },
+      {
+        id: "list-replace-at",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "replace item" },
+          { type: "num", value: "1" },
+          { type: "text", value: "of" },
+          { type: "menu", value: "my list ▾" },
+          { type: "text", value: "with" },
+          { type: "num", value: "thing" }
+        ],
+        titleVi: "Thay phần tử thứ (1) của (my list) bằng (thing)",
+        summary: "Ghi đè giá trị mới lên phần tử tại vị trí đã chọn mà không làm thay đổi độ dài danh sách.",
+        detail: "Dùng để cập nhật nội dung của một mục có sẵn.",
+        example: "Cập nhật lại phần tử thứ 1 trong danh sách.",
+        tip: "Độ dài danh sách giữ nguyên sau khi thay thế.",
+        simType: "listReplaceAt",
+        index: 1,
+        value: "updated"
+      },
+      {
+        id: "list-item-at",
+        category: "list",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "item" },
+          { type: "num", value: "1" },
+          { type: "text", value: "of" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Giá trị phần tử thứ (1) của danh sách (my list)",
+        summary: "Trả về nội dung của phần tử nằm ở vị trí số được chọn trong danh sách.",
+        detail: "Dùng để đọc từng phần tử khi nói, so sánh hoặc ghép chuỗi.",
+        example: "Cho nhân vật đọc phần tử thứ 1 của danh sách.",
+        tip: "Nếu danh sách rỗng hoặc vượt quá độ dài sẽ không có phần tử tương ứng.",
+        simType: "listReadItem",
+        index: 1
+      },
+      {
+        id: "list-item-num",
+        category: "list",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "item #" },
+          { type: "text", value: "of" },
+          { type: "num", value: "thing" },
+          { type: "text", value: "in" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Vị trí (item #) của (thing) trong (my list)",
+        summary: "Trả về số thứ tự đầu tiên tìm thấy của phần tử cần tìm trong danh sách (trả về 0 nếu không có).",
+        detail: "Giúp tìm xem một giá trị đang nằm ở vị trí số mấy.",
+        example: "Tìm vị trí của một từ trong danh sách.",
+        tip: "Trả về 0 nếu giá trị không tồn tại trong list.",
+        simType: "listFindIndex",
+        value: "item"
+      },
+      {
+        id: "list-length",
+        category: "list",
+        shape: "reporter",
+        parts: [
+          { type: "text", value: "length of" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Số lượng phần tử của danh sách (length of my list)",
+        summary: "Trả về tổng số phần tử hiện có trong danh sách.",
+        detail: "Thường dùng làm số lần lặp cho khối 'repeat (length of list)' để duyệt hết danh sách.",
+        example: "Lặp đúng bằng độ dài danh sách để đọc từng phần tử.",
+        tip: "Danh sách rỗng có length bằng 0.",
+        simType: "listLength"
+      },
+      {
+        id: "list-contains",
+        category: "list",
+        shape: "boolean",
+        parts: [
+          { type: "menu", value: "my list ▾" },
+          { type: "text", value: "contains" },
+          { type: "num", value: "thing" },
+          { type: "text", value: "?" }
+        ],
+        titleVi: "Danh sách (my list) có chứa (thing)?",
+        summary: "Trả về ĐÚNG nếu danh sách có chứa phần tử đó, trả về SAI nếu không có.",
+        detail: "Dùng để kiểm tra trùng lặp hoặc kiểm tra xem mục có trong danh sách chưa.",
+        example: "Nếu danh sách chưa chứa từ này thì mới thêm vào.",
+        tip: "Ghép vào các khối điều kiện như if hoặc wait until.",
+        simType: "listContains",
+        value: "item"
+      },
+      {
+        id: "list-show",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "show list" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Hiện danh sách (show list my list)",
+        summary: "Hiển thị bảng danh sách trên sân khấu để người xem quan sát.",
+        detail: "Giúp theo dõi trực tiếp các phần tử khi thêm, xóa hoặc sửa.",
+        example: "Hiện danh sách khi mở phần luyện tập.",
+        tip: "Bảng 'my list' đang hiển thị ngay trên sân khấu bên dưới.",
+        simType: "listShow"
+      },
+      {
+        id: "list-hide",
+        category: "list",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "hide list" },
+          { type: "menu", value: "my list ▾" }
+        ],
+        titleVi: "Ẩn danh sách (hide list my list)",
+        summary: "Ẩn bảng danh sách khỏi sân khấu trong khi vẫn giữ nguyên dữ liệu bên trong.",
+        detail: "Giúp sân khấu gọn gàng hơn khi không cần xem bảng danh sách.",
+        example: "Ẩn danh sách khi chuyển sang màn khác.",
+        tip: "Dùng 'show list' để mở lại bất cứ lúc nào.",
+        simType: "listHide"
       },
 
       // MY BLOCKS
@@ -1998,6 +2983,40 @@
         color: "#0fbd8c"
       },
       {
+        id: "pen-change-color-param",
+        category: "pen",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "change pen" },
+          { type: "menu", value: "color ▾" },
+          { type: "text", value: "by" },
+          { type: "num", value: "10" }
+        ],
+        titleVi: "Thay đổi tham số bút (color) thêm (10)",
+        summary: "Điều chỉnh tham số màu sắc (color), độ bão hòa (saturation) hoặc độ sáng (brightness) của bút.",
+        detail: "Giúp đổi dần sắc thái mực vẽ qua từng nét.",
+        example: "Tăng tham số color thêm 10 sau mỗi nét vẽ.",
+        tip: "Có thể chọn color, saturation hoặc brightness.",
+        simType: "penSetColor"
+      },
+      {
+        id: "pen-set-color-param",
+        category: "pen",
+        shape: "stack",
+        parts: [
+          { type: "text", value: "set pen" },
+          { type: "menu", value: "color ▾" },
+          { type: "text", value: "to" },
+          { type: "num", value: "50" }
+        ],
+        titleVi: "Đặt tham số bút (color) bằng (50)",
+        summary: "Đặt giá trị số của tham số màu sắc, độ bão hòa hoặc độ sáng cho bút.",
+        detail: "Cho phép chọn chính xác mức tham số bút.",
+        example: "Đặt tham số color bằng 50 trước khi vẽ.",
+        tip: "Kết hợp với 'pen down' để vẽ ngay trên sân khấu.",
+        simType: "penSetColor"
+      },
+      {
         id: "pen-change-size",
         category: "pen",
         shape: "stack",
@@ -2019,15 +3038,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "set pen size to" },
-          { type: "num", value: "3" }
+          { type: "num", value: "1" }
         ],
-        titleVi: "Đặt độ dày nét bút bằng (3)",
+        titleVi: "Đặt độ dày nét bút bằng (1)",
         summary: "Đặt ngay độ dày nét bút về giá trị đã chọn.",
         detail: "Thường dùng để đưa nét vẽ về cỡ chuẩn.",
-        example: "Đặt cỡ bút bằng 3 trước khi vẽ.",
+        example: "Đặt cỡ bút bằng 1 trước khi vẽ.",
         tip: "Giúp nét vẽ đồng đều giữa các phần.",
         simType: "penSetSize",
-        value: 3
+        value: 1
       }
     ];
 
@@ -2047,7 +3066,9 @@
       penDown: false,
       penColor: "#0fbd8c",
       penColorIndex: 0,
-      penSize: 3
+      penSize: 3,
+      myList: ["cat", "dog"],
+      listVisible: true
     };
 
     const categoryBarEl = document.getElementById("categoryBar");
@@ -2061,6 +3082,9 @@
     const spriteFaceEl = document.getElementById("spriteFace");
     const dirArrowEl = document.getElementById("dirArrow");
     const speechBubbleEl = document.getElementById("speechBubble");
+    const listWatcherEl = document.getElementById("listWatcher");
+    const listWatcherItemsEl = document.getElementById("listWatcherItems");
+    const listWatcherFooterEl = document.getElementById("listWatcherFooter");
     const coordDisplayEl = document.getElementById("coordDisplay");
     const scoreDisplayEl = document.getElementById("scoreDisplay");
     const stageLogEl = document.getElementById("stageLog");
@@ -2150,6 +3174,32 @@
       syncCanvasSize();
       const ctx = drawCanvasEl.getContext("2d");
       ctx.clearRect(0, 0, drawCanvasEl.width, drawCanvasEl.height);
+    }
+
+    function renderListWatcher() {
+      listWatcherEl.style.display = state.listVisible ? "block" : "none";
+      listWatcherItemsEl.innerHTML = "";
+
+      if (state.myList.length === 0) {
+        const emptyEl = document.createElement("div");
+        emptyEl.style.color = "#94a3b8";
+        emptyEl.style.textAlign = "center";
+        emptyEl.style.padding = "8px 4px";
+        emptyEl.textContent = "(danh sách trống)";
+        listWatcherItemsEl.appendChild(emptyEl);
+      } else {
+        state.myList.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "list-row";
+          row.innerHTML = `
+            <span class="list-idx">${idx + 1}</span>
+            <span class="list-val">${item}</span>
+          `;
+          listWatcherItemsEl.appendChild(row);
+        });
+      }
+
+      listWatcherFooterEl.textContent = `length: ${state.myList.length}`;
     }
 
     function renderCategories() {
@@ -2287,6 +3337,14 @@
         box.appendChild(note);
         innerScriptSlot.appendChild(box);
       }
+
+      if (block.category === "list") {
+        const listInfo = document.createElement("div");
+        listInfo.className = "list-preview-box";
+        const contentText = state.myList.length ? state.myList.map((v, i) => `${i + 1}: "${v}"`).join(", ") : "trống";
+        listInfo.innerHTML = `<strong>Trạng thái hiện tại của "my list":</strong> [${contentText}] (length = ${state.myList.length})`;
+        innerScriptSlot.appendChild(listInfo);
+      }
     }
 
     function showBubble(text) {
@@ -2311,6 +3369,8 @@
 
     function updateStageVisual() {
       clampCoords();
+      renderListWatcher();
+
       const pxX = state.x;
       const pxY = -state.y;
       const scaleFactor = state.size / 100;
@@ -2445,6 +3505,11 @@
           showBubble(`Âm lượng ${state.volume}%`);
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Âm lượng hiện tại: ${state.volume}%.`;
           break;
+        case "setVolume":
+          state.volume = block.value ?? 100;
+          showBubble(`Âm lượng ${state.volume}%`);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt âm lượng: ${state.volume}%.`;
+          break;
         case "score":
           state.score += block.value || 1;
           showBubble(`+ ${block.value || 1} điểm`);
@@ -2454,6 +3519,92 @@
           state.score = 0;
           showBubble("score = 0");
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt score về 0.`;
+          break;
+        case "listAdd": {
+          state.listVisible = true;
+          const newItem = `${block.value}_${state.myList.length + 1}`;
+          state.myList.push(newItem);
+          showBubble(`+ ${newItem}`);
+          stageLogEl.textContent = `Đã thêm "${newItem}" vào my list (length = ${state.myList.length}).`;
+          break;
+        }
+        case "listDeleteAt": {
+          state.listVisible = true;
+          if (state.myList.length > 0) {
+            const removed = state.myList.shift();
+            showBubble(`Xóa "${removed}"`);
+            stageLogEl.textContent = `Đã xóa phần tử đầu "${removed}" khỏi my list (length = ${state.myList.length}).`;
+          } else {
+            showBubble("List rỗng");
+            stageLogEl.textContent = `Danh sách my list đang rỗng, không có phần tử để xóa.`;
+          }
+          break;
+        }
+        case "listDeleteAll":
+          state.listVisible = true;
+          state.myList = [];
+          showBubble("Đã xóa list");
+          stageLogEl.textContent = `Đã xóa toàn bộ phần tử của my list (length = 0).`;
+          break;
+        case "listInsertAt": {
+          state.listVisible = true;
+          const inserted = `${block.value}_${state.myList.length + 1}`;
+          state.myList.unshift(inserted);
+          showBubble(`Chèn "${inserted}"`);
+          stageLogEl.textContent = `Đã chèn "${inserted}" vào vị trí 1 của my list (length = ${state.myList.length}).`;
+          break;
+        }
+        case "listReplaceAt": {
+          state.listVisible = true;
+          if (state.myList.length > 0) {
+            const oldVal = state.myList[0];
+            state.myList[0] = `${block.value}_${state.myList.length}`;
+            showBubble(`Sửa #1`);
+            stageLogEl.textContent = `Đã thay phần tử #1 ("${oldVal}") thành "${state.myList[0]}".`;
+          } else {
+            state.myList.push(`${block.value}_1`);
+            showBubble("Thêm #1");
+            stageLogEl.textContent = `Danh sách rỗng nên đã thêm phần tử đầu tiên "${state.myList[0]}".`;
+          }
+          break;
+        }
+        case "listReadItem": {
+          state.listVisible = true;
+          const val = state.myList[0] ?? "(trống)";
+          showBubble(`#1: ${val}`);
+          stageLogEl.textContent = `Phần tử thứ 1 của my list là "${val}".`;
+          break;
+        }
+        case "listFindIndex": {
+          state.listVisible = true;
+          const target = state.myList[state.myList.length - 1] || "cat";
+          const pos = state.myList.indexOf(target) + 1;
+          showBubble(`Vị trí: ${pos}`);
+          stageLogEl.textContent = `Phần tử "${target}" nằm ở vị trí số ${pos} trong my list.`;
+          break;
+        }
+        case "listLength":
+          state.listVisible = true;
+          showBubble(`length: ${state.myList.length}`);
+          stageLogEl.textContent = `Độ dài hiện tại của my list là ${state.myList.length}.`;
+          break;
+        case "listContains": {
+          state.listVisible = true;
+          const checkVal = state.myList[0] || "cat";
+          const hasIt = state.myList.includes(checkVal);
+          showBubble(hasIt ? "Đúng (true)" : "Sai (false)");
+          stageLogEl.textContent = `Kiểm tra my list có chứa "${checkVal}"? -> ${hasIt ? "ĐÚNG" : "SAI"}.`;
+          break;
+        }
+        case "listShow":
+          state.listVisible = true;
+          showBubble("Hiện my list");
+          stageLogEl.textContent = `Đã hiện bảng my list trên sân khấu.`;
+          break;
+        case "listHide":
+          state.listVisible = false;
+          showBubble("Ẩn my list");
+          stageLogEl.textContent = `Đã ẩn bảng my list khỏi sân khấu.`;
           break;
         case "penEraseAll":
           eraseAllCanvas();
@@ -2487,7 +3638,7 @@
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Độ dày nét bút hiện tại: ${state.penSize}px.`;
           break;
         case "penSetSize":
-          state.penSize = block.value ?? 3;
+          state.penSize = block.value ?? 1;
           showBubble(`Cỡ bút ${state.penSize}px`);
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt độ dày nét bút bằng ${state.penSize}px.`;
           break;
@@ -2543,16 +3694,21 @@
           state.volume = 100;
           state.score = 0;
           state.penDown = false;
+          state.listVisible = true;
+          state.myList = ["cat", "dog"];
           spriteEl.style.opacity = "1";
           eraseAllCanvas();
           showBubble(":) Sẵn sàng!");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt lại vị trí giữa, hướng ngang phải và xóa nét vẽ cũ.`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt lại vị trí giữa, hướng ngang phải, xóa nét vẽ và khôi phục my list.`;
           break;
         default:
           showBubble(":)");
       }
 
       updateStageVisual();
+      if (getBlock(state.blockId).category === "list") {
+        renderDetail();
+      }
     }
 
     document.getElementById("runBlockBtn").addEventListener("click", runSelectedBlock);
