@@ -42,7 +42,7 @@
     .topbar {
       background: #4c97ff;
       color: #ffffff;
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -58,14 +58,11 @@
       flex-wrap: wrap;
     }
 
-    .brand-logo-img {
-      height: 58px;
-      width: auto;
-      max-width: 260px;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    .topbar-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
     }
 
     .topbar-badge {
@@ -86,7 +83,7 @@
       margin: 16px auto;
       padding: 0 14px 24px;
       display: grid;
-      grid-template-columns: 116px 356px 1fr;
+      grid-template-columns: 116px 368px 1fr;
       gap: 14px;
       align-items: start;
     }
@@ -187,8 +184,7 @@
       gap: 10px;
     }
 
-    .scratch-block-btn {
-      appearance: none;
+    .scratch-block-card {
       border: 2px solid transparent;
       background: transparent;
       padding: 2px;
@@ -200,11 +196,11 @@
       max-width: 100%;
     }
 
-    .scratch-block-btn:hover {
+    .scratch-block-card:hover {
       transform: translateX(3px);
     }
 
-    .scratch-block-btn.selected {
+    .scratch-block-card.selected {
       border-color: #0f172a;
       box-shadow: 0 0 0 3px rgba(76, 151, 255, 0.28);
     }
@@ -290,6 +286,37 @@
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
     }
 
+    .block-num-input {
+      appearance: textfield;
+      -moz-appearance: textfield;
+      width: 50px;
+      min-width: 36px;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .block-num-input::-webkit-outer-spin-button,
+    .block-num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .block-num-input:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+      background: #fffef0;
+    }
+
     .block-arg-menu {
       background: rgba(0, 0, 0, 0.18);
       color: #ffffff;
@@ -340,6 +367,21 @@
       color: #ffffff;
       font-size: 0.82rem;
       font-weight: 700;
+    }
+
+    .btn-reset-args {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset-args:hover {
+      background: #e2e8f0;
     }
 
     .detail-title {
@@ -519,62 +561,42 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 64px;
-      height: 64px;
-      margin-left: -32px;
-      margin-top: -32px;
+      width: 66px;
+      height: 66px;
+      margin-left: -33px;
+      margin-top: -33px;
       border-radius: 50%;
-      background: #ffbf00;
-      border: 2px solid #d97706;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
       color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
-      transition: transform 0.22s ease, opacity 0.22s ease;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+      transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
       z-index: 2;
-    }
-
-    .vertical-face {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 0.92;
-      font-weight: 900;
-      font-size: 1.05rem;
       user-select: none;
     }
 
-    .vertical-face .eye-row {
-      font-size: 0.95rem;
-      letter-spacing: 0;
-    }
-
-    .vertical-face .mouth-row {
-      font-size: 1.05rem;
-      margin-top: -1px;
-    }
-
-    .dir-indicator {
-      position: absolute;
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: #b45309;
+    .cat-icon {
+      font-size: 2.15rem;
       line-height: 1;
       pointer-events: none;
     }
 
-    .sprite.facing-right .dir-indicator {
-      right: 4px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .sprite.facing-left .dir-indicator {
-      left: 4px;
-      top: 50%;
-      transform: translateY(-50%);
+    .dir-indicator {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      background: #4c97ff;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.2;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .speech-bubble {
@@ -712,17 +734,11 @@
 <body>
   <header class="topbar">
     <div class="topbar-brand">
-      <img
-        src="./logo-scratch.png"
-        alt="HOW TO code IN SCRATCH"
-        class="brand-logo-img"
-        onerror="this.style.display='none'; document.getElementById('logoFallbackText').style.display='inline';"
-      />
-      <span id="logoFallbackText" style="display:none; font-weight:800; font-size:1.1rem;">HOW TO code IN SCRATCH</span>
-      <span class="topbar-badge">Bấm vào từng ô để xem chức năng</span>
+      <h1 class="topbar-title">HOW TO code IN SCRATCH</h1>
+      <span class="topbar-badge">Bấm vào từng ô để xem chức năng &amp; sửa số trực tiếp</span>
     </div>
     <div class="topbar-hint">
-      1. Chọn nhóm màu bên trái &rarr; 2. Bấm vào ô lệnh &rarr; 3. Xem giải thích &amp; chạy thử
+      1. Chọn nhóm màu bên trái &rarr; 2. Bấm ô lệnh (hoặc sửa số trên ô) &rarr; 3. Chạy thử
     </div>
   </header>
 
@@ -751,13 +767,10 @@
 
         <div class="stage-box" id="stageBox">
           <canvas class="draw-canvas" id="drawCanvas"></canvas>
-          <div class="speech-bubble" id="speechBubble">:</div>
-          <div class="sprite facing-right" id="sprite">
-            <span class="vertical-face" id="spriteFace">
-              <span class="eye-row">:</span>
-              <span class="mouth-row">)</span>
-            </span>
-            <span class="dir-indicator" id="dirArrow">▸</span>
+          <div class="speech-bubble" id="speechBubble">Meow!</div>
+          <div class="sprite" id="sprite">
+            <span class="cat-icon" id="catIcon">🐱</span>
+            <span class="dir-indicator" id="dirBadge">90°</span>
           </div>
           <div class="list-watcher" id="listWatcher">
             <div class="list-watcher-title">my list</div>
@@ -767,12 +780,12 @@
         </div>
 
         <div class="stage-status">
-          <span id="coordDisplay">x: 0 | y: 0 | hướng ngang: phải (90°) | bút: đang nhấc bút</span>
+          <span id="coordDisplay">x: 0 | y: 0 | góc hướng: 90° | bút: đang nhấc bút</span>
           <span id="scoreDisplay">Biến điểm (score): 0 | âm lượng: 100% | cỡ bút: 3px</span>
         </div>
 
         <div class="stage-log" id="stageLog">
-          Hãy bấm vào một ô khối lệnh ở cột giữa để xem chức năng và bấm "Chạy thử lệnh đang chọn".
+          Hãy bấm vào một ô khối lệnh ở cột giữa (hoặc sửa số trực tiếp trên ô) rồi bấm "Chạy thử lệnh đang chọn".
         </div>
       </div>
     </section>
@@ -801,13 +814,13 @@
         shape: "stack",
         parts: [
           { type: "text", value: "move" },
-          { type: "num", value: "10" },
+          { type: "num", value: "20" },
           { type: "text", value: "steps" }
         ],
-        titleVi: "Di chuyển (10) bước",
-        summary: "Đẩy nhân vật mặt cười dựng đứng tiến về phía trước theo hướng ngang hiện tại một đoạn bằng số bước đã nhập.",
-        detail: "Nếu bút vẽ đang đặt xuống (pen down), khi nhân vật di chuyển sẽ để lại đường vẽ trên sân khấu.",
-        example: "Dùng để nhân vật bước đi hoặc vẽ đoạn thẳng khi bật pen down.",
+        titleVi: "Di chuyển bước",
+        summary: "Đẩy chú mèo tiến về phía trước theo góc hướng hiện tại một đoạn bằng số bước đã nhập.",
+        detail: "Nếu bút vẽ đang đặt xuống (pen down), khi chú mèo di chuyển sẽ để lại đường vẽ trên sân khấu.",
+        example: "Sửa số bước trên ô rồi bấm 'Chạy thử lệnh đang chọn'.",
         tip: "Kết hợp với 'pen down' và 'move' để thấy rõ nét vẽ.",
         simType: "move",
         value: 20
@@ -821,13 +834,13 @@
           { type: "num", value: "15" },
           { type: "text", value: "degrees" }
         ],
-        titleVi: "Xoay phải (15) độ",
-        summary: "Xoay góc hướng của nhân vật theo chiều kim đồng hồ và cập nhật hướng nhìn ngang trái/phải.",
-        detail: "Nhân vật dùng kiểu hướng ngang (trái/phải) nên mặt cười dựng đứng luôn giữ thẳng đứng và đổi hướng trái/phải tự nhiên.",
-        example: "Xoay góc để đổi chiều nhìn sang trái hoặc phải.",
-        tip: "Khi góc hướng nằm ở nửa trái (từ 180° đến 360°), hướng nhìn sẽ chuyển sang trái.",
+        titleVi: "Xoay phải theo độ",
+        summary: "Xoay chú mèo theo chiều kim đồng hồ thêm số độ đã nhập mỗi lần thực hiện.",
+        detail: "Góc direction tăng thêm đúng số độ trên ô sau mỗi lần chạy, tạo chuyển động quay tròn từng nấc.",
+        example: "Xoay liên tục 24 lần × 15° = 360° để quay trọn một vòng.",
+        tip: "Có thể sửa 15 thành 45 hoặc 90 ngay trên ô lệnh để thử.",
         simType: "turn",
-        value: 45
+        value: 15
       },
       {
         id: "turn-left",
@@ -838,13 +851,13 @@
           { type: "num", value: "15" },
           { type: "text", value: "degrees" }
         ],
-        titleVi: "Xoay trái (15) độ",
-        summary: "Xoay góc hướng ngược chiều kim đồng hồ và đổi chiều nhìn ngang của nhân vật.",
-        detail: "Giúp nhân vật quay sang trái hoặc phải tùy góc hướng hiện tại.",
-        example: "Nhấn phím mũi tên trái -> xoay và hướng sang trái.",
-        tip: "Xem hướng ngang hiện tại ngay ở dòng trạng thái bên dưới sân khấu.",
+        titleVi: "Xoay trái theo độ",
+        summary: "Xoay chú mèo ngược chiều kim đồng hồ thêm số độ đã nhập mỗi lần thực hiện.",
+        detail: "Góc direction giảm đi đúng số độ trên ô sau mỗi lần chạy, giúp chú mèo quay ngược chiều kim đồng hồ.",
+        example: "Dùng khi cần đổi hướng xoay ngược chiều kim đồng hồ từng bước.",
+        tip: "Xem góc direction hiện tại ngay ở dòng trạng thái bên dưới sân khấu.",
         simType: "turn",
-        value: -45
+        value: -15
       },
       {
         id: "go-to-random",
@@ -855,9 +868,9 @@
           { type: "menu", value: "random position ▾" }
         ],
         titleVi: "Đi tới (vị trí ngẫu nhiên)",
-        summary: "Dịch chuyển ngay lập tức nhân vật đến một vị trí bất kỳ trên sân khấu.",
+        summary: "Dịch chuyển ngay lập tức chú mèo đến một vị trí bất kỳ trên sân khấu.",
         detail: "Nếu bút đang hạ xuống, sẽ vẽ một nét thẳng từ vị trí cũ tới vị trí mới.",
-        example: "Đưa nhân vật tới vị trí ngẫu nhiên trên sân khấu.",
+        example: "Đưa chú mèo tới vị trí ngẫu nhiên trên sân khấu.",
         tip: "Nhấc bút (pen up) trước khi chuyển vị trí nếu không muốn vẽ đường nối.",
         simType: "randomPos"
       },
@@ -871,10 +884,10 @@
           { type: "text", value: "y:" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Đi tới điểm có tọa độ x: (0) y: (0)",
-        summary: "Đưa nhân vật thẳng tới tọa độ (x, y) xác định trên sân khấu (tâm là x = 0, y = 0).",
+        titleVi: "Đi tới điểm có tọa độ x, y",
+        summary: "Đưa chú mèo thẳng tới tọa độ (x, y) xác định trên sân khấu (tâm là x = 0, y = 0).",
         detail: "Trục x ngang từ trái sang phải, trục y dọc từ dưới lên trên.",
-        example: "Đưa nhân vật về tâm sân khấu (0, 0).",
+        example: "Sửa x và y trên ô để đưa chú mèo tới tọa độ mong muốn.",
         tip: "Dùng để đặt lại điểm xuất phát trước khi vẽ hình.",
         simType: "goXY",
         x: 0,
@@ -890,11 +903,11 @@
           { type: "text", value: "secs to" },
           { type: "menu", value: "random position ▾" }
         ],
-        titleVi: "Lướt trong (1) giây tới (vị trí ngẫu nhiên)",
-        summary: "Làm nhân vật trượt đến vị trí ngẫu nhiên trên sân khấu.",
+        titleVi: "Lướt tới (vị trí ngẫu nhiên)",
+        summary: "Làm chú mèo trượt đến vị trí ngẫu nhiên trên sân khấu.",
         detail: "Tạo cảm giác chuyển động mượt mà thay vì nhảy tức thì.",
-        example: "Cho nhân vật lướt đến vị trí ngẫu nhiên.",
-        tip: "Kết hợp với 'stamp' để đóng dấu hình mặt cười tại vị trí mới.",
+        example: "Cho chú mèo lướt đến vị trí ngẫu nhiên.",
+        tip: "Kết hợp với 'stamp' để đóng dấu hình chú mèo tại vị trí mới.",
         simType: "randomPos"
       },
       {
@@ -909,10 +922,10 @@
           { type: "text", value: "y:" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Lướt trong (1) giây tới x: (0) y: (0)",
-        summary: "Đưa nhân vật di chuyển tới tọa độ (x, y) chỉ định trong số giây đã chọn.",
-        detail: "Rất hữu ích khi muốn đưa nhân vật tới một điểm cố định trên sân khấu.",
-        example: "Lướt tới vị trí đích sau khi hoàn thành một bước.",
+        titleVi: "Lướt tới tọa độ x, y",
+        summary: "Đưa chú mèo di chuyển tới tọa độ (x, y) chỉ định trong số giây đã chọn.",
+        detail: "Rất hữu ích khi muốn đưa chú mèo tới một điểm cố định trên sân khấu.",
+        example: "Sửa x, y trực tiếp trên ô để kiểm tra điểm đến.",
         tip: "Nếu đang bật pen down, đường đi sẽ được vẽ lại.",
         simType: "goXY",
         x: 0,
@@ -926,11 +939,11 @@
           { type: "text", value: "point in direction" },
           { type: "num", value: "90" }
         ],
-        titleVi: "Đặt hướng nhìn theo góc (90)",
-        summary: "Đặt hướng nhìn của nhân vật theo góc chỉ định (90 là sang phải, -90 là sang trái).",
-        detail: "Với kiểu hướng ngang, 90° hướng sang phải và -90° hướng sang trái.",
-        example: "Đặt hướng 90 để nhân vật nhìn sang phải.",
-        tip: "Dùng -90 khi muốn nhân vật nhìn sang trái.",
+        titleVi: "Đặt hướng nhìn theo góc độ",
+        summary: "Đặt góc hướng của chú mèo theo số đo độ chỉ định (90 là sang phải, 180 là xuống dưới, -90 là sang trái, 0 là lên trên).",
+        detail: "Trong Scratch, 90° là hướng sang phải và mỗi lần xoay phải sẽ tăng dần góc.",
+        example: "Sửa góc độ trên ô rồi chạy thử để chú mèo quay theo góc đó.",
+        tip: "Dùng để đặt lại góc hướng trước khi vẽ hình hoặc di chuyển.",
         simType: "setDir",
         dir: 90
       },
@@ -943,8 +956,8 @@
           { type: "menu", value: "mouse-pointer ▾" }
         ],
         titleVi: "Hướng về phía (con trỏ chuột)",
-        summary: "Hướng nhân vật về phía con trỏ chuột hoặc đối tượng được chọn.",
-        detail: "Trong trò chơi đuổi bắt hoặc điều khiển, giúp nhân vật đổi hướng phù hợp.",
+        summary: "Hướng chú mèo về phía con trỏ chuột hoặc đối tượng được chọn.",
+        detail: "Trong trò chơi đuổi bắt hoặc điều khiển, giúp chú mèo đổi hướng phù hợp.",
         example: "Quay mặt về phía mục tiêu hoặc con trỏ chuột.",
         tip: "Có thể kết hợp với 'move' để tiến về phía mục tiêu.",
         simType: "say",
@@ -956,13 +969,13 @@
         shape: "stack",
         parts: [
           { type: "text", value: "change x by" },
-          { type: "num", value: "10" }
+          { type: "num", value: "20" }
         ],
-        titleVi: "Thay đổi tọa độ x thêm (10)",
-        summary: "Dịch chuyển nhân vật theo phương ngang: số dương sang phải, số âm sang trái.",
-        detail: "Luôn dịch ngang theo trục x bất kể hướng xoay của nhân vật.",
-        example: "Nhấn phím mũi tên phải để tăng x.",
-        tip: "Dùng 'change x by -20' để dịch sang trái.",
+        titleVi: "Thay đổi tọa độ x",
+        summary: "Dịch chuyển chú mèo theo phương ngang: số dương sang phải, số âm sang trái.",
+        detail: "Luôn dịch ngang theo trục x bất kể góc xoay của chú mèo.",
+        example: "Sửa số dương hoặc số âm trên ô để thấy chú mèo dịch trái/phải.",
+        tip: "Nhập số âm để dịch sang trái.",
         simType: "changeX",
         value: 20
       },
@@ -974,10 +987,10 @@
           { type: "text", value: "set x to" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Đặt tọa độ x bằng (0)",
+        titleVi: "Đặt tọa độ x",
         summary: "Đặt ngay lập tức tọa độ ngang x về giá trị đã nhập, giữ nguyên y.",
-        detail: "Thường dùng để đưa nhân vật về đường giữa theo chiều ngang.",
-        example: "Đưa x về 0 khi bắt đầu hoặc reset.",
+        detail: "Thường dùng để đưa chú mèo về đường giữa theo chiều ngang.",
+        example: "Đưa x về 0 hoặc giá trị x tùy chọn.",
         tip: "Khác với 'change x by': 'set x to' gán trực tiếp giá trị.",
         simType: "setX",
         value: 0
@@ -988,12 +1001,12 @@
         shape: "stack",
         parts: [
           { type: "text", value: "change y by" },
-          { type: "num", value: "10" }
+          { type: "num", value: "15" }
         ],
-        titleVi: "Thay đổi tọa độ y thêm (10)",
-        summary: "Dịch chuyển nhân vật theo phương thẳng đứng: số dương đi lên, số âm đi xuống.",
+        titleVi: "Thay đổi tọa độ y",
+        summary: "Dịch chuyển chú mèo theo phương thẳng đứng: số dương đi lên, số âm đi xuống.",
         detail: "Dùng để tạo chuyển động lên xuống hoặc nhảy.",
-        example: "Tăng y để nhân vật nhích lên trên.",
+        example: "Sửa số dương hoặc số âm để đưa chú mèo lên trên hoặc xuống dưới.",
         tip: "Nhập số âm để di chuyển xuống dưới.",
         simType: "changeY",
         value: 15
@@ -1006,11 +1019,11 @@
           { type: "text", value: "set y to" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Đặt tọa độ y bằng (0)",
+        titleVi: "Đặt tọa độ y",
         summary: "Đặt ngay lập tức tọa độ dọc y về giá trị đã nhập, giữ nguyên x.",
-        detail: "Giúp giữ nhân vật ở độ cao cố định trên sân khấu.",
+        detail: "Giúp giữ chú mèo ở độ cao cố định trên sân khấu.",
         example: "Đặt y về 0 để trở về đường ngang giữa.",
-        tip: "Hữu ích khi kiểm soát độ cao nhân vật.",
+        tip: "Hữu ích khi kiểm soát độ cao chú mèo.",
         simType: "setY",
         value: 0
       },
@@ -1022,10 +1035,10 @@
           { type: "text", value: "if on edge, bounce" }
         ],
         titleVi: "Nếu chạm cạnh thì bật lại",
-        summary: "Khi nhân vật chạm vào mép sân khấu, tự động quay đầu ngược lại để không đi ra ngoài.",
-        detail: "Rất hay dùng khi cho nhân vật chạy qua lại liên tục trên màn hình.",
-        example: "Đặt trong vòng lặp để nhân vật chạm biên là quay lại.",
-        tip: "Kết hợp với hướng ngang giúp nhân vật đổi chiều trái/phải gọn gàng.",
+        summary: "Khi chú mèo chạm vào mép sân khấu, tự động quay đầu ngược lại để không đi ra ngoài.",
+        detail: "Rất hay dùng khi cho chú mèo chạy qua lại liên tục trên màn hình.",
+        example: "Đặt trong vòng lặp để chú mèo chạm biên là quay lại.",
+        tip: "Đổi góc hướng 180° khi chạm mép sân khấu.",
         simType: "bounce"
       },
       {
@@ -1034,15 +1047,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "set rotation style" },
-          { type: "menu", value: "left-right ▾" }
+          { type: "menu", value: "all around ▾" }
         ],
-        titleVi: "Đặt kiểu xoay (left-right)",
-        summary: "Chọn kiểu xoay cho nhân vật, phổ biến nhất là left-right (chỉ lật trái/phải theo phương ngang).",
-        detail: "Giúp nhân vật mặt cười dựng đứng luôn giữ thẳng đứng khi quay sang trái hoặc sang phải.",
-        example: "Đặt left-right để nhân vật luôn dựng đứng.",
-        tip: "Phù hợp cho nhân vật đi ngang trên sân khấu.",
+        titleVi: "Đặt kiểu xoay (all around)",
+        summary: "Chọn kiểu xoay cho chú mèo: all around cho phép xoay trọn góc theo lệnh turn.",
+        detail: "Khi dùng all around, chú mèo sẽ xoay nghiêng đúng theo từng nấc mỗi lần chạy lệnh turn.",
+        example: "Dùng cho các bài xoay góc hoặc vẽ hình đối xứng.",
+        tip: "Bấm 'Chạy thử lệnh đang chọn' để đặt góc về 90° và thử xoay tiếp.",
         simType: "setDir",
-        dir: 270
+        dir: 90
       },
       {
         id: "rep-x-pos",
@@ -1050,9 +1063,9 @@
         shape: "reporter",
         parts: [{ type: "text", value: "x position" }],
         titleVi: "Giá trị tọa độ ngang (x position)",
-        summary: "Trả về vị trí hiện tại của nhân vật theo trục ngang x.",
-        detail: "Dùng để kiểm tra vị trí trái/phải của nhân vật trên sân khấu.",
-        example: "Kiểm tra x position > 100 để biết nhân vật đã sang phải.",
+        summary: "Trả về vị trí hiện tại của chú mèo theo trục ngang x.",
+        detail: "Dùng để kiểm tra vị trí trái/phải của chú mèo trên sân khấu.",
+        example: "Kiểm tra x position > 100 để biết chú mèo đã sang phải.",
         tip: "Xem giá trị x trực tiếp ngay dưới sân khấu.",
         simType: "say",
         text: "x hiện tại"
@@ -1063,9 +1076,9 @@
         shape: "reporter",
         parts: [{ type: "text", value: "y position" }],
         titleVi: "Giá trị tọa độ dọc (y position)",
-        summary: "Trả về vị trí hiện tại của nhân vật theo trục dọc y.",
-        detail: "Dùng để kiểm tra độ cao trên/dưới của nhân vật.",
-        example: "Kiểm tra y position < -50 khi nhân vật rơi xuống.",
+        summary: "Trả về vị trí hiện tại của chú mèo theo trục dọc y.",
+        detail: "Dùng để kiểm tra độ cao trên/dưới của chú mèo.",
+        example: "Kiểm tra y position < -50 khi chú mèo rơi xuống.",
         tip: "Xem giá trị y trực tiếp ngay dưới sân khấu.",
         simType: "say",
         text: "y hiện tại"
@@ -1076,10 +1089,10 @@
         shape: "reporter",
         parts: [{ type: "text", value: "direction" }],
         titleVi: "Giá trị góc hướng (direction)",
-        summary: "Trả về góc hướng hiện tại của nhân vật.",
-        detail: "Dùng để theo dõi hoặc điều chỉnh hướng nhìn của nhân vật.",
+        summary: "Trả về góc hướng hiện tại của chú mèo.",
+        detail: "Dùng để theo dõi hoặc điều chỉnh góc quay của chú mèo.",
         example: "Đưa giá trị direction vào lời thoại.",
-        tip: "Xem hướng hiện tại ngay ở dòng trạng thái bên dưới sân khấu.",
+        tip: "Xem góc hướng hiện tại ngay ở dòng trạng thái bên dưới sân khấu.",
         simType: "say",
         text: "Góc direction"
       },
@@ -1096,10 +1109,10 @@
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
         ],
-        titleVi: "Nói (Hello!) trong (2) giây",
-        summary: "Hiện bong bóng lời thoại trên đầu nhân vật trong khoảng thời gian đã chọn.",
-        detail: "Giúp nhân vật hiển thị lời chào, gợi ý hoặc biểu cảm ngắn gọn.",
-        example: "Nhân vật nói 'Hello!' trong 2 giây.",
+        titleVi: "Nói trong vài giây",
+        summary: "Hiện bong bóng lời thoại trên đầu chú mèo trong khoảng thời gian đã chọn.",
+        detail: "Giúp chú mèo hiển thị lời chào, gợi ý hoặc biểu cảm ngắn gọn.",
+        example: "Chú mèo nói 'Hello!' trong 2 giây.",
         tip: "Có thể nhập chữ tiếng Việt hoặc biểu tượng vào ô trắng.",
         simType: "say",
         text: "Hello!"
@@ -1112,7 +1125,7 @@
           { type: "text", value: "say" },
           { type: "num", value: "Hello!" }
         ],
-        titleVi: "Nói (Hello!)",
+        titleVi: "Nói",
         summary: "Hiển thị lời thoại liên tục cho đến khi có lệnh nói khác hoặc xóa nội dung.",
         detail: "Khác với 'say for ... seconds', khối này không tự tắt sau vài giây.",
         example: "Hiển thị trạng thái hoặc thông báo cố định.",
@@ -1131,10 +1144,10 @@
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
         ],
-        titleVi: "Nghĩ (Hmm...) trong (2) giây",
-        summary: "Hiển thị bong bóng suy nghĩ trên đầu nhân vật trong khoảng thời gian đã chọn.",
-        detail: "Tạo nét biểu cảm đang suy nghĩ hoặc cân nhắc cho nhân vật.",
-        example: "Nhân vật suy nghĩ trước khi đưa ra đáp án.",
+        titleVi: "Nghĩ trong vài giây",
+        summary: "Hiển thị bong bóng suy nghĩ trên đầu chú mèo trong khoảng thời gian đã chọn.",
+        detail: "Tạo nét biểu cảm đang suy nghĩ hoặc cân nhắc cho chú mèo.",
+        example: "Chú mèo suy nghĩ trước khi đưa ra đáp án.",
         tip: "Phù hợp cho truyện kể hoặc câu đố tương tác.",
         simType: "say",
         text: "💭 Hmm..."
@@ -1147,9 +1160,9 @@
           { type: "text", value: "think" },
           { type: "num", value: "Hmm..." }
         ],
-        titleVi: "Nghĩ (Hmm...)",
+        titleVi: "Nghĩ",
         summary: "Hiển thị bong bóng suy nghĩ liên tục cho tới khi đổi lời thoại hoặc xóa.",
-        detail: "Thích hợp khi nhân vật đang chờ người chơi thao tác.",
+        detail: "Thích hợp khi chú mèo đang chờ người chơi thao tác.",
         example: "Hiển thị 'Hmm...' trong lúc chờ câu trả lời.",
         tip: "Dùng say () để thay đổi sang bong bóng nói.",
         simType: "say",
@@ -1164,9 +1177,9 @@
           { type: "menu", value: "costume2 ▾" }
         ],
         titleVi: "Chuyển sang trang phục (costume2)",
-        summary: "Chọn trực tiếp một biểu cảm/trang phục cụ thể cho nhân vật.",
+        summary: "Chọn trực tiếp một trang phục/biểu cảm cụ thể cho chú mèo.",
         detail: "Khác với 'next costume', khối này chuyển thẳng tới trang phục chỉ định.",
-        example: "Chuyển sang mặt cười tươi (: / D) khi ghi điểm.",
+        example: "Chuyển sang biểu cảm mèo cười tươi khi ghi điểm.",
         tip: "Hữu ích khi gắn biểu cảm theo từng tình huống.",
         simType: "setFace",
         faceIndex: 1
@@ -1179,8 +1192,8 @@
           { type: "text", value: "next costume" }
         ],
         titleVi: "Trang phục tiếp theo",
-        summary: "Đổi biểu cảm/trang phục kế tiếp cho nhân vật mặt cười dựng đứng.",
-        detail: "Chuyển qua lại giữa các mặt cười dựng đứng khác nhau.",
+        summary: "Đổi biểu cảm/trang phục kế tiếp cho chú mèo.",
+        detail: "Chuyển qua lại giữa các biểu cảm mèo khác nhau.",
         example: "Đổi biểu cảm mỗi lần bấm chạy thử.",
         tip: "Dùng để tạo hiệu ứng đổi biểu cảm sinh động.",
         simType: "costume"
@@ -1224,10 +1237,10 @@
           { type: "text", value: "change size by" },
           { type: "num", value: "10" }
         ],
-        titleVi: "Thay đổi kích thước thêm (10)",
-        summary: "Phóng to hoặc thu nhỏ nhân vật thêm một lượng phần trăm.",
+        titleVi: "Thay đổi kích thước",
+        summary: "Phóng to hoặc thu nhỏ chú mèo thêm một lượng phần trăm.",
         detail: "Số dương làm lớn hơn, số âm làm nhỏ lại.",
-        example: "Phóng to mặt cười thêm 10%.",
+        example: "Sửa số trên ô để phóng to hoặc thu nhỏ chú mèo.",
         tip: "Bấm 'Đưa nhân vật về giữa' để đặt lại kích thước 100%.",
         simType: "size",
         value: 10
@@ -1241,10 +1254,10 @@
           { type: "num", value: "100" },
           { type: "text", value: "%" }
         ],
-        titleVi: "Đặt kích thước bằng (100) %",
-        summary: "Đặt kích thước nhân vật về đúng mức phần trăm đã nhập.",
+        titleVi: "Đặt kích thước theo phần trăm",
+        summary: "Đặt kích thước chú mèo về đúng mức phần trăm đã nhập.",
         detail: "Thường dùng để đưa kích thước về chuẩn 100%.",
-        example: "Đặt kích thước 100% khi bắt đầu.",
+        example: "Sửa phần trăm trên ô rồi chạy thử.",
         tip: "Dễ kiểm soát kích thước hơn khi cần đặt giá trị cố định.",
         simType: "setSize",
         value: 100
@@ -1259,10 +1272,10 @@
           { type: "text", value: "effect by" },
           { type: "num", value: "25" }
         ],
-        titleVi: "Thay đổi hiệu ứng (color) thêm (25)",
-        summary: "Tăng hoặc giảm hiệu ứng hình ảnh như màu sắc (color) cho nhân vật.",
-        detail: "Giúp nhân vật đổi sắc thái sinh động khi tương tác.",
-        example: "Đổi màu nhân vật mỗi lần nhấn chạy thử.",
+        titleVi: "Thay đổi hiệu ứng (color)",
+        summary: "Tăng hoặc giảm hiệu ứng hình ảnh như màu sắc (color) cho chú mèo.",
+        detail: "Giúp chú mèo đổi sắc thái sinh động khi tương tác.",
+        example: "Đổi màu chú mèo mỗi lần nhấn chạy thử.",
         tip: "Dùng 'clear graphic effects' để đưa về trạng thái gốc.",
         simType: "costume"
       },
@@ -1276,7 +1289,7 @@
           { type: "text", value: "effect to" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Đặt hiệu ứng (color) bằng (0)",
+        titleVi: "Đặt hiệu ứng (color)",
         summary: "Đặt giá trị hiệu ứng hình ảnh về mức xác định.",
         detail: "Đặt về 0 sẽ đưa hiệu ứng trở lại mặc định.",
         example: "Đặt color effect bằng 0 để trả lại màu gốc.",
@@ -1292,8 +1305,8 @@
           { type: "text", value: "clear graphic effects" }
         ],
         titleVi: "Xóa mọi hiệu ứng hình ảnh",
-        summary: "Xóa toàn bộ hiệu ứng đồ họa đang áp dụng lên nhân vật.",
-        detail: "Khôi phục nhanh vẻ ngoài ban đầu của nhân vật.",
+        summary: "Xóa toàn bộ hiệu ứng đồ họa đang áp dụng lên chú mèo.",
+        detail: "Khôi phục nhanh vẻ ngoài ban đầu của chú mèo.",
         example: "Xóa hiệu ứng khi bắt đầu cảnh mới.",
         tip: "Thường đặt ở đầu chương trình.",
         simType: "say",
@@ -1307,10 +1320,10 @@
           { type: "text", value: "show" }
         ],
         titleVi: "Hiện nhân vật (show)",
-        summary: "Cho nhân vật hiển thị rõ ràng trở lại trên sân khấu.",
-        detail: "Dùng khi trước đó nhân vật đã bị ẩn đi.",
-        example: "Hiện nhân vật khi bắt đầu cảnh mới.",
-        tip: "Nên đặt ở đầu kịch bản nếu nhân vật có dùng lệnh hide.",
+        summary: "Cho chú mèo hiển thị rõ ràng trở lại trên sân khấu.",
+        detail: "Dùng khi trước đó chú mèo đã bị ẩn đi.",
+        example: "Hiện chú mèo khi bắt đầu cảnh mới.",
+        tip: "Nên đặt ở đầu kịch bản nếu chú mèo có dùng lệnh hide.",
         simType: "show"
       },
       {
@@ -1321,9 +1334,9 @@
           { type: "text", value: "hide" }
         ],
         titleVi: "Ẩn nhân vật (hide)",
-        summary: "Làm nhân vật ẩn khỏi sân khấu trong khi vẫn giữ trạng thái chương trình.",
+        summary: "Làm chú mèo ẩn khỏi sân khấu trong khi vẫn giữ trạng thái chương trình.",
         detail: "Phù hợp cho hiệu ứng biến mất hoặc tạm ẩn đối tượng.",
-        example: "Ẩn nhân vật khi hoàn thành nhiệm vụ.",
+        example: "Ẩn chú mèo khi hoàn thành nhiệm vụ.",
         tip: "Nhớ gọi 'show' khi cần hiện lại.",
         simType: "hide"
       },
@@ -1337,7 +1350,7 @@
           { type: "text", value: "layer" }
         ],
         titleVi: "Đưa tới lớp (front)",
-        summary: "Đưa nhân vật lên lớp trên cùng (front) hoặc xuống lớp dưới cùng (back).",
+        summary: "Đưa chú mèo lên lớp trên cùng (front) hoặc xuống lớp dưới cùng (back).",
         detail: "Giúp quản lý thứ tự chồng lớp giữa các nhân vật.",
         example: "Đưa nhân vật chính lên lớp trước để không bị che.",
         tip: "Dùng khi có nhiều nhân vật xếp chồng lên nhau.",
@@ -1354,13 +1367,13 @@
           { type: "num", value: "1" },
           { type: "text", value: "layers" }
         ],
-        titleVi: "Dịch (forward) (1) lớp",
-        summary: "Dịch nhân vật tiến lên (forward) hoặc lùi xuống (backward) một số lớp.",
+        titleVi: "Dịch lớp",
+        summary: "Dịch chú mèo tiến lên (forward) hoặc lùi xuống (backward) một số lớp.",
         detail: "Cho phép điều chỉnh tinh tế thứ tự lớp hiển thị.",
         example: "Dịch tiến 1 lớp so với nhân vật khác.",
         tip: "Chọn backward để lùi lớp xuống dưới.",
         simType: "say",
-        text: "↕ Dịch 1 lớp"
+        text: "↕ Dịch lớp"
       },
       {
         id: "rep-costume-num",
@@ -1371,7 +1384,7 @@
           { type: "menu", value: "number ▾" }
         ],
         titleVi: "Số thứ tự / tên trang phục (costume number)",
-        summary: "Trả về số thứ tự hoặc tên trang phục hiện tại của nhân vật.",
+        summary: "Trả về số thứ tự hoặc tên trang phục hiện tại của chú mèo.",
         detail: "Dùng khi muốn kiểm tra đang ở trang phục nào.",
         example: "Kiểm tra costume number để đổi hành động.",
         tip: "Đổi menu sang 'name' để lấy tên trang phục.",
@@ -1400,8 +1413,8 @@
         shape: "reporter",
         parts: [{ type: "text", value: "size" }],
         titleVi: "Kích thước hiện tại (size)",
-        summary: "Trả về kích thước phần trăm hiện tại của nhân vật.",
-        detail: "Dùng để kiểm tra độ lớn của nhân vật trước khi phóng to/thu nhỏ.",
+        summary: "Trả về kích thước phần trăm hiện tại của chú mèo.",
+        detail: "Dùng để kiểm tra độ lớn của chú mèo trước khi phóng to/thu nhỏ.",
         example: "Nếu size < 150 thì tăng kích thước.",
         tip: "Mặc định ban đầu là 100.",
         simType: "say",
@@ -1467,13 +1480,13 @@
           { type: "text", value: "effect by" },
           { type: "num", value: "10" }
         ],
-        titleVi: "Thay đổi hiệu ứng âm thanh (pitch) thêm (10)",
+        titleVi: "Thay đổi hiệu ứng âm thanh (pitch)",
         summary: "Làm âm thanh cao hơn hoặc trầm hơn thêm một lượng đơn vị.",
         detail: "Tạo cảm giác cao độ khác nhau cho cùng một âm thanh.",
         example: "Tăng cao độ (pitch) để tiếng vang cao hơn.",
         tip: "Dùng 'clear sound effects' để đặt lại âm thanh gốc.",
         simType: "say",
-        text: "🎼 Đổi cao độ pitch +10"
+        text: "🎼 Đổi cao độ pitch"
       },
       {
         id: "set-pitch",
@@ -1485,13 +1498,13 @@
           { type: "text", value: "effect to" },
           { type: "num", value: "100" }
         ],
-        titleVi: "Đặt hiệu ứng âm thanh (pitch) bằng (100)",
+        titleVi: "Đặt hiệu ứng âm thanh (pitch)",
         summary: "Đặt giá trị hiệu ứng âm thanh về mức xác định.",
         detail: "Giúp kiểm soát trực tiếp cao độ hoặc hiệu ứng âm thanh.",
         example: "Đặt pitch về mức chuẩn.",
         tip: "Có thể chọn các hiệu ứng khác trong menu.",
         simType: "say",
-        text: "🎼 Đặt pitch = 100"
+        text: "🎼 Đặt pitch"
       },
       {
         id: "clear-sound-effects",
@@ -1516,10 +1529,10 @@
           { type: "text", value: "change volume by" },
           { type: "num", value: "-10" }
         ],
-        titleVi: "Thay đổi âm lượng thêm (-10)",
+        titleVi: "Thay đổi âm lượng",
         summary: "Tăng hoặc giảm mức âm lượng thêm một lượng phần trăm.",
         detail: "Số âm giảm âm lượng, số dương tăng âm lượng (trong khoảng 0% - 100%).",
-        example: "Giảm âm lượng thêm 10%.",
+        example: "Sửa số trên ô để tăng hoặc giảm âm lượng.",
         tip: "Xem mức âm lượng hiện tại ở dòng trạng thái bên dưới sân khấu.",
         simType: "volume",
         value: -10
@@ -1533,7 +1546,7 @@
           { type: "num", value: "100" },
           { type: "text", value: "%" }
         ],
-        titleVi: "Đặt âm lượng bằng (100) %",
+        titleVi: "Đặt âm lượng",
         summary: "Đặt mức âm lượng về đúng phần trăm đã nhập.",
         detail: "Thường dùng để đưa âm lượng về 100% khi bắt đầu.",
         example: "Đặt âm lượng 100% lúc mở đầu.",
@@ -1547,7 +1560,7 @@
         shape: "reporter",
         parts: [{ type: "text", value: "volume" }],
         titleVi: "Mức âm lượng hiện tại (volume)",
-        summary: "Trả về giá trị phần trăm âm lượng hiện tại của nhân vật.",
+        summary: "Trả về giá trị phần trăm âm lượng hiện tại của chú mèo.",
         detail: "Dùng để kiểm tra hoặc hiển thị mức âm lượng.",
         example: "Hiển thị mức âm lượng hiện tại.",
         tip: "Xem trực tiếp âm lượng ở dòng trạng thái dưới sân khấu.",
@@ -1583,7 +1596,7 @@
         titleVi: "Khi nhấn phím (space)",
         summary: "Chạy chuỗi lệnh phía dưới mỗi khi người dùng nhấn phím được chọn.",
         detail: "Hỗ trợ phím cách (space), mũi tên và các phím chữ/số.",
-        example: "Nhấn phím -> nhân vật di chuyển hoặc thực hiện hành động.",
+        example: "Nhấn phím -> chú mèo di chuyển hoặc thực hiện hành động.",
         tip: "Có thể đổi tên phím trong menu thả xuống.",
         simType: "changeX",
         value: 20
@@ -1596,9 +1609,9 @@
           { type: "text", value: "when this sprite clicked" }
         ],
         titleVi: "Khi bấm vào nhân vật này",
-        summary: "Kích hoạt chuỗi lệnh khi người dùng nhấp chuột hoặc chạm vào nhân vật.",
+        summary: "Kích hoạt chuỗi lệnh khi người dùng nhấp chuột hoặc chạm vào chú mèo.",
         detail: "Rất thích hợp làm nút tương tác hoặc trò chơi bấm ghi điểm.",
-        example: "Bấm vào nhân vật -> cộng điểm và hiển thị lời chào.",
+        example: "Bấm vào chú mèo -> cộng điểm và hiển thị lời chào.",
         tip: "Giúp người chơi tương tác trực tiếp với nhân vật.",
         simType: "score",
         value: 1
@@ -1613,8 +1626,8 @@
         ],
         titleVi: "Khi phông nền đổi sang (backdrop1)",
         summary: "Kích hoạt chuỗi lệnh khi sân khấu chuyển sang phông nền được chọn.",
-        detail: "Giúp nhân vật phản ứng tự động khi đổi màn hoặc bối cảnh.",
-        example: "Khi đổi sang phông nền mới -> nhân vật nói lời chào.",
+        detail: "Giúp chú mèo phản ứng tự động khi đổi màn hoặc bối cảnh.",
+        example: "Khi đổi sang phông nền mới -> chú mèo nói lời chào.",
         tip: "Kết hợp tốt với 'switch backdrop to'.",
         simType: "say",
         text: "🖼 Đã đổi backdrop1!"
@@ -1629,13 +1642,13 @@
           { type: "text", value: ">" },
           { type: "num", value: "10" }
         ],
-        titleVi: "Khi độ ồn (loudness) > (10)",
+        titleVi: "Khi độ ồn (loudness) vượt ngưỡng",
         summary: "Kích hoạt khi mức âm thanh đầu vào vượt ngưỡng được chọn.",
         detail: "Dùng cho các dự án tương tác theo âm thanh hoặc tiếng vỗ tay.",
-        example: "Khi âm thanh vượt mốc 10 -> nhân vật phản hồi.",
+        example: "Khi âm thanh vượt mốc đã nhập -> chú mèo phản hồi.",
         tip: "Có thể điều chỉnh ngưỡng số cho phù hợp.",
         simType: "say",
-        text: "🎤 Loudness > 10!"
+        text: "🎤 Loudness vượt ngưỡng!"
       },
       {
         id: "when-receive-msg",
@@ -1648,7 +1661,7 @@
         titleVi: "Khi nhận tin nhắn (message1)",
         summary: "Khối mũ kích hoạt khi có khối 'broadcast' gửi đúng tên tin nhắn.",
         detail: "Cho phép phản hồi theo từng sự kiện trong chương trình.",
-        example: "Khi nhận 'message1' -> nhân vật nói 'Đã nhận!'.",
+        example: "Khi nhận 'message1' -> chú mèo nói 'Đã nhận!'.",
         tip: "Phải khớp tên tin nhắn với khối 'broadcast'.",
         simType: "say",
         text: "📩 Đã nhận message1!"
@@ -1697,13 +1710,13 @@
           { type: "num", value: "1" },
           { type: "text", value: "seconds" }
         ],
-        titleVi: "Đợi (1) giây",
+        titleVi: "Đợi vài giây",
         summary: "Tạm dừng trước khi chạy tiếp khối lệnh bên dưới.",
         detail: "Giúp người xem kịp quan sát từng bước chuyển động hoặc nét vẽ.",
-        example: "Dừng 1 giây giữa hai thao tác.",
+        example: "Dừng vài giây giữa hai thao tác.",
         tip: "Có thể dùng số thập phân như 0.5.",
         simType: "say",
-        text: "⏳ Đợi 1 giây..."
+        text: "⏳ Đang đợi..."
       },
       {
         id: "repeat-n",
@@ -1711,15 +1724,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "repeat" },
-          { type: "num", value: "10" }
+          { type: "num", value: "4" }
         ],
-        titleVi: "Lặp lại (10) lần",
+        titleVi: "Lặp lại nhiều lần",
         summary: "Chạy lặp lại các khối lệnh bên trong đúng số lần đã chọn.",
         detail: "Rất hay dùng để vẽ các hình đều như hình vuông (4 lần) hoặc tam giác (3 lần).",
-        example: "Lặp lại để đi/vẽ theo nhiều bước đều nhau.",
+        example: "Sửa số lần lặp trên ô (ví dụ 3, 4, 6) rồi chạy thử.",
         tip: "Giúp mã gọn hơn so với viết lặp lại nhiều lần.",
-        simType: "move",
-        value: 25
+        simType: "repeatMove",
+        value: 4
       },
       {
         id: "forever-block",
@@ -1844,7 +1857,7 @@
         titleVi: "Tạo bản sao của (myself)",
         summary: "Tạo ra một bản sao mới của nhân vật hiện tại (hoặc nhân vật khác được chọn).",
         detail: "Dùng để nhân nhiều đối tượng như đạn, giọt mưa, bong bóng.",
-        example: "Tạo bản sao của chính nhân vật để xuất hiện thêm.",
+        example: "Tạo bản sao của chính chú mèo để xuất hiện thêm.",
         tip: "Nên xóa bản sao không dùng nữa bằng 'delete this clone'.",
         simType: "penStamp"
       },
@@ -1875,7 +1888,7 @@
           { type: "text", value: "?" }
         ],
         titleVi: "Đang chạm vào (con trỏ chuột)?",
-        summary: "Kiểm tra xem nhân vật có đang chạm vào đối tượng được chọn hay không.",
+        summary: "Kiểm tra xem chú mèo có đang chạm vào đối tượng được chọn hay không.",
         detail: "Trả về giá trị ĐÚNG hoặc SAI để ghép vào khối 'if ... then'.",
         example: "Kiểm tra va chạm với cạnh hoặc đối tượng khác.",
         tip: "Dùng làm điều kiện rẽ nhánh trong game.",
@@ -1892,7 +1905,7 @@
           { type: "text", value: "?" }
         ],
         titleVi: "Đang chạm vào màu?",
-        summary: "Kiểm tra xem nhân vật có chạm vào màu được chọn trên sân khấu hay không.",
+        summary: "Kiểm tra xem chú mèo có chạm vào màu được chọn trên sân khấu hay không.",
         detail: "Thường dùng để phát hiện chạm đường biên màu hoặc vạch đích.",
         example: "Nếu chạm màu đường biên thì quay lại.",
         tip: "Ghép vào các khối điều kiện như if hoặc repeat until.",
@@ -1911,9 +1924,9 @@
           { type: "text", value: "?" }
         ],
         titleVi: "Màu thứ nhất có đang chạm màu thứ hai?",
-        summary: "Kiểm tra xem một màu trên nhân vật có đang chạm vào màu khác hay không.",
+        summary: "Kiểm tra xem một màu trên chú mèo có đang chạm vào màu khác hay không.",
         detail: "Hữu ích khi kiểm tra va chạm giữa hai vùng màu cụ thể.",
-        example: "Kiểm tra đầu nhân vật chạm vạch đích.",
+        example: "Kiểm tra đầu chú mèo chạm vạch đích.",
         tip: "Trả về ĐÚNG hoặc SAI.",
         simType: "say",
         text: "🎯 Kiểm tra 2 màu chạm nhau"
@@ -1927,8 +1940,8 @@
           { type: "menu", value: "mouse-pointer ▾" }
         ],
         titleVi: "Khoảng cách tới (con trỏ chuột)",
-        summary: "Trả về khoảng cách (tính bằng bước/pixel) từ nhân vật tới mục tiêu.",
-        detail: "Dùng để biết nhân vật đang ở gần hay xa mục tiêu.",
+        summary: "Trả về khoảng cách (tính bằng bước/pixel) từ chú mèo tới mục tiêu.",
+        detail: "Dùng để biết chú mèo đang ở gần hay xa mục tiêu.",
         example: "Nếu khoảng cách < 50 thì chào hỏi.",
         tip: "Có thể chọn nhân vật khác trong danh sách.",
         simType: "say",
@@ -1940,10 +1953,10 @@
         shape: "stack",
         parts: [
           { type: "text", value: "ask" },
-          { type: "num", value: "What's your name?" },
+          { type: "text-arg", value: "What's your name?" },
           { type: "text", value: "and wait" }
         ],
-        titleVi: "Hỏi (What's your name?) và chờ",
+        titleVi: "Hỏi và chờ",
         summary: "Hiển thị câu hỏi và chờ người dùng nhập câu trả lời.",
         detail: "Câu trả lời được lưu vào biến 'answer'.",
         example: "Hỏi người chơi trước khi bắt đầu.",
@@ -1978,7 +1991,7 @@
         titleVi: "Phím (space) đang được nhấn?",
         summary: "Kiểm tra xem phím được chọn có đang được giữ hay không.",
         detail: "Trả về ĐÚNG khi đang giữ phím và SAI khi thả ra.",
-        example: "Dùng trong vòng lặp để điều khiển nhân vật mượt mà.",
+        example: "Dùng trong vòng lặp để điều khiển chú mèo mượt mà.",
         tip: "Phù hợp cho game điều khiển liên tục.",
         simType: "say",
         text: "⌨️ Kiểm tra phím đang nhấn"
@@ -2005,8 +2018,8 @@
         parts: [{ type: "text", value: "mouse x" }],
         titleVi: "Tọa độ x của chuột (mouse x)",
         summary: "Trả về vị trí ngang x hiện tại của con trỏ chuột trên sân khấu.",
-        detail: "Dùng khi muốn nhân vật đi theo phương ngang của chuột.",
-        example: "Đặt x của nhân vật bằng mouse x.",
+        detail: "Dùng khi muốn chú mèo đi theo phương ngang của chuột.",
+        example: "Đặt x của chú mèo bằng mouse x.",
         tip: "Giá trị từ trái sang phải tăng dần.",
         simType: "say",
         text: "🖱 mouse x"
@@ -2019,7 +2032,7 @@
         titleVi: "Tọa độ y của chuột (mouse y)",
         summary: "Trả về vị trí dọc y hiện tại của con trỏ chuột trên sân khấu.",
         detail: "Dùng khi điều khiển vị trí dọc theo chuột.",
-        example: "Đặt y của nhân vật bằng mouse y.",
+        example: "Đặt y của chú mèo bằng mouse y.",
         tip: "Giá trị từ dưới lên trên tăng dần.",
         simType: "say",
         text: "🖱 mouse y"
@@ -2033,9 +2046,9 @@
           { type: "menu", value: "draggable ▾" }
         ],
         titleVi: "Đặt chế độ kéo thả (draggable)",
-        summary: "Cho phép (draggable) hoặc không cho phép (not draggable) kéo nhân vật trực tiếp trên sân khấu.",
+        summary: "Cho phép (draggable) hoặc không cho phép (not draggable) kéo chú mèo trực tiếp trên sân khấu.",
         detail: "Rất tiện cho trò chơi sắp xếp hoặc kéo thả đối tượng.",
-        example: "Đặt draggable để người chơi kéo nhân vật.",
+        example: "Đặt draggable để người chơi kéo chú mèo.",
         tip: "Chọn not draggable để khóa vị trí kéo chuột.",
         simType: "say",
         text: "✋ Chế độ draggable"
@@ -2048,7 +2061,7 @@
         titleVi: "Độ ồn âm thanh (loudness)",
         summary: "Trả về mức độ lớn của âm thanh thu được từ micro.",
         detail: "Dùng để làm hiệu ứng phản ứng theo tiếng nói hoặc vỗ tay.",
-        example: "Nếu loudness > 20 thì phóng to nhân vật.",
+        example: "Nếu loudness > 20 thì phóng to chú mèo.",
         tip: "Cần cấp quyền micro nếu dùng trên trình duyệt.",
         simType: "say",
         text: "🎤 loudness"
@@ -2095,7 +2108,7 @@
         ],
         titleVi: "Thuộc tính của sân khấu / nhân vật (of Stage)",
         summary: "Lấy thông tin như số phông nền, tọa độ hoặc kích thước của Stage hoặc nhân vật khác.",
-        detail: "Giúp một nhân vật đọc trạng thái của đối tượng khác.",
+        detail: "Giúp chú mèo đọc trạng thái của đối tượng khác.",
         example: "Lấy backdrop # of Stage để biết sân khấu đang ở nền nào.",
         tip: "Có thể đổi đối tượng ở menu cuối.",
         simType: "say",
@@ -2163,9 +2176,9 @@
         category: "operators",
         shape: "reporter",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "5" },
           { type: "text", value: "+" },
-          { type: "num", value: "" }
+          { type: "num", value: "3" }
         ],
         titleVi: "Phép cộng (a + b)",
         summary: "Cộng hai giá trị số và trả về kết quả.",
@@ -2180,9 +2193,9 @@
         category: "operators",
         shape: "reporter",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "10" },
           { type: "text", value: "-" },
-          { type: "num", value: "" }
+          { type: "num", value: "4" }
         ],
         titleVi: "Phép trừ (a - b)",
         summary: "Lấy giá trị bên trái trừ đi giá trị bên phải và trả về hiệu số.",
@@ -2197,9 +2210,9 @@
         category: "operators",
         shape: "reporter",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "6" },
           { type: "text", value: "*" },
-          { type: "num", value: "" }
+          { type: "num", value: "7" }
         ],
         titleVi: "Phép nhân (a * b)",
         summary: "Nhân hai giá trị số và trả về tích.",
@@ -2214,9 +2227,9 @@
         category: "operators",
         shape: "reporter",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "360" },
           { type: "text", value: "/" },
-          { type: "num", value: "" }
+          { type: "num", value: "4" }
         ],
         titleVi: "Phép chia (a / b)",
         summary: "Chia giá trị bên trái cho giá trị bên phải và trả về thương.",
@@ -2236,10 +2249,10 @@
           { type: "text", value: "to" },
           { type: "num", value: "10" }
         ],
-        titleVi: "Số ngẫu nhiên từ (1) đến (10)",
+        titleVi: "Số ngẫu nhiên",
         summary: "Lấy ngẫu nhiên một số trong khoảng từ giá trị đầu đến giá trị cuối.",
         detail: "Tạo tính ngẫu nhiên cho vị trí, góc xoay hoặc giá trị.",
-        example: "Chọn ngẫu nhiên một số từ 1 đến 10.",
+        example: "Sửa khoảng số đầu - cuối trên ô rồi chạy thử.",
         tip: "Rất hữu ích khi làm game có yếu tố bất ngờ.",
         simType: "randomPos"
       },
@@ -2248,15 +2261,15 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "60" },
           { type: "text", value: ">" },
           { type: "num", value: "50" }
         ],
-        titleVi: "So sánh lớn hơn (a > 50)",
+        titleVi: "So sánh lớn hơn (a > b)",
         summary: "Trả về ĐÚNG nếu giá trị bên trái lớn hơn giá trị bên phải (mặc định 50).",
         detail: "Dùng để kiểm tra vượt mốc điểm hoặc điều kiện ngưỡng.",
         example: "Kiểm tra điểm > 50.",
-        tip: "Có thể sửa số 50 thành bất kỳ giá trị nào.",
+        tip: "Có thể sửa số trên ô thành bất kỳ giá trị nào.",
         simType: "say",
         text: "> Lớn hơn"
       },
@@ -2265,11 +2278,11 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "20" },
           { type: "text", value: "<" },
           { type: "num", value: "50" }
         ],
-        titleVi: "So sánh nhỏ hơn (a < 50)",
+        titleVi: "So sánh nhỏ hơn (a < b)",
         summary: "Trả về ĐÚNG nếu giá trị bên trái nhỏ hơn giá trị bên phải (mặc định 50).",
         detail: "Dùng để kiểm tra mốc giới hạn hoặc đếm ngược.",
         example: "Kiểm tra thời gian < 50.",
@@ -2282,11 +2295,11 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "50" },
           { type: "text", value: "=" },
           { type: "num", value: "50" }
         ],
-        titleVi: "So sánh bằng (a = 50)",
+        titleVi: "So sánh bằng (a = b)",
         summary: "Trả về ĐÚNG nếu hai giá trị bằng nhau (hoặc trùng khớp nội dung chữ).",
         detail: "Dùng để kiểm tra đáp án hoặc đạt đúng mốc giá trị.",
         example: "Kiểm tra câu trả lời có bằng đáp án đúng không.",
@@ -2299,9 +2312,9 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "bool", value: "" },
+          { type: "bool", value: "< A >" },
           { type: "text", value: "and" },
-          { type: "bool", value: "" }
+          { type: "bool", value: "< B >" }
         ],
         titleVi: "Phép VÀ (<A> and <B>)",
         summary: "Trả về ĐÚNG chỉ khi CẢ HAI điều kiện A và B đều ĐÚNG.",
@@ -2316,9 +2329,9 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "bool", value: "" },
+          { type: "bool", value: "< A >" },
           { type: "text", value: "or" },
-          { type: "bool", value: "" }
+          { type: "bool", value: "< B >" }
         ],
         titleVi: "Phép HOẶC (<A> or <B>)",
         summary: "Trả về ĐÚNG khi ÍT NHẤT MỘT trong hai điều kiện A hoặc B là ĐÚNG.",
@@ -2334,7 +2347,7 @@
         shape: "boolean",
         parts: [
           { type: "text", value: "not" },
-          { type: "bool", value: "" }
+          { type: "bool", value: "< A >" }
         ],
         titleVi: "Phép PHỦ ĐỊNH (not <A>)",
         summary: "Đảo ngược kết quả điều kiện: nếu A ĐÚNG thì trả về SAI, nếu A SAI thì trả về ĐÚNG.",
@@ -2350,8 +2363,8 @@
         shape: "reporter",
         parts: [
           { type: "text", value: "join" },
-          { type: "num", value: "apple" },
-          { type: "num", value: "banana" }
+          { type: "text-arg", value: "apple" },
+          { type: "text-arg", value: "banana" }
         ],
         titleVi: "Nối chuỗi (join apple banana)",
         summary: "Ghép hai đoạn chữ/giá trị liền nhau thành một chuỗi hoàn chỉnh.",
@@ -2369,9 +2382,9 @@
           { type: "text", value: "letter" },
           { type: "num", value: "1" },
           { type: "text", value: "of" },
-          { type: "num", value: "apple" }
+          { type: "text-arg", value: "apple" }
         ],
-        titleVi: "Ký tự thứ (1) của (apple)",
+        titleVi: "Ký tự thứ mấy của chuỗi",
         summary: "Trả về ký tự ở vị trí số được chọn trong chuỗi văn bản (đếm từ 1).",
         detail: "Dùng để kiểm tra từng chữ cái trong một từ.",
         example: "letter 1 of apple trả về 'a'.",
@@ -2385,7 +2398,7 @@
         shape: "reporter",
         parts: [
           { type: "text", value: "length of" },
-          { type: "num", value: "apple" }
+          { type: "text-arg", value: "apple" }
         ],
         titleVi: "Độ dài chuỗi (length of apple)",
         summary: "Trả về số lượng ký tự có trong chuỗi văn bản.",
@@ -2400,9 +2413,9 @@
         category: "operators",
         shape: "boolean",
         parts: [
-          { type: "num", value: "apple" },
+          { type: "text-arg", value: "apple" },
           { type: "text", value: "contains" },
-          { type: "num", value: "a" },
+          { type: "text-arg", value: "a" },
           { type: "text", value: "?" }
         ],
         titleVi: "(apple) có chứa (a)?",
@@ -2418,9 +2431,9 @@
         category: "operators",
         shape: "reporter",
         parts: [
-          { type: "num", value: "" },
+          { type: "num", value: "10" },
           { type: "text", value: "mod" },
-          { type: "num", value: "" }
+          { type: "num", value: "3" }
         ],
         titleVi: "Chia lấy dư (a mod b)",
         summary: "Trả về phần dư của phép chia số bên trái cho số bên phải.",
@@ -2436,7 +2449,7 @@
         shape: "reporter",
         parts: [
           { type: "text", value: "round" },
-          { type: "num", value: "" }
+          { type: "num", value: "3.6" }
         ],
         titleVi: "Làm tròn số (round)",
         summary: "Làm tròn một số thập phân tới số nguyên gần nhất.",
@@ -2453,7 +2466,7 @@
         parts: [
           { type: "menu", value: "abs ▾" },
           { type: "text", value: "of" },
-          { type: "num", value: "" }
+          { type: "num", value: "-15" }
         ],
         titleVi: "Hàm toán học (abs of ...)",
         summary: "Tính giá trị tuyệt đối (abs), căn bậc hai (sqrt), lượng giác (sin, cos, tan), log, ln, mũ...",
@@ -2475,9 +2488,9 @@
           { type: "text", value: "to" },
           { type: "num", value: "0" }
         ],
-        titleVi: "Đặt biến (my variable) bằng (0)",
-        summary: "Gán giá trị 0 cho biến 'my variable'.",
-        detail: "Thường dùng để đưa giá trị biến về 0 khi bắt đầu lượt chơi mới.",
+        titleVi: "Đặt biến (my variable)",
+        summary: "Gán giá trị số cho biến 'my variable'.",
+        detail: "Thường dùng để đưa giá trị biến về 0 hoặc một giá trị khởi tạo.",
         example: "Đặt biến ban đầu bằng 0.",
         tip: "Nên đặt ở đầu chương trình.",
         simType: "resetScore"
@@ -2492,10 +2505,10 @@
           { type: "text", value: "by" },
           { type: "num", value: "1" }
         ],
-        titleVi: "Thay đổi biến (my variable) thêm (1)",
-        summary: "Cộng thêm 1 vào giá trị hiện tại của biến.",
+        titleVi: "Thay đổi biến (my variable)",
+        summary: "Cộng thêm giá trị số trên ô vào giá trị hiện tại của biến.",
         detail: "Dùng để tăng điểm hoặc đếm số lần thực hiện.",
-        example: "Cộng thêm 1 mỗi lần ghi điểm.",
+        example: "Sửa số trên ô rồi bấm chạy thử để tăng/giảm biến điểm.",
         tip: "Nhập số âm nếu muốn giảm giá trị biến.",
         simType: "score",
         value: 1
@@ -2540,11 +2553,11 @@
         shape: "stack",
         parts: [
           { type: "text", value: "add" },
-          { type: "num", value: "thing" },
+          { type: "text-arg", value: "thing" },
           { type: "text", value: "to" },
           { type: "menu", value: "my list ▾" }
         ],
-        titleVi: "Thêm (thing) vào cuối danh sách (my list)",
+        titleVi: "Thêm vào cuối danh sách (my list)",
         summary: "Thêm một phần tử mới vào cuối danh sách và tăng độ dài danh sách thêm 1.",
         detail: "Phần tử mới sẽ nằm ở vị trí cuối cùng của 'my list'.",
         example: "Thêm tên nhân vật, từ vựng hoặc điểm số vào danh sách.",
@@ -2562,10 +2575,10 @@
           { type: "text", value: "of" },
           { type: "menu", value: "my list ▾" }
         ],
-        titleVi: "Xóa phần tử thứ (1) khỏi danh sách (my list)",
+        titleVi: "Xóa phần tử theo vị trí khỏi (my list)",
         summary: "Xóa phần tử ở vị trí chỉ định trong danh sách; các phần tử sau tự động dồn lên.",
         detail: "Giúp loại bỏ một mục cụ thể khỏi danh sách.",
-        example: "Xóa phần tử đầu tiên (vị trí 1) của danh sách.",
+        example: "Sửa số vị trí trên ô rồi chạy thử.",
         tip: "Kiểm tra độ dài danh sách trước khi xóa vị trí lớn.",
         simType: "listDeleteAt",
         index: 1
@@ -2591,16 +2604,16 @@
         shape: "stack",
         parts: [
           { type: "text", value: "insert" },
-          { type: "num", value: "thing" },
+          { type: "text-arg", value: "thing" },
           { type: "text", value: "at" },
           { type: "num", value: "1" },
           { type: "text", value: "of" },
           { type: "menu", value: "my list ▾" }
         ],
-        titleVi: "Chèn (thing) vào vị trí (1) của danh sách (my list)",
+        titleVi: "Chèn vào vị trí của danh sách (my list)",
         summary: "Chèn phần tử mới vào đúng vị trí chỉ định và đẩy các phần tử sau lùi về sau.",
         detail: "Khác với 'add ... to list' (thêm cuối), khối này chèn vào giữa hoặc đầu danh sách.",
-        example: "Chèn mục ưu tiên vào vị trí số 1.",
+        example: "Chèn mục ưu tiên vào vị trí đã chọn.",
         tip: "Đánh số thứ tự phần tử trong Scratch bắt đầu từ 1.",
         simType: "listInsertAt",
         value: "first",
@@ -2616,12 +2629,12 @@
           { type: "text", value: "of" },
           { type: "menu", value: "my list ▾" },
           { type: "text", value: "with" },
-          { type: "num", value: "thing" }
+          { type: "text-arg", value: "thing" }
         ],
-        titleVi: "Thay phần tử thứ (1) của (my list) bằng (thing)",
+        titleVi: "Thay phần tử theo vị trí của (my list)",
         summary: "Ghi đè giá trị mới lên phần tử tại vị trí đã chọn mà không làm thay đổi độ dài danh sách.",
         detail: "Dùng để cập nhật nội dung của một mục có sẵn.",
-        example: "Cập nhật lại phần tử thứ 1 trong danh sách.",
+        example: "Sửa số vị trí trên ô rồi chạy thử.",
         tip: "Độ dài danh sách giữ nguyên sau khi thay thế.",
         simType: "listReplaceAt",
         index: 1,
@@ -2637,11 +2650,11 @@
           { type: "text", value: "of" },
           { type: "menu", value: "my list ▾" }
         ],
-        titleVi: "Giá trị phần tử thứ (1) của danh sách (my list)",
+        titleVi: "Giá trị phần tử theo vị trí của (my list)",
         summary: "Trả về nội dung của phần tử nằm ở vị trí số được chọn trong danh sách.",
         detail: "Dùng để đọc từng phần tử khi nói, so sánh hoặc ghép chuỗi.",
-        example: "Cho nhân vật đọc phần tử thứ 1 của danh sách.",
-        tip: "Nếu danh sách rỗng hoặc vượt quá độ dài sẽ không có phần tử tương ứng.",
+        example: "Sửa vị trí trên ô rồi chạy thử để xem phần tử tương ứng.",
+        tip: "Nếu danh sách rỗng hoặc vượt quá độ dài sẽ báo không có phần tử tương ứng.",
         simType: "listReadItem",
         index: 1
       },
@@ -2652,11 +2665,11 @@
         parts: [
           { type: "text", value: "item #" },
           { type: "text", value: "of" },
-          { type: "num", value: "thing" },
+          { type: "text-arg", value: "thing" },
           { type: "text", value: "in" },
           { type: "menu", value: "my list ▾" }
         ],
-        titleVi: "Vị trí (item #) của (thing) trong (my list)",
+        titleVi: "Vị trí (item #) của phần tử trong (my list)",
         summary: "Trả về số thứ tự đầu tiên tìm thấy của phần tử cần tìm trong danh sách (trả về 0 nếu không có).",
         detail: "Giúp tìm xem một giá trị đang nằm ở vị trí số mấy.",
         example: "Tìm vị trí của một từ trong danh sách.",
@@ -2686,10 +2699,10 @@
         parts: [
           { type: "menu", value: "my list ▾" },
           { type: "text", value: "contains" },
-          { type: "num", value: "thing" },
+          { type: "text-arg", value: "thing" },
           { type: "text", value: "?" }
         ],
-        titleVi: "Danh sách (my list) có chứa (thing)?",
+        titleVi: "Danh sách (my list) có chứa phần tử?",
         summary: "Trả về ĐÚNG nếu danh sách có chứa phần tử đó, trả về SAI nếu không có.",
         detail: "Dùng để kiểm tra trùng lặp hoặc kiểm tra xem mục có trong danh sách chưa.",
         example: "Nếu danh sách chưa chứa từ này thì mới thêm vào.",
@@ -2735,10 +2748,10 @@
         shape: "hat",
         parts: [
           { type: "text", value: "define" },
-          { type: "num", value: "nhay_len" }
+          { type: "text-arg", value: "nhay_len" }
         ],
         titleVi: "Định nghĩa khối mới: nhay_len",
-        summary: "Định nghĩa một khối lệnh mới tên 'nhay_len' gồm các khối lệnh lắp ghép bên trong để nhân vật bật nhảy lên rồi rơi xuống.",
+        summary: "Định nghĩa một khối lệnh mới tên 'nhay_len' gồm các khối lệnh lắp ghép bên trong để chú mèo bật nhảy lên rồi rơi xuống.",
         detail: "Khi gọi khối 'nhay_len' ở bất kỳ đâu, toàn bộ chuỗi lệnh bên trong phần định nghĩa này sẽ chạy theo thứ tự từ trên xuống dưới.",
         example: "Gom thao tác đổi y lên +28, đợi ngắn rồi đổi y về -28 thành khối 'nhay_len'.",
         tip: "Bấm 'Chạy thử lệnh đang chọn' để xem toàn bộ các khối bên trong 'nhay_len' chạy trên sân khấu.",
@@ -2774,7 +2787,7 @@
             shape: "stack",
             parts: [
               { type: "text", value: "say" },
-              { type: "num", value: "Nhay xong!" },
+              { type: "text-arg", value: "Nhay xong!" },
               { type: "text", value: "for" },
               { type: "num", value: "1" },
               { type: "text", value: "secs" }
@@ -2788,13 +2801,13 @@
         shape: "hat",
         parts: [
           { type: "text", value: "define" },
-          { type: "num", value: "ve_hinh_vuong" }
+          { type: "text-arg", value: "ve_hinh_vuong" }
         ],
         titleVi: "Định nghĩa khối mới: ve_hinh_vuong",
         summary: "Gom các khối lệnh đặt bút, lặp lại 4 lần di chuyển + xoay và nhấc bút thành một khối tự tạo 've_hinh_vuong'.",
         detail: "Nhờ khối tự tạo này, bạn không cần viết lại chuỗi lệnh vẽ hình vuông ở nhiều nơi mà chỉ cần gọi tên khối.",
         example: "Dùng khi muốn vẽ nhanh hình vuông bằng bút vẽ (Pen).",
-        tip: "Bấm 'Chạy thử lệnh đang chọn' để thấy nhân vật hạ bút và vẽ hình vuông ngay trên sân khấu.",
+        tip: "Bấm 'Chạy thử lệnh đang chọn' để thấy chú mèo hạ bút và vẽ hình vuông ngay trên sân khấu.",
         simType: "runScriptSquare",
         innerBlocks: [
           {
@@ -2841,7 +2854,7 @@
         shape: "hat",
         parts: [
           { type: "text", value: "define" },
-          { type: "num", value: "ve_tam_giac" }
+          { type: "text-arg", value: "ve_tam_giac" }
         ],
         titleVi: "Định nghĩa khối mới: ve_tam_giac",
         summary: "Gom các khối lệnh hạ bút, lặp lại 3 lần di chuyển + xoay góc 120° và nhấc bút thành khối 've_tam_giac'.",
@@ -2893,7 +2906,7 @@
         category: "myblocks",
         shape: "stack",
         parts: [
-          { type: "num", value: "nhay_len" }
+          { type: "text-arg", value: "nhay_len" }
         ],
         titleVi: "Gọi khối tự tạo: nhay_len",
         summary: "Thực thi đoạn mã đang có sẵn bên trong khối định nghĩa 'nhay_len'.",
@@ -2953,9 +2966,9 @@
           { type: "text", value: "stamp" }
         ],
         titleVi: "Đóng dấu nhân vật (stamp)",
-        summary: "In một bản sao hình ảnh tĩnh của nhân vật mặt cười dựng đứng ngay tại vị trí hiện tại trên sân khấu.",
+        summary: "In một bản sao hình ảnh tĩnh của chú mèo ngay tại vị trí hiện tại trên sân khấu.",
         detail: "Khác với tạo bản sao nhân vật (clone), hình đóng dấu là nét vẽ cố định trên nền.",
-        example: "Di chuyển mặt cười -> stamp -> di chuyển tiếp để tạo hàng dấu mặt cười.",
+        example: "Di chuyển chú mèo -> stamp -> di chuyển tiếp để tạo hàng dấu chú mèo.",
         tip: "Dùng 'erase all' nếu muốn xóa hết các dấu đã đóng.",
         simType: "penStamp"
       },
@@ -2967,7 +2980,7 @@
           { type: "text", value: "pen down" }
         ],
         titleVi: "Đặt bút xuống (pen down)",
-        summary: "Hạ đầu bút chạm xuống sân khấu để bắt đầu vẽ đường khi nhân vật di chuyển.",
+        summary: "Hạ đầu bút chạm xuống sân khấu để bắt đầu vẽ đường khi chú mèo di chuyển.",
         detail: "Từ sau lệnh 'pen down', mọi khối di chuyển (như move, go to, glide) đều sẽ vẽ nét.",
         example: "pen down -> move (30) steps để vẽ một đoạn thẳng.",
         tip: "Nhớ dùng 'pen up' khi muốn di chuyển mà không vẽ thêm nét.",
@@ -2981,8 +2994,8 @@
           { type: "text", value: "pen up" }
         ],
         titleVi: "Nhấc bút lên (pen up)",
-        summary: "Nhấc đầu bút lên khỏi sân khấu để nhân vật di chuyển mà không để lại nét vẽ.",
-        detail: "Rất cần thiết khi chuyển nhân vật sang vị trí mới để bắt đầu vẽ một hình tách rời.",
+        summary: "Nhấc đầu bút lên khỏi sân khấu để chú mèo di chuyển mà không để lại nét vẽ.",
+        detail: "Rất cần thiết khi chuyển chú mèo sang vị trí mới để bắt đầu vẽ một hình tách rời.",
         example: "pen up -> go to x: (0) y: (0) -> pen down.",
         tip: "Tránh vẽ đè nét không mong muốn khi chuyển chỗ.",
         simType: "penUp"
@@ -3013,10 +3026,10 @@
           { type: "text", value: "by" },
           { type: "num", value: "10" }
         ],
-        titleVi: "Thay đổi tham số bút (color) thêm (10)",
+        titleVi: "Thay đổi tham số bút (color)",
         summary: "Điều chỉnh tham số màu sắc (color), độ bão hòa (saturation) hoặc độ sáng (brightness) của bút.",
         detail: "Giúp đổi dần sắc thái mực vẽ qua từng nét.",
-        example: "Tăng tham số color thêm 10 sau mỗi nét vẽ.",
+        example: "Tăng tham số color sau mỗi nét vẽ.",
         tip: "Có thể chọn color, saturation hoặc brightness.",
         simType: "penSetColor"
       },
@@ -3030,10 +3043,10 @@
           { type: "text", value: "to" },
           { type: "num", value: "50" }
         ],
-        titleVi: "Đặt tham số bút (color) bằng (50)",
+        titleVi: "Đặt tham số bút (color)",
         summary: "Đặt giá trị số của tham số màu sắc, độ bão hòa hoặc độ sáng cho bút.",
         detail: "Cho phép chọn chính xác mức tham số bút.",
-        example: "Đặt tham số color bằng 50 trước khi vẽ.",
+        example: "Đặt tham số color trước khi vẽ.",
         tip: "Kết hợp với 'pen down' để vẽ ngay trên sân khấu.",
         simType: "penSetColor"
       },
@@ -3043,12 +3056,12 @@
         shape: "stack",
         parts: [
           { type: "text", value: "change pen size by" },
-          { type: "num", value: "1" }
+          { type: "num", value: "2" }
         ],
-        titleVi: "Thay đổi độ dày nét bút thêm (1)",
+        titleVi: "Thay đổi độ dày nét bút",
         summary: "Tăng hoặc giảm độ dày của nét bút vẽ thêm một lượng đơn vị.",
         detail: "Số dương làm nét vẽ dày hơn; số âm làm nét vẽ mảnh hơn.",
-        example: "Tăng độ dày nét bút trước khi vẽ khung viền.",
+        example: "Sửa số trên ô rồi chạy thử để thấy độ dày nét bút thay đổi.",
         tip: "Xem độ dày nét bút hiện tại ở dòng trạng thái bên dưới sân khấu.",
         simType: "penChangeSize",
         value: 2
@@ -3061,21 +3074,26 @@
           { type: "text", value: "set pen size to" },
           { type: "num", value: "1" }
         ],
-        titleVi: "Đặt độ dày nét bút bằng (1)",
+        titleVi: "Đặt độ dày nét bút",
         summary: "Đặt ngay độ dày nét bút về giá trị đã chọn.",
         detail: "Thường dùng để đưa nét vẽ về cỡ chuẩn.",
-        example: "Đặt cỡ bút bằng 1 trước khi vẽ.",
+        example: "Sửa cỡ bút trên ô rồi bấm chạy thử.",
         tip: "Giúp nét vẽ đồng đều giữa các phần.",
         simType: "penSetSize",
         value: 1
       }
     ];
 
-    const VERTICAL_FACES = [
-      { eye: ":", mouth: ")", label: ": / )" },
-      { eye: ":", mouth: "D", label: ": / D" },
-      { eye: "^", mouth: "^", label: "^ / ^" },
-      { eye: ";", mouth: ")", label: "; / )" }
+    // Lưu giá trị số mặc định ban đầu để có thể khôi phục nhanh
+    BLOCKS.forEach((b) => {
+      b._defaultParts = b.parts.map((p) => ({ ...p }));
+    });
+
+    const CAT_COSTUMES = [
+      { icon: "🐱", label: "Mèo cơ bản" },
+      { icon: "😸", label: "Mèo cười" },
+      { icon: "😺", label: "Mèo vui" },
+      { icon: "😼", label: "Mèo tinh nghịch" }
     ];
 
     const PEN_COLORS = ["#0fbd8c", "#ef4444", "#2563eb", "#9333ea", "#ea580c"];
@@ -3089,7 +3107,7 @@
       size: 100,
       volume: 100,
       score: 0,
-      faceIndex: 0,
+      costumeIndex: 0,
       penDown: false,
       penColor: "#0fbd8c",
       penColorIndex: 0,
@@ -3106,8 +3124,8 @@
     const stageBoxEl = document.getElementById("stageBox");
     const drawCanvasEl = document.getElementById("drawCanvas");
     const spriteEl = document.getElementById("sprite");
-    const spriteFaceEl = document.getElementById("spriteFace");
-    const dirArrowEl = document.getElementById("dirArrow");
+    const catIconEl = document.getElementById("catIcon");
+    const dirBadgeEl = document.getElementById("dirBadge");
     const speechBubbleEl = document.getElementById("speechBubble");
     const listWatcherEl = document.getElementById("listWatcher");
     const listWatcherItemsEl = document.getElementById("listWatcherItems");
@@ -3130,9 +3148,17 @@
       return ((deg % 360) + 360) % 360;
     }
 
-    function isFacingRight(deg) {
-      const a = normalizeAngle(deg);
-      return a <= 180;
+    function parseNum(val, fallback = 0) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function syncAllNumInputsForBlock(block, partIndex, newValStr, sourceInput) {
+      document.querySelectorAll(`[data-block-id="${block.id}"][data-part-idx="${partIndex}"]`).forEach((inp) => {
+        if (inp !== sourceInput && inp.value !== newValStr) {
+          inp.value = newValStr;
+        }
+      });
     }
 
     function syncCanvasSize() {
@@ -3175,27 +3201,28 @@
       ctx.restore();
     }
 
-    function stampVerticalFace(x, y, sizePercent, faceObj) {
+    function stampCat(x, y, sizePercent, angleDeg, costumeObj) {
       syncCanvasSize();
       const ctx = drawCanvasEl.getContext("2d");
       const pt = toCanvasCoords(x, y);
       const scale = sizePercent / 100;
       const radius = 24 * scale;
       ctx.save();
-      ctx.fillStyle = "rgba(255, 191, 0, 0.72)";
-      ctx.strokeStyle = "#d97706";
+      ctx.translate(pt.cx, pt.cy);
+      ctx.rotate(((angleDeg - 90) * Math.PI) / 180);
+
+      ctx.fillStyle = "rgba(255, 251, 235, 0.85)";
+      ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(pt.cx, pt.cy, radius, 0, Math.PI * 2);
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#0f172a";
-      ctx.font = `900 ${Math.round(14 * scale)}px "Segoe UI", sans-serif`;
+      ctx.font = `${Math.round(28 * scale)}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(faceObj.eye, pt.cx, pt.cy - 6 * scale);
-      ctx.fillText(faceObj.mouth, pt.cx, pt.cy + 7 * scale);
+      ctx.fillText(costumeObj.icon, 0, 1 * scale);
       ctx.restore();
     }
 
@@ -3254,17 +3281,45 @@
       });
     }
 
-    function buildBlockPill(block, color) {
+    function buildBlockPill(block, color, options = {}) {
+      const { editable = false, selectOnClick = false } = options;
       const pill = document.createElement("div");
       pill.className = `block-pill ${block.shape}`;
       pill.style.backgroundColor = color;
 
-      block.parts.forEach((part) => {
+      block.parts.forEach((part, idx) => {
         if (part.type === "text") {
           const span = document.createElement("span");
           span.textContent = part.value;
           pill.appendChild(span);
-        } else if (part.type === "num") {
+        } else if (part.type === "num" && editable && block.id) {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.step = "any";
+          input.className = "block-num-input";
+          input.value = part.value;
+          input.dataset.blockId = block.id;
+          input.dataset.partIdx = String(idx);
+          input.title = "Bấm để sửa số trực tiếp trước khi chạy thử";
+
+          input.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (selectOnClick && state.blockId !== block.id) {
+              state.blockId = block.id;
+              document.querySelectorAll(".scratch-block-card").forEach((card) => {
+                card.classList.toggle("selected", card.dataset.blockId === block.id);
+              });
+              renderDetail();
+            }
+          });
+
+          input.addEventListener("input", (e) => {
+            part.value = e.target.value;
+            syncAllNumInputsForBlock(block, idx, e.target.value, e.target);
+          });
+
+          pill.appendChild(input);
+        } else if (part.type === "num" || part.type === "text-arg") {
           const span = document.createElement("span");
           span.className = "block-arg-num";
           span.textContent = part.value || " ";
@@ -3297,17 +3352,33 @@
       blockListEl.innerHTML = "";
 
       filtered.forEach((block) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "scratch-block-btn" + (block.id === state.blockId ? " selected" : "");
-        btn.appendChild(buildBlockPill(block, cat.color));
-        btn.addEventListener("click", () => {
+        const card = document.createElement("div");
+        card.className = "scratch-block-card" + (block.id === state.blockId ? " selected" : "");
+        card.dataset.blockId = block.id;
+        card.appendChild(buildBlockPill(block, cat.color, { editable: true, selectOnClick: true }));
+        card.addEventListener("click", () => {
           state.blockId = block.id;
           renderBlocks();
           renderDetail();
         });
-        blockListEl.appendChild(btn);
+        blockListEl.appendChild(card);
       });
+    }
+
+    function hasEditableNumParts(block) {
+      return Array.isArray(block.parts) && block.parts.some((p) => p.type === "num");
+    }
+
+    function resetBlockNumParts(block) {
+      if (!block._defaultParts) return;
+      block.parts.forEach((p, i) => {
+        if (p.type === "num" && block._defaultParts[i]) {
+          p.value = block._defaultParts[i].value;
+        }
+      });
+      renderBlocks();
+      renderDetail();
+      stageLogEl.textContent = `Đã khôi phục số mặc định cho khối "${block.titleVi}".`;
     }
 
     function renderDetail() {
@@ -3316,13 +3387,16 @@
 
       const previewContainer = document.createElement("div");
       previewContainer.style.marginBottom = "10px";
-      previewContainer.appendChild(buildBlockPill(block, cat.color));
+      previewContainer.appendChild(buildBlockPill(block, cat.color, { editable: true }));
+
+      const showResetBtn = hasEditableNumParts(block);
 
       detailCardEl.innerHTML = `
         <div class="detail-top">
           <span class="detail-category-tag" style="background:${cat.color}">
             ${cat.name} · ${cat.vi}
           </span>
+          ${showResetBtn ? `<button class="btn-reset-args" id="resetArgsBtn" type="button">Khôi phục số mặc định</button>` : ""}
         </div>
         <div id="detailPillSlot"></div>
         <h2 class="detail-title">${block.titleVi}</h2>
@@ -3346,6 +3420,11 @@
 
       detailCardEl.querySelector("#detailPillSlot").appendChild(previewContainer);
 
+      const resetArgsBtn = detailCardEl.querySelector("#resetArgsBtn");
+      if (resetArgsBtn) {
+        resetArgsBtn.addEventListener("click", () => resetBlockNumParts(block));
+      }
+
       const innerScriptSlot = detailCardEl.querySelector("#innerScriptSlot");
       if (Array.isArray(block.innerBlocks) && block.innerBlocks.length > 0) {
         const box = document.createElement("div");
@@ -3356,7 +3435,7 @@
 
         block.innerBlocks.forEach((sub) => {
           const subCat = getCategory(sub.category);
-          stack.appendChild(buildBlockPill(sub, subCat.color));
+          stack.appendChild(buildBlockPill(sub, subCat.color, { editable: false }));
         });
 
         box.appendChild(stack);
@@ -3390,9 +3469,9 @@
     function clampCoords() {
       state.x = Math.max(-175, Math.min(175, state.x));
       state.y = Math.max(-88, Math.min(88, state.y));
-      state.size = Math.max(60, Math.min(145, state.size));
+      state.size = Math.max(40, Math.min(160, state.size));
       state.volume = Math.max(0, Math.min(100, state.volume));
-      state.penSize = Math.max(1, Math.min(12, state.penSize));
+      state.penSize = Math.max(1, Math.min(15, state.penSize));
       state.dir = normalizeAngle(state.dir);
     }
 
@@ -3403,24 +3482,18 @@
       const pxX = state.x;
       const pxY = -state.y;
       const scaleFactor = state.size / 100;
-      const right = isFacingRight(state.dir);
-      const faceObj = VERTICAL_FACES[state.faceIndex] || VERTICAL_FACES[0];
+      const cssRotateDeg = state.dir - 90;
+      const costumeObj = CAT_COSTUMES[state.costumeIndex] || CAT_COSTUMES[0];
 
-      spriteFaceEl.innerHTML = `
-        <span class="eye-row">${faceObj.eye}</span>
-        <span class="mouth-row">${faceObj.mouth}</span>
-      `;
-      spriteEl.classList.toggle("facing-right", right);
-      spriteEl.classList.toggle("facing-left", !right);
-      dirArrowEl.textContent = right ? "▸" : "◂";
-      spriteEl.style.transform = `translate(${pxX}px, ${pxY}px) scale(${scaleFactor})`;
+      catIconEl.textContent = costumeObj.icon;
+      dirBadgeEl.textContent = `${Math.round(state.dir)}°`;
+      spriteEl.style.transform = `translate(${pxX}px, ${pxY}px) rotate(${cssRotateDeg}deg) scale(${scaleFactor})`;
 
       speechBubbleEl.style.left = `calc(50% + ${pxX + 28}px)`;
       speechBubbleEl.style.top = `calc(50% + ${pxY - 46}px)`;
 
-      const dirLabel = right ? "phải" : "trái";
       const penStatus = state.penDown ? `hạ bút (${state.penColor})` : "nhấc bút";
-      coordDisplayEl.textContent = `x: ${Math.round(state.x)} | y: ${Math.round(state.y)} | hướng ngang: ${dirLabel} (${Math.round(state.dir)}°) | bút: ${penStatus}`;
+      coordDisplayEl.textContent = `x: ${Math.round(state.x)} | y: ${Math.round(state.y)} | góc hướng: ${Math.round(state.dir)}° | bút: ${penStatus}`;
       scoreDisplayEl.textContent = `Biến điểm (score): ${state.score} | âm lượng: ${state.volume}% | cỡ bút: ${state.penSize}px`;
     }
 
@@ -3434,41 +3507,49 @@
       }
     }
 
+    function getNumArg(block, argIndex, fallback) {
+      const numParts = block.parts.filter((p) => p.type === "num");
+      if (!numParts[argIndex]) return fallback;
+      return parseNum(numParts[argIndex].value, fallback);
+    }
+
     function runSelectedBlock() {
       syncCanvasSize();
       const block = getBlock(state.blockId);
 
       switch (block.simType) {
         case "move": {
-          const dist = block.value || 20;
-          const dirSign = isFacingRight(state.dir) ? 1 : -1;
-          moveWithPen(state.x + dirSign * dist, state.y);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Tiến theo phương ngang (${dirSign > 0 ? "phải" : "trái"}) tới (${Math.round(state.x)}, ${Math.round(state.y)}).`;
+          const dist = getNumArg(block, 0, block.value || 20);
+          const rad = ((90 - state.dir) * Math.PI) / 180;
+          moveWithPen(state.x + Math.cos(rad) * dist, state.y + Math.sin(rad) * dist);
+          stageLogEl.textContent = `Đã chạy move (${dist}) steps -> Tiến ${dist} bước theo góc ${Math.round(state.dir)}° tới (${Math.round(state.x)}, ${Math.round(state.y)}).`;
           break;
         }
         case "turn": {
-          state.dir = normalizeAngle(state.dir + (block.value || 45));
-          const side = isFacingRight(state.dir) ? "phải" : "trái";
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Góc ${state.dir}°, mặt cười dựng đứng hướng sang ${side}.`;
+          const rawDeg = getNumArg(block, 0, Math.abs(block.value || 15));
+          const delta = block.value < 0 ? -Math.abs(rawDeg) : Math.abs(rawDeg);
+          state.dir = normalizeAngle(state.dir + delta);
+          const signText = delta >= 0 ? `+${delta}°` : `${delta}°`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" (${signText}) -> Góc hướng hiện tại: ${Math.round(state.dir)}°.`;
           break;
         }
         case "setDir": {
-          state.dir = normalizeAngle(block.dir ?? 90);
-          const side = isFacingRight(state.dir) ? "phải" : "trái";
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt góc ${state.dir}°, mặt cười dựng đứng hướng sang ${side}.`;
+          const targetDir = getNumArg(block, 0, block.dir ?? 90);
+          state.dir = normalizeAngle(targetDir);
+          stageLogEl.textContent = `Đã chạy point in direction (${targetDir}) -> Đặt góc hướng thành ${Math.round(state.dir)}°.`;
           break;
         }
         case "bounce": {
           const hitEdge = Math.abs(state.x) >= 170 || Math.abs(state.y) >= 84;
           if (hitEdge) {
             state.dir = normalizeAngle(state.dir + 180);
-            const side = isFacingRight(state.dir) ? "phải" : "trái";
             showBubble("Bật ngược lại!");
-            stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chạm cạnh nên đổi hướng sang ${side}.`;
+            stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chạm cạnh nên đổi góc hướng sang ${Math.round(state.dir)}°.`;
           } else {
-            const dirSign = isFacingRight(state.dir) ? 1 : -1;
-            moveWithPen(state.x + dirSign * 35, state.y);
-            stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chưa chạm cạnh, tiếp tục đi ngang tới x = ${Math.round(state.x)}.`;
+            const dist = 35;
+            const rad = ((90 - state.dir) * Math.PI) / 180;
+            moveWithPen(state.x + Math.cos(rad) * dist, state.y + Math.sin(rad) * dist);
+            stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chưa chạm cạnh, tiếp tục đi tới (${Math.round(state.x)}, ${Math.round(state.y)}).`;
           }
           break;
         }
@@ -3479,80 +3560,113 @@
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đi tới (${state.x}, ${state.y}).`;
           break;
         }
-        case "goXY":
-          moveWithPen(block.x ?? 0, block.y ?? 0);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đến (${state.x}, ${state.y}).`;
+        case "goXY": {
+          const gx = getNumArg(block, 0, block.x ?? 0);
+          const gy = getNumArg(block, 1, block.y ?? 0);
+          moveWithPen(gx, gy);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" x:${gx}, y:${gy} -> Đến (${Math.round(state.x)}, ${Math.round(state.y)}).`;
           break;
-        case "changeX":
-          moveWithPen(state.x + (block.value || 20), state.y);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> x = ${Math.round(state.x)}.`;
+        }
+        case "changeX": {
+          const dx = getNumArg(block, 0, block.value || 20);
+          moveWithPen(state.x + dx, state.y);
+          stageLogEl.textContent = `Đã chạy change x by (${dx}) -> x = ${Math.round(state.x)}.`;
           break;
-        case "setX":
-          moveWithPen(block.value ?? 0, state.y);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> x = ${Math.round(state.x)}.`;
+        }
+        case "setX": {
+          const sx = getNumArg(block, 0, block.value ?? 0);
+          moveWithPen(sx, state.y);
+          stageLogEl.textContent = `Đã chạy set x to (${sx}) -> x = ${Math.round(state.x)}.`;
           break;
-        case "changeY":
-          moveWithPen(state.x, state.y + (block.value || 15));
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> y = ${Math.round(state.y)}.`;
+        }
+        case "changeY": {
+          const dy = getNumArg(block, 0, block.value || 15);
+          moveWithPen(state.x, state.y + dy);
+          stageLogEl.textContent = `Đã chạy change y by (${dy}) -> y = ${Math.round(state.y)}.`;
           break;
-        case "setY":
-          moveWithPen(state.x, block.value ?? 0);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> y = ${Math.round(state.y)}.`;
+        }
+        case "setY": {
+          const sy = getNumArg(block, 0, block.value ?? 0);
+          moveWithPen(state.x, sy);
+          stageLogEl.textContent = `Đã chạy set y to (${sy}) -> y = ${Math.round(state.y)}.`;
           break;
+        }
+        case "repeatMove": {
+          const times = Math.max(0, Math.min(20, Math.round(getNumArg(block, 0, 4))));
+          const rad = ((90 - state.dir) * Math.PI) / 180;
+          for (let i = 0; i < times; i++) {
+            moveWithPen(state.x + Math.cos(rad) * 14, state.y + Math.sin(rad) * 14);
+          }
+          showBubble(`Lặp ${times} lần`);
+          stageLogEl.textContent = `Đã chạy repeat (${times}) -> Tiến ${times} nhịp theo góc ${Math.round(state.dir)}° tới (${Math.round(state.x)}, ${Math.round(state.y)}).`;
+          break;
+        }
         case "say":
-          showBubble(block.text || ":)");
+          showBubble(block.text || "Meow!");
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Hiển thị "${block.text}".`;
           break;
         case "costume":
-          state.faceIndex = (state.faceIndex + 1) % VERTICAL_FACES.length;
-          showBubble(VERTICAL_FACES[state.faceIndex].label);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đổi biểu cảm dựng đứng sang ${VERTICAL_FACES[state.faceIndex].label}.`;
+          state.costumeIndex = (state.costumeIndex + 1) % CAT_COSTUMES.length;
+          showBubble(CAT_COSTUMES[state.costumeIndex].label);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đổi biểu cảm chú mèo sang ${CAT_COSTUMES[state.costumeIndex].label}.`;
           break;
         case "setFace": {
           if (typeof block.faceIndex === "number") {
-            state.faceIndex = block.faceIndex % VERTICAL_FACES.length;
+            state.costumeIndex = block.faceIndex % CAT_COSTUMES.length;
           }
-          showBubble(VERTICAL_FACES[state.faceIndex].label);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chuyển sang ${VERTICAL_FACES[state.faceIndex].label}.`;
+          showBubble(CAT_COSTUMES[state.costumeIndex].label);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chuyển sang ${CAT_COSTUMES[state.costumeIndex].label}.`;
           break;
         }
-        case "size":
-          state.size += block.value || 10;
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Kích thước ${state.size}%.`;
+        case "size": {
+          const dSize = getNumArg(block, 0, block.value || 10);
+          state.size += dSize;
+          stageLogEl.textContent = `Đã chạy change size by (${dSize}) -> Kích thước ${Math.round(state.size)}%.`;
           break;
-        case "setSize":
-          state.size = block.value ?? 100;
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt kích thước ${state.size}%.`;
+        }
+        case "setSize": {
+          const sSize = getNumArg(block, 0, block.value ?? 100);
+          state.size = sSize;
+          stageLogEl.textContent = `Đã chạy set size to (${sSize})% -> Kích thước ${Math.round(state.size)}%.`;
           break;
+        }
         case "show":
           spriteEl.style.opacity = "1";
-          showBubble("Hiện diện!");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Nhân vật đang hiện rõ.`;
+          showBubble("Meow!");
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chú mèo đang hiện rõ.`;
           break;
         case "hide":
           spriteEl.style.opacity = "0.22";
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Nhân vật đang ẩn trên sân khấu.`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Chú mèo đang ẩn trên sân khấu.`;
           break;
-        case "volume":
-          state.volume += block.value || -10;
+        case "volume": {
+          const dVol = getNumArg(block, 0, block.value || -10);
+          state.volume += dVol;
           showBubble(`Âm lượng ${state.volume}%`);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Âm lượng hiện tại: ${state.volume}%.`;
+          stageLogEl.textContent = `Đã chạy change volume by (${dVol}) -> Âm lượng hiện tại: ${state.volume}%.`;
           break;
-        case "setVolume":
-          state.volume = block.value ?? 100;
+        }
+        case "setVolume": {
+          const sVol = getNumArg(block, 0, block.value ?? 100);
+          state.volume = sVol;
           showBubble(`Âm lượng ${state.volume}%`);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt âm lượng: ${state.volume}%.`;
+          stageLogEl.textContent = `Đã chạy set volume to (${sVol})% -> Đặt âm lượng: ${state.volume}%.`;
           break;
-        case "score":
-          state.score += block.value || 1;
-          showBubble(`+ ${block.value || 1} điểm`);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> score = ${state.score}.`;
+        }
+        case "score": {
+          const dScore = getNumArg(block, 0, block.value || 1);
+          state.score += dScore;
+          showBubble(`score = ${state.score}`);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" (${dScore}) -> score = ${state.score}.`;
           break;
-        case "resetScore":
-          state.score = 0;
-          showBubble("score = 0");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt score về 0.`;
+        }
+        case "resetScore": {
+          const sScore = getNumArg(block, 0, 0);
+          state.score = sScore;
+          showBubble(`score = ${state.score}`);
+          stageLogEl.textContent = `Đã chạy set my variable to (${sScore}) -> score = ${state.score}.`;
           break;
+        }
         case "listAdd": {
           state.listVisible = true;
           const newItem = `${block.value}_${state.myList.length + 1}`;
@@ -3563,13 +3677,14 @@
         }
         case "listDeleteAt": {
           state.listVisible = true;
-          if (state.myList.length > 0) {
-            const removed = state.myList.shift();
-            showBubble(`Xóa "${removed}"`);
-            stageLogEl.textContent = `Đã xóa phần tử đầu "${removed}" khỏi my list (length = ${state.myList.length}).`;
+          const idx = Math.round(getNumArg(block, 0, 1)) - 1;
+          if (idx >= 0 && idx < state.myList.length) {
+            const [removed] = state.myList.splice(idx, 1);
+            showBubble(`Xóa #${idx + 1}`);
+            stageLogEl.textContent = `Đã xóa phần tử thứ ${idx + 1} ("${removed}") khỏi my list (length = ${state.myList.length}).`;
           } else {
-            showBubble("List rỗng");
-            stageLogEl.textContent = `Danh sách my list đang rỗng, không có phần tử để xóa.`;
+            showBubble("Vị trí không hợp lệ");
+            stageLogEl.textContent = `Không có phần tử ở vị trí ${idx + 1} trong my list (length = ${state.myList.length}).`;
           }
           break;
         }
@@ -3581,31 +3696,33 @@
           break;
         case "listInsertAt": {
           state.listVisible = true;
+          const idx = Math.max(0, Math.min(state.myList.length, Math.round(getNumArg(block, 0, 1)) - 1));
           const inserted = `${block.value}_${state.myList.length + 1}`;
-          state.myList.unshift(inserted);
-          showBubble(`Chèn "${inserted}"`);
-          stageLogEl.textContent = `Đã chèn "${inserted}" vào vị trí 1 của my list (length = ${state.myList.length}).`;
+          state.myList.splice(idx, 0, inserted);
+          showBubble(`Chèn #${idx + 1}`);
+          stageLogEl.textContent = `Đã chèn "${inserted}" vào vị trí ${idx + 1} của my list (length = ${state.myList.length}).`;
           break;
         }
         case "listReplaceAt": {
           state.listVisible = true;
-          if (state.myList.length > 0) {
-            const oldVal = state.myList[0];
-            state.myList[0] = `${block.value}_${state.myList.length}`;
-            showBubble(`Sửa #1`);
-            stageLogEl.textContent = `Đã thay phần tử #1 ("${oldVal}") thành "${state.myList[0]}".`;
+          const idx = Math.round(getNumArg(block, 0, 1)) - 1;
+          if (idx >= 0 && idx < state.myList.length) {
+            const oldVal = state.myList[idx];
+            state.myList[idx] = `${block.value}_${idx + 1}`;
+            showBubble(`Sửa #${idx + 1}`);
+            stageLogEl.textContent = `Đã thay phần tử #${idx + 1} ("${oldVal}") thành "${state.myList[idx]}".`;
           } else {
-            state.myList.push(`${block.value}_1`);
-            showBubble("Thêm #1");
-            stageLogEl.textContent = `Danh sách rỗng nên đã thêm phần tử đầu tiên "${state.myList[0]}".`;
+            showBubble("Vị trí không hợp lệ");
+            stageLogEl.textContent = `Không tìm thấy phần tử ở vị trí ${idx + 1} để thay thế.`;
           }
           break;
         }
         case "listReadItem": {
           state.listVisible = true;
-          const val = state.myList[0] ?? "(trống)";
-          showBubble(`#1: ${val}`);
-          stageLogEl.textContent = `Phần tử thứ 1 của my list là "${val}".`;
+          const idx = Math.round(getNumArg(block, 0, 1)) - 1;
+          const val = idx >= 0 && idx < state.myList.length ? state.myList[idx] : "(không có)";
+          showBubble(`#${idx + 1}: ${val}`);
+          stageLogEl.textContent = `Phần tử thứ ${idx + 1} của my list là "${val}".`;
           break;
         }
         case "listFindIndex": {
@@ -3645,9 +3762,9 @@
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Xóa toàn bộ nét vẽ trên sân khấu.`;
           break;
         case "penStamp":
-          stampVerticalFace(state.x, state.y, state.size, VERTICAL_FACES[state.faceIndex] || VERTICAL_FACES[0]);
+          stampCat(state.x, state.y, state.size, state.dir, CAT_COSTUMES[state.costumeIndex] || CAT_COSTUMES[0]);
           showBubble("Đã đóng dấu!");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đóng dấu mặt cười dựng đứng tại (${Math.round(state.x)}, ${Math.round(state.y)}).`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đóng dấu hình chú mèo tại (${Math.round(state.x)}, ${Math.round(state.y)}), góc ${Math.round(state.dir)}°.`;
           break;
         case "penDown":
           state.penDown = true;
@@ -3665,16 +3782,20 @@
           showBubble("Màu bút mới");
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đổi màu bút thành ${state.penColor}.`;
           break;
-        case "penChangeSize":
-          state.penSize += block.value || 2;
+        case "penChangeSize": {
+          const dPen = getNumArg(block, 0, block.value || 2);
+          state.penSize += dPen;
           showBubble(`Cỡ bút ${state.penSize}px`);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Độ dày nét bút hiện tại: ${state.penSize}px.`;
+          stageLogEl.textContent = `Đã chạy change pen size by (${dPen}) -> Độ dày nét bút hiện tại: ${state.penSize}px.`;
           break;
-        case "penSetSize":
-          state.penSize = block.value ?? 1;
+        }
+        case "penSetSize": {
+          const sPen = getNumArg(block, 0, block.value ?? 1);
+          state.penSize = sPen;
           showBubble(`Cỡ bút ${state.penSize}px`);
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt độ dày nét bút bằng ${state.penSize}px.`;
+          stageLogEl.textContent = `Đã chạy set pen size to (${sPen}) -> Độ dày nét bút hiện tại: ${state.penSize}px.`;
           break;
+        }
         case "runScriptJump": {
           const startY = state.y;
           state.y = Math.min(88, startY + 28);
@@ -3732,10 +3853,10 @@
           spriteEl.style.opacity = "1";
           eraseAllCanvas();
           showBubble("Sẵn sàng!");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt lại vị trí giữa, hướng ngang phải, xóa nét vẽ và khôi phục my list.`;
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đặt lại vị trí giữa, góc 90°, xóa nét vẽ và khôi phục my list.`;
           break;
         default:
-          showBubble(": / )");
+          showBubble("Meow!");
       }
 
       updateStageVisual();
@@ -3753,7 +3874,7 @@
       state.penDown = false;
       spriteEl.style.opacity = "1";
       updateStageVisual();
-      stageLogEl.textContent = "Đã đưa mặt cười dựng đứng về giữa sân khấu (x: 0, y: 0, hướng ngang: phải).";
+      stageLogEl.textContent = "Đã đưa chú mèo về giữa sân khấu (x: 0, y: 0, góc hướng: 90°).";
     });
 
     window.addEventListener("resize", () => {
