@@ -3569,6 +3569,22 @@
         listInfo.innerHTML = `<strong>Trạng thái hiện tại của "my list":</strong> [${contentText}] (length = ${state.myList.length})`;
         innerScriptSlot.appendChild(listInfo);
       }
+
+      const runBtn = document.getElementById("runBlockBtn");
+      if (runBtn) {
+        if (block.category === "operators") {
+          runBtn.disabled = true;
+          runBtn.style.opacity = "0.5";
+          runBtn.style.cursor = "not-allowed";
+          runBtn.textContent = "Nhóm Operators chỉ xem hướng dẫn";
+          stageLogEl.textContent = "Các lệnh trong nhóm Operators là khối giá trị/điều kiện để ghép vào lệnh khác, không chạy độc lập trên sân khấu.";
+        } else {
+          runBtn.disabled = false;
+          runBtn.style.opacity = "1";
+          runBtn.style.cursor = "pointer";
+          runBtn.textContent = "Chạy thử lệnh đang chọn";
+        }
+      }
     }
 
     function showBubble(text, durationMs = 1700) {
@@ -3696,6 +3712,11 @@
       cancelGlide();
       syncCanvasSize();
       const block = getBlock(state.blockId);
+
+      if (block.category === "operators") {
+        stageLogEl.textContent = "Các lệnh nhóm Operators chỉ dùng để xem hướng dẫn, không chạy độc lập.";
+        return;
+      }
 
       switch (block.simType) {
         case "move": {
