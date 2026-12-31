@@ -315,8 +315,8 @@
     .block-num-input {
       appearance: textfield;
       -moz-appearance: textfield;
-      width: 50px;
-      min-width: 36px;
+      width: 52px;
+      min-width: 38px;
       border: 1.5px solid rgba(15, 23, 42, 0.25);
       background: #ffffff;
       color: #0f172a;
@@ -338,6 +338,29 @@
     }
 
     .block-num-input:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+      background: #fffef0;
+    }
+
+    .block-text-input {
+      min-width: 68px;
+      max-width: 175px;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .block-text-input:focus {
       border-color: #0f172a;
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
       background: #fffef0;
@@ -619,6 +642,10 @@
       user-select: none;
     }
 
+    .sprite.gliding {
+      transition: none;
+    }
+
     .cat-icon {
       font-size: 2.15rem;
       line-height: 1;
@@ -776,10 +803,10 @@
   <header class="topbar">
     <div class="topbar-brand">
       <h1 class="topbar-title">HOW TO code IN SCRATCH</h1>
-      <span class="topbar-badge">Bấm vào từng ô để xem chức năng &amp; sửa số trực tiếp</span>
+      <span class="topbar-badge">Bấm vào từng ô để xem chức năng &amp; sửa số/chữ trực tiếp</span>
     </div>
     <div class="topbar-hint">
-      1. Chọn nhóm màu bên trái &rarr; 2. Bấm ô lệnh (hoặc sửa số trên ô) &rarr; 3. Chạy thử
+      1. Chọn nhóm màu bên trái &rarr; 2. Bấm ô lệnh (hoặc sửa số/chữ trên ô) &rarr; 3. Chạy thử
     </div>
   </header>
 
@@ -827,7 +854,7 @@
         </div>
 
         <div class="stage-log" id="stageLog">
-          Hãy bấm vào một ô khối lệnh ở cột giữa (hoặc sửa số trực tiếp trên ô) rồi bấm "Chạy thử lệnh đang chọn".
+          Hãy bấm vào một ô khối lệnh ở cột giữa (hoặc sửa số/chữ trực tiếp trên ô) rồi bấm "Chạy thử lệnh đang chọn".
         </div>
       </div>
     </section>
@@ -946,11 +973,12 @@
           { type: "menu", value: "random position ▾" }
         ],
         titleVi: "Lướt tới (vị trí ngẫu nhiên)",
-        summary: "Làm chú mèo trượt đến vị trí ngẫu nhiên trên sân khấu.",
-        detail: "Tạo cảm giác chuyển động mượt mà thay vì nhảy tức thì.",
-        example: "Cho chú mèo lướt đến vị trí ngẫu nhiên.",
+        summary: "Làm chú mèo trượt mượt đến vị trí ngẫu nhiên trên sân khấu trong đúng số giây đã nhập.",
+        detail: "Sửa trực tiếp số giây trên ô lệnh (ví dụ 0.4, 1, 2.5 giây) để điều chỉnh tốc độ lướt nhanh hay chậm.",
+        example: "Sửa số giây trên ô rồi bấm 'Chạy thử lệnh đang chọn'.",
         tip: "Kết hợp với 'stamp' để đóng dấu hình chú mèo tại vị trí mới.",
-        simType: "randomPos"
+        simType: "glideRandom",
+        secs: 1
       },
       {
         id: "glide-xy",
@@ -965,11 +993,12 @@
           { type: "num", value: "0" }
         ],
         titleVi: "Lướt tới tọa độ x, y",
-        summary: "Đưa chú mèo di chuyển tới tọa độ (x, y) chỉ định trong số giây đã chọn.",
-        detail: "Rất hữu ích khi muốn đưa chú mèo tới một điểm cố định trên sân khấu.",
-        example: "Sửa x, y trực tiếp trên ô để kiểm tra điểm đến.",
-        tip: "Nếu đang bật pen down, đường đi sẽ được vẽ lại.",
-        simType: "goXY",
+        summary: "Đưa chú mèo di chuyển mượt tới tọa độ (x, y) chỉ định trong đúng số giây đã nhập.",
+        detail: "Cô có thể sửa trực tiếp cả 3 ô số: số giây, tọa độ x và tọa độ y ngay trên khối lệnh.",
+        example: "Nhập số giây (ví dụ 1.5), x (ví dụ 80), y (ví dụ 40) rồi bấm chạy thử.",
+        tip: "Nếu đang bật pen down, đường lướt sẽ được vẽ liền mạch trên sân khấu.",
+        simType: "glideXY",
+        secs: 1,
         x: 0,
         y: 0
       },
@@ -1146,18 +1175,19 @@
         shape: "stack",
         parts: [
           { type: "text", value: "say" },
-          { type: "text-arg", value: "Hello!" },
+          { type: "text-input", value: "Hello!" },
           { type: "text", value: "for" },
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
         ],
         titleVi: "Nói trong vài giây",
-        summary: "Hiện bong bóng lời thoại trên đầu chú mèo trong khoảng thời gian đã chọn.",
-        detail: "Giúp chú mèo hiển thị lời chào, gợi ý hoặc biểu cảm ngắn gọn.",
-        example: "Chú mèo nói 'Hello!' trong 2 giây.",
-        tip: "Có thể nhập chữ tiếng Việt hoặc biểu tượng vào ô trắng.",
-        simType: "say",
-        text: "Hello!"
+        summary: "Hiện bong bóng lời thoại trên đầu chú mèo với nội dung và số giây do bạn tự nhập.",
+        detail: "Bấm vào ô chữ trên khối lệnh để gõ đổi lời thoại (hỗ trợ cả tiếng Việt) và chỉnh số giây hiển thị.",
+        example: "Gõ 'Chào các bạn!' vào ô chữ rồi bấm 'Chạy thử lệnh đang chọn'.",
+        tip: "Có thể bấm 'Khôi phục số/chữ mặc định' ở góc trên thẻ chi tiết nếu muốn.",
+        simType: "sayTimed",
+        text: "Hello!",
+        secs: 2
       },
       {
         id: "say-only",
@@ -1165,13 +1195,13 @@
         shape: "stack",
         parts: [
           { type: "text", value: "say" },
-          { type: "text-arg", value: "Hello!" }
+          { type: "text-input", value: "Hello!" }
         ],
         titleVi: "Nói",
-        summary: "Hiển thị lời thoại liên tục cho đến khi có lệnh nói khác hoặc xóa nội dung.",
-        detail: "Khác với 'say for ... seconds', khối này không tự tắt sau vài giây.",
-        example: "Hiển thị trạng thái hoặc thông báo cố định.",
-        tip: "Dùng khi muốn giữ dòng chữ trên màn hình.",
+        summary: "Hiển thị lời thoại theo đúng nội dung bạn nhập cho đến khi có lệnh nói khác hoặc đặt lại.",
+        detail: "Bấm thẳng vào ô chữ trên khối lệnh để sửa câu nói bất cứ lúc nào.",
+        example: "Sửa 'Hello!' thành 'Học Scratch vui!' rồi chạy thử.",
+        tip: "Dùng khi muốn hiển thị thông báo hoặc câu hướng dẫn.",
         simType: "say",
         text: "Hello!"
       },
@@ -1181,18 +1211,19 @@
         shape: "stack",
         parts: [
           { type: "text", value: "think" },
-          { type: "text-arg", value: "Hmm..." },
+          { type: "text-input", value: "Hmm..." },
           { type: "text", value: "for" },
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
         ],
         titleVi: "Nghĩ trong vài giây",
-        summary: "Hiển thị bong bóng suy nghĩ trên đầu chú mèo trong khoảng thời gian đã chọn.",
-        detail: "Tạo nét biểu cảm đang suy nghĩ hoặc cân nhắc cho chú mèo.",
-        example: "Chú mèo suy nghĩ trước khi đưa ra đáp án.",
-        tip: "Phù hợp cho truyện kể hoặc câu đố tương tác.",
-        simType: "say",
-        text: "💭 Hmm..."
+        summary: "Hiển thị bong bóng suy nghĩ với nội dung và số giây bạn nhập trên khối lệnh.",
+        detail: "Sửa trực tiếp nội dung suy nghĩ và số giây ngay trên ô lệnh trước khi chạy thử.",
+        example: "Gõ 'Để mình tính thử...' rồi bấm chạy thử.",
+        tip: "Phù hợp cho câu đố, suy luận hoặc truyện kể tương tác.",
+        simType: "thinkTimed",
+        text: "Hmm...",
+        secs: 2
       },
       {
         id: "think-only",
@@ -1200,15 +1231,15 @@
         shape: "stack",
         parts: [
           { type: "text", value: "think" },
-          { type: "text-arg", value: "Hmm..." }
+          { type: "text-input", value: "Hmm..." }
         ],
         titleVi: "Nghĩ",
-        summary: "Hiển thị bong bóng suy nghĩ liên tục cho tới khi đổi lời thoại hoặc xóa.",
-        detail: "Thích hợp khi chú mèo đang chờ người chơi thao tác.",
-        example: "Hiển thị 'Hmm...' trong lúc chờ câu trả lời.",
-        tip: "Dùng say () để thay đổi sang bong bóng nói.",
-        simType: "say",
-        text: "💭 Hmm..."
+        summary: "Hiển thị bong bóng suy nghĩ theo đúng nội dung bạn vừa gõ.",
+        detail: "Bấm vào ô chữ trên khối lệnh để thay đổi dòng suy nghĩ của chú mèo.",
+        example: "Sửa nội dung suy nghĩ rồi bấm chạy thử.",
+        tip: "Dùng khối say để chuyển sang bong bóng lời nói.",
+        simType: "think",
+        text: "Hmm..."
       },
       {
         id: "switch-costume",
@@ -3176,6 +3207,7 @@
     const stageLogEl = document.getElementById("stageLog");
 
     let bubbleTimer = null;
+    let glideAnimId = null;
 
     function getCategory(id) {
       return CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
@@ -3194,7 +3226,7 @@
       return Number.isFinite(n) ? n : fallback;
     }
 
-    function syncAllNumInputsForBlock(block, partIndex, newValStr, sourceInput) {
+    function syncAllInputsForBlock(block, partIndex, newValStr, sourceInput) {
       document.querySelectorAll(`[data-block-id="${block.id}"][data-part-idx="${partIndex}"]`).forEach((inp) => {
         if (inp !== sourceInput && inp.value !== newValStr) {
           inp.value = newValStr;
@@ -3356,11 +3388,49 @@
 
           input.addEventListener("input", (e) => {
             part.value = e.target.value;
-            syncAllNumInputsForBlock(block, idx, e.target.value, e.target);
+            syncAllInputsForBlock(block, idx, e.target.value, e.target);
           });
 
           pill.appendChild(input);
-        } else if (part.type === "num" || part.type === "text-arg") {
+        } else if (part.type === "text-input" && editable && block.id) {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "block-text-input";
+          input.value = part.value;
+          input.dataset.blockId = block.id;
+          input.dataset.partIdx = String(idx);
+          input.title = "Bấm để gõ đổi nội dung lời thoại/suy nghĩ";
+          const updateWidth = () => {
+            const len = Math.max(6, Math.min(22, (input.value || "").length + 2));
+            input.style.width = `${len}ch`;
+          };
+          updateWidth();
+
+          input.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (selectOnClick && state.blockId !== block.id) {
+              state.blockId = block.id;
+              document.querySelectorAll(".scratch-block-card").forEach((card) => {
+                card.classList.toggle("selected", card.dataset.blockId === block.id);
+              });
+              renderDetail();
+            }
+          });
+
+          input.addEventListener("input", (e) => {
+            part.value = e.target.value;
+            updateWidth();
+            syncAllInputsForBlock(block, idx, e.target.value, e.target);
+            document.querySelectorAll(`[data-block-id="${block.id}"][data-part-idx="${idx}"]`).forEach((other) => {
+              if (other !== e.target) {
+                const l = Math.max(6, Math.min(22, (other.value || "").length + 2));
+                other.style.width = `${l}ch`;
+              }
+            });
+          });
+
+          pill.appendChild(input);
+        } else if (part.type === "num" || part.type === "text-arg" || part.type === "text-input") {
           const span = document.createElement("span");
           span.className = "block-arg-num";
           span.textContent = part.value || " ";
@@ -3406,20 +3476,20 @@
       });
     }
 
-    function hasEditableNumParts(block) {
-      return Array.isArray(block.parts) && block.parts.some((p) => p.type === "num");
+    function hasEditableParts(block) {
+      return Array.isArray(block.parts) && block.parts.some((p) => p.type === "num" || p.type === "text-input");
     }
 
-    function resetBlockNumParts(block) {
+    function resetBlockEditableParts(block) {
       if (!block._defaultParts) return;
       block.parts.forEach((p, i) => {
-        if (p.type === "num" && block._defaultParts[i]) {
+        if ((p.type === "num" || p.type === "text-input") && block._defaultParts[i]) {
           p.value = block._defaultParts[i].value;
         }
       });
       renderBlocks();
       renderDetail();
-      stageLogEl.textContent = `Đã khôi phục số mặc định cho khối "${block.titleVi}".`;
+      stageLogEl.textContent = `Đã khôi phục giá trị mặc định cho khối "${block.titleVi}".`;
     }
 
     function renderDetail() {
@@ -3430,14 +3500,14 @@
       previewContainer.style.marginBottom = "10px";
       previewContainer.appendChild(buildBlockPill(block, cat.color, { editable: true }));
 
-      const showResetBtn = hasEditableNumParts(block);
+      const showResetBtn = hasEditableParts(block);
 
       detailCardEl.innerHTML = `
         <div class="detail-top">
           <span class="detail-category-tag" style="background:${cat.color}">
             ${cat.name} · ${cat.vi}
           </span>
-          ${showResetBtn ? `<button class="btn-reset-args" id="resetArgsBtn" type="button">Khôi phục số mặc định</button>` : ""}
+          ${showResetBtn ? `<button class="btn-reset-args" id="resetArgsBtn" type="button">Khôi phục mặc định</button>` : ""}
         </div>
         <div id="detailPillSlot"></div>
         <h2 class="detail-title">${block.titleVi}</h2>
@@ -3463,7 +3533,7 @@
 
       const resetArgsBtn = detailCardEl.querySelector("#resetArgsBtn");
       if (resetArgsBtn) {
-        resetArgsBtn.addEventListener("click", () => resetBlockNumParts(block));
+        resetArgsBtn.addEventListener("click", () => resetBlockEditableParts(block));
       }
 
       const innerScriptSlot = detailCardEl.querySelector("#innerScriptSlot");
@@ -3496,15 +3566,72 @@
       }
     }
 
-    function showBubble(text) {
+    function showBubble(text, durationMs = 1700) {
       speechBubbleEl.textContent = text;
       speechBubbleEl.style.display = "block";
       updateStageVisual();
 
       clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => {
-        speechBubbleEl.style.display = "none";
-      }, 1700);
+      if (durationMs > 0) {
+        bubbleTimer = setTimeout(() => {
+          speechBubbleEl.style.display = "none";
+        }, durationMs);
+      }
+    }
+
+    function cancelGlide() {
+      if (glideAnimId) {
+        cancelAnimationFrame(glideAnimId);
+        glideAnimId = null;
+      }
+      spriteEl.classList.remove("gliding");
+    }
+
+    function glideToPosition(targetX, targetY, durationSecs, labelText) {
+      cancelGlide();
+      const clampedX = Math.max(-175, Math.min(175, targetX));
+      const clampedY = Math.max(-88, Math.min(88, targetY));
+      const secs = Math.max(0.05, Math.min(15, parseNum(durationSecs, 1)));
+      const durationMs = secs * 1000;
+
+      const startX = state.x;
+      const startY = state.y;
+      let prevX = startX;
+      let prevY = startY;
+      const startTime = performance.now();
+
+      spriteEl.classList.add("gliding");
+      stageLogEl.textContent = `Đang chạy ${labelText} trong ${secs} giây tới (${Math.round(clampedX)}, ${Math.round(clampedY)})...`;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+        const curX = startX + (clampedX - startX) * t;
+        const curY = startY + (clampedY - startY) * t;
+
+        if (state.penDown) {
+          drawSegment(prevX, prevY, curX, curY);
+        }
+        prevX = curX;
+        prevY = curY;
+
+        state.x = curX;
+        state.y = curY;
+        updateStageVisual();
+
+        if (t < 1) {
+          glideAnimId = requestAnimationFrame(step);
+        } else {
+          glideAnimId = null;
+          spriteEl.classList.remove("gliding");
+          state.x = clampedX;
+          state.y = clampedY;
+          updateStageVisual();
+          stageLogEl.textContent = `Đã hoàn tất ${labelText} (${secs}s) -> Vị trí (${Math.round(state.x)}, ${Math.round(state.y)}).`;
+        }
+      }
+
+      glideAnimId = requestAnimationFrame(step);
     }
 
     function clampCoords() {
@@ -3554,7 +3681,14 @@
       return parseNum(numParts[argIndex].value, fallback);
     }
 
+    function getTextArg(block, argIndex, fallback = "") {
+      const textParts = block.parts.filter((p) => p.type === "text-input" || p.type === "text-arg");
+      if (!textParts[argIndex]) return fallback;
+      return textParts[argIndex].value;
+    }
+
     function runSelectedBlock() {
+      cancelGlide();
       syncCanvasSize();
       const block = getBlock(state.blockId);
 
@@ -3601,6 +3735,20 @@
           stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Đi tới (${state.x}, ${state.y}).`;
           break;
         }
+        case "glideRandom": {
+          const secs = getNumArg(block, 0, block.secs ?? 1);
+          const rx = Math.floor(Math.random() * 260) - 130;
+          const ry = Math.floor(Math.random() * 130) - 65;
+          glideToPosition(rx, ry, secs, "glide to random position");
+          return;
+        }
+        case "glideXY": {
+          const secs = getNumArg(block, 0, block.secs ?? 1);
+          const gx = getNumArg(block, 1, block.x ?? 0);
+          const gy = getNumArg(block, 2, block.y ?? 0);
+          glideToPosition(gx, gy, secs, `glide x:${gx} y:${gy}`);
+          return;
+        }
         case "goXY": {
           const gx = getNumArg(block, 0, block.x ?? 0);
           const gy = getNumArg(block, 1, block.y ?? 0);
@@ -3642,10 +3790,34 @@
           stageLogEl.textContent = `Đã chạy repeat (${times}) -> Tiến ${times} nhịp theo góc ${Math.round(state.dir)}° tới (${Math.round(state.x)}, ${Math.round(state.y)}).`;
           break;
         }
-        case "say":
-          showBubble(block.text || "Meow!");
-          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Hiển thị "${block.text}".`;
+        case "sayTimed": {
+          const msg = getTextArg(block, 0, block.text || "Hello!");
+          const secs = Math.max(0.2, Math.min(15, getNumArg(block, 1, block.secs ?? 2)));
+          showBubble(msg, secs * 1000);
+          stageLogEl.textContent = `Đã chạy say "${msg}" trong ${secs} giây.`;
           break;
+        }
+        case "thinkTimed": {
+          const msg = getTextArg(block, 0, block.text || "Hmm...");
+          const secs = Math.max(0.2, Math.min(15, getNumArg(block, 1, block.secs ?? 2)));
+          showBubble(`💭 ${msg}`, secs * 1000);
+          stageLogEl.textContent = `Đã chạy think "${msg}" trong ${secs} giây.`;
+          break;
+        }
+        case "think": {
+          const msg = getTextArg(block, 0, block.text || "Hmm...");
+          showBubble(`💭 ${msg}`, 0);
+          stageLogEl.textContent = `Đã chạy think "${msg}".`;
+          break;
+        }
+        case "say": {
+          const customText = getTextArg(block, 0, null);
+          const finalText = customText !== null ? customText : (block.text || "Meow!");
+          const persist = customText !== null;
+          showBubble(finalText, persist ? 0 : 1700);
+          stageLogEl.textContent = `Đã chạy "${block.titleVi}" -> Hiển thị "${finalText}".`;
+          break;
+        }
         case "costume":
           state.costumeIndex = (state.costumeIndex + 1) % CAT_COSTUMES.length;
           showBubble(CAT_COSTUMES[state.costumeIndex].label);
@@ -3908,6 +4080,7 @@
 
     document.getElementById("runBlockBtn").addEventListener("click", runSelectedBlock);
     document.getElementById("resetStageBtn").addEventListener("click", () => {
+      cancelGlide();
       state.x = 0;
       state.y = 0;
       state.dir = 90;
