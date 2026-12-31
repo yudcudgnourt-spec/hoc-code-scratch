@@ -315,8 +315,8 @@
     .block-num-input {
       appearance: textfield;
       -moz-appearance: textfield;
-      width: 52px;
-      min-width: 38px;
+      width: 54px;
+      min-width: 40px;
       border: 1.5px solid rgba(15, 23, 42, 0.25);
       background: #ffffff;
       color: #0f172a;
@@ -1184,7 +1184,7 @@
         summary: "Hiện bong bóng lời thoại trên đầu chú mèo với nội dung và số giây do bạn tự nhập.",
         detail: "Bấm vào ô chữ trên khối lệnh để gõ đổi lời thoại (hỗ trợ cả tiếng Việt) và chỉnh số giây hiển thị.",
         example: "Gõ 'Chào các bạn!' vào ô chữ rồi bấm 'Chạy thử lệnh đang chọn'.",
-        tip: "Có thể bấm 'Khôi phục số/chữ mặc định' ở góc trên thẻ chi tiết nếu muốn.",
+        tip: "Có thể bấm 'Khôi phục mặc định' ở góc trên thẻ chi tiết nếu muốn.",
         simType: "sayTimed",
         text: "Hello!",
         secs: 2
@@ -2254,12 +2254,12 @@
           { type: "num", value: "3" }
         ],
         titleVi: "Phép cộng (a + b)",
-        summary: "Cộng hai giá trị số và trả về kết quả.",
-        detail: "Dùng để tính toán tổng hoặc tăng giá trị theo công thức.",
-        example: "Cộng hai số để tính tổng điểm.",
-        tip: "Có thể lồng nhiều phép toán vào nhau.",
-        simType: "score",
-        value: 1
+        summary: "Cộng hai giá trị số bạn nhập trên ô và hiển thị đúng tổng kết quả.",
+        detail: "Sửa trực tiếp số ở hai ô rồi bấm 'Chạy thử lệnh đang chọn' để kiểm tra kết quả.",
+        example: "5 + 3 = 8.",
+        tip: "Có thể nhập số âm hoặc số thập phân để thử.",
+        simType: "calcOp",
+        op: "add"
       },
       {
         id: "sub-op",
@@ -2271,12 +2271,12 @@
           { type: "num", value: "4" }
         ],
         titleVi: "Phép trừ (a - b)",
-        summary: "Lấy giá trị bên trái trừ đi giá trị bên phải và trả về hiệu số.",
-        detail: "Dùng để tính phần còn lại, khoảng cách hoặc chênh lệch.",
-        example: "Tính số điểm còn thiếu để đạt mục tiêu.",
-        tip: "Chú ý thứ tự số trước và số sau dấu trừ.",
-        simType: "say",
-        text: "➖ Phép trừ a - b"
+        summary: "Lấy số bên trái trừ đi số bên phải và hiển thị đúng hiệu kết quả.",
+        detail: "Sửa trực tiếp hai số trên ô rồi bấm chạy thử để xem hiệu số.",
+        example: "10 - 4 = 6.",
+        tip: "Chú ý thứ tự số trước trừ số sau.",
+        simType: "calcOp",
+        op: "sub"
       },
       {
         id: "mul-op",
@@ -2288,12 +2288,12 @@
           { type: "num", value: "7" }
         ],
         titleVi: "Phép nhân (a * b)",
-        summary: "Nhân hai giá trị số và trả về tích.",
-        detail: "Dùng khi nhân hệ số điểm, quy đổi hoặc tính góc.",
-        example: "Nhân số câu đúng với 10 điểm.",
+        summary: "Nhân hai giá trị số bạn nhập trên ô và hiển thị đúng tích kết quả.",
+        detail: "Sửa trực tiếp hai thừa số trên ô rồi bấm chạy thử để xem tích.",
+        example: "6 * 7 = 42.",
         tip: "Dùng dấu * để biểu diễn phép nhân trong Scratch.",
-        simType: "say",
-        text: "✖ Phép nhân a * b"
+        simType: "calcOp",
+        op: "mul"
       },
       {
         id: "div-op",
@@ -2305,12 +2305,12 @@
           { type: "num", value: "4" }
         ],
         titleVi: "Phép chia (a / b)",
-        summary: "Chia giá trị bên trái cho giá trị bên phải và trả về thương.",
-        detail: "Dùng để chia đều hoặc tính góc xoay của đa giác đều (ví dụ 360 / n).",
-        example: "Tính góc xoay mỗi cạnh hình đều: 360 / số cạnh.",
-        tip: "Tránh chia cho 0 khi lập trình.",
-        simType: "say",
-        text: "➗ Phép chia a / b"
+        summary: "Chia số bên trái cho số bên phải và hiển thị đúng thương kết quả.",
+        detail: "Sửa số bị chia và số chia trực tiếp trên ô rồi bấm chạy thử.",
+        example: "360 / 4 = 90.",
+        tip: "Nếu số chia bằng 0, hệ thống sẽ báo không thể chia cho 0.",
+        simType: "calcOp",
+        op: "div"
       },
       {
         id: "pick-random",
@@ -3226,6 +3226,11 @@
       return Number.isFinite(n) ? n : fallback;
     }
 
+    function formatCalcResult(num) {
+      if (!Number.isFinite(num)) return String(num);
+      return String(Math.round(num * 1e6) / 1e6);
+    }
+
     function syncAllInputsForBlock(block, partIndex, newValStr, sourceInput) {
       document.querySelectorAll(`[data-block-id="${block.id}"][data-part-idx="${partIndex}"]`).forEach((inp) => {
         if (inp !== sourceInput && inp.value !== newValStr) {
@@ -3788,6 +3793,29 @@
           }
           showBubble(`Lặp ${times} lần`);
           stageLogEl.textContent = `Đã chạy repeat (${times}) -> Tiến ${times} nhịp theo góc ${Math.round(state.dir)}° tới (${Math.round(state.x)}, ${Math.round(state.y)}).`;
+          break;
+        }
+        case "calcOp": {
+          const a = getNumArg(block, 0, 0);
+          const b = getNumArg(block, 1, 0);
+          let symbol = "+";
+          let resText = "";
+          if (block.op === "add") {
+            symbol = "+";
+            resText = formatCalcResult(a + b);
+          } else if (block.op === "sub") {
+            symbol = "-";
+            resText = formatCalcResult(a - b);
+          } else if (block.op === "mul") {
+            symbol = "*";
+            resText = formatCalcResult(a * b);
+          } else if (block.op === "div") {
+            symbol = "/";
+            resText = b === 0 ? "Không chia được cho 0" : formatCalcResult(a / b);
+          }
+          const expr = `${a} ${symbol} ${b} = ${resText}`;
+          showBubble(expr, 2400);
+          stageLogEl.textContent = `Đã tính ${expr}.`;
           break;
         }
         case "sayTimed": {
