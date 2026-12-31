@@ -1104,7 +1104,7 @@
         shape: "stack",
         parts: [
           { type: "text", value: "say" },
-          { type: "num", value: "Hello!" },
+          { type: "text-arg", value: "Hello!" },
           { type: "text", value: "for" },
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
@@ -1123,7 +1123,7 @@
         shape: "stack",
         parts: [
           { type: "text", value: "say" },
-          { type: "num", value: "Hello!" }
+          { type: "text-arg", value: "Hello!" }
         ],
         titleVi: "Nói",
         summary: "Hiển thị lời thoại liên tục cho đến khi có lệnh nói khác hoặc xóa nội dung.",
@@ -1139,7 +1139,7 @@
         shape: "stack",
         parts: [
           { type: "text", value: "think" },
-          { type: "num", value: "Hmm..." },
+          { type: "text-arg", value: "Hmm..." },
           { type: "text", value: "for" },
           { type: "num", value: "2" },
           { type: "text", value: "seconds" }
@@ -1158,7 +1158,7 @@
         shape: "stack",
         parts: [
           { type: "text", value: "think" },
-          { type: "num", value: "Hmm..." }
+          { type: "text-arg", value: "Hmm..." }
         ],
         titleVi: "Nghĩ",
         summary: "Hiển thị bong bóng suy nghĩ liên tục cho tới khi đổi lời thoại hoặc xóa.",
@@ -3084,7 +3084,6 @@
       }
     ];
 
-    // Lưu giá trị số mặc định ban đầu để có thể khôi phục nhanh
     BLOCKS.forEach((b) => {
       b._defaultParts = b.parts.map((p) => ({ ...p }));
     });
